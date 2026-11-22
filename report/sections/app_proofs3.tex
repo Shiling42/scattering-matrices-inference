@@ -1,0 +1,164 @@
+\subsection{Proofs for words as products (Theorem~\ref{thm:product} and Propositions~\ref{prop:cuts}, \ref{prop:series})}\label{app:calculus}
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+Let $P$ be the matrix of the jump probabilities $P_{cc'}=\phi_{cc'}/\lambda_c$ between the
+microstates of $Z$, so that $\operatorname{diag}(\lambda)-\Phi_{ZZ}=\operatorname{diag}(\lambda)\,(I-P)$.
+The jump chain is irreducible on the finite network and $Z$ is a proper subset of it, so from every
+microstate of $Z$ the chain leaves $Z$ with positive probability within $\abs Z$ jumps. Hence
+$P^n\to0$ geometrically, $I-P$ is invertible, and
+$\Gam_Z=\sum_{n\ge0}P^n\operatorname{diag}(\lambda)^{-1}$. The term $n$ is the sum, over the paths
+of $n$ jumps inside $Z$, of the product of the fluxes divided by the product of the $n+1$ visit
+rates, which is the stated form of $\Gam_Z(c,c')$.
+
+By Rule~2 the rate of the word $\lw{Z_0\cdots Z_m}$ is the sum of the rates of the words of
+microstates that it contains, and by Rule~1 each of these is the product of its fluxes divided by
+the visit rates of the microstates in between. Group the microstates of such a word by the set
+$Z_r$, $1\le r\le m-1$, in which they lie. The jumps and the visit rates inside $Z_r$, between the
+microstate $c$ at which $Z_r$ is entered and the microstate $c'$ from which it is left, sum to
+$\Gam_{Z_r}(c,c')$, and the jumps from $Z_r$ to $Z_{r+1}$ are the entries of $\Phi_{Z_rZ_{r+1}}$.
+Summing over all microstates gives \eqref{eq:product}. Time reversal replaces every flux by its
+reverse (Rule~3), hence the block $\Phi_{XY}$ by $\Phi_{YX}^{\T}$ and $\Gam_Z$ by $\Gam_Z^{\T}$, and
+the product of the word in the reversed network is the transpose of the product
+\eqref{eq:product} of the reversed word.
+
+The rows of the flux matrix sum to the visit rates, so
+$(\operatorname{diag}(\lambda)-\Phi_{ZZ})\,\bone=\sum_Yo_Y$ and $\Gam_Z\sum_Yo_Y=\bone$: the exit
+probabilities, the entries of $\Gam_Zo_Y$, add up to one. The columns sum to the visit rates as well, which
+gives $\sum_Xe_X^{\T}\Gam_Z=\bone^{\T}$. These are the two forms of closing.
+\end{proof}
+
+\paragraph{The duration of a visit.} A stay in the microstate $c$ lasts an exponential time with the mean
+$\pi_c/\lambda_c$, independently of the jumps, so $\ee^{-st}$ has the mean
+$\lambda_c/(\lambda_c+s\pi_c)$ for one stay. In the sum over paths every microstate of the path
+then contributes $1/(\lambda_c+s\pi_c)$ in place of $1/\lambda_c$, which is the replacement of
+Section~\ref{sec:calculus}. The derivative at $s=0$, summed over the doors, is
+$-\sum_{X,Y}e_X^{\T}\Gam_Z\operatorname{diag}(\pi)\,\Gam_Zo_Y=-\bone^{\T}\operatorname{diag}(\pi)\,\bone$,
+so the mean duration of a visit to $Z$ is the occupation of $Z$ divided by its visit rate.
+
+\begin{proof}[Proof of Proposition~\ref{prop:cuts}]
+For $u=\lw{u_1\cdots u_r}$ and $v=\lw{v_1\cdots v_s}$ put
+$a_u^{\T}=\bone^{\T}\Phi_{u_1u_2}\Gam_{u_2}\cdots\allowbreak\Gam_{u_r}\Phi_{u_rZ}$ and
+$b_v=\Phi_{Zv_1}\Gam_{v_1}\cdots\Phi_{v_{s-1}v_s}\bone$. By \eqref{eq:product},
+$n_{u\lw Zv}=a_u^{\T}\Gam_Zb_v$, $n_{u\lw Z}=a_u^{\T}\bone$ and $n_{\lw Zv}=\bone^{\T}b_v$.
+
+(a) If $Z$ is a single microstate, $a_u$ and $b_v$ are numbers and $\Gam_Z=1/\nu_Z$. If
+$\Phi_{XY}=xy^{\T}$ has rank one, let $a'^{\T}$ be the product of the factors before $\Phi_{XY}$ and
+$b'$ the product of the factors after it. Then $n_{u\lw{XY}v}=(a'^{\T}x)(y^{\T}b')$,
+$n_{u\lw{XY}}=(a'^{\T}x)(y^{\T}\bone)$, $n_{\lw{XY}v}=(\bone^{\T}x)(y^{\T}b')$ and
+$n_{\lw{XY}}=(\bone^{\T}x)(y^{\T}\bone)$. If all jumps from $X$ to $Y$ start at one microstate or
+all arrive at one, $\Phi_{XY}$ has a single non-zero row or column.
+
+(b) The matrix $(n_{u\lw Zv})_{u,v}$ is $A^{\T}\Gam_ZB$, where the columns of $A$ are the vectors
+$a_u$ and the columns of $B$ the vectors $b_v$, each with one entry for every microstate of $Z$.
+The matrix $(n_{u\lw{XY}v})_{u,v}$ is $A'^{\T}\Phi_{XY}B'$ in the same way.
+\end{proof}
+
+\begin{proof}[Proof of Equations~\eqref{eq:dyson}, \eqref{eq:region} and of Proposition~\ref{prop:series}]
+For $Z=Z_1\cup Z_2$, the matrix $\operatorname{diag}(\lambda)-\Phi_{ZZ}$ has in blocks the diagonal blocks $\Gam_{Z_1}^{-1}$,
+$\Gam_{Z_2}^{-1}$ and the off-diagonal blocks $-\Phi_{Z_1Z_2}$, $-\Phi_{Z_2Z_1}$. The first
+diagonal block of its inverse is
+$(\Gam_{Z_1}^{-1}-\Phi_{Z_1Z_2}\Gam_{Z_2}\Phi_{Z_2Z_1})^{-1}$, which is \eqref{eq:dyson}. Its
+expansion $\Gam_Z^{11}=\sum_k(\Gam_{Z_1}\Phi_{Z_1Z_2}\Gam_{Z_2}\Phi_{Z_2Z_1})^k\,\Gam_{Z_1}$, and the
+corresponding expansions of the other three blocks, turn the product \eqref{eq:product} of a word
+through $Z$ into the sum of the products of the finer words, which is \eqref{eq:region}.
+
+For the series law, apply Proposition~\ref{prop:cuts}(a) at every jump across the junction. For
+every continuation $v$, $n_{\lw{XZ_1Z_2}v}=n_{\lw{XZ_1Z_2}}\,n_{\lw{Z_1Z_2}v}/n_{\lw{Z_1Z_2}}$ and
+$n_{\lw{Z_1Z_2Z_1}v}=n_{\lw{Z_1Z_2Z_1}}\,n_{\lw{Z_2Z_1}v}/n_{\lw{Z_2Z_1}}$, and the same with the two
+sets exchanged. By induction on $k$,
+\[
+n_{\lw{XZ_1(Z_2Z_1)^{k}Z_2Y}}=\frac{n_{\lw{XZ_1Z_2}}\;n_{\lw{Z_1Z_2Y}}}{n_{\lw{Z_1Z_2}}}\,(\rho_1\rho_2)^k .
+\]
+The chain is irreducible and there are sets other than $Z_1$ and $Z_2$, so $\rho_1\rho_2<1$, and
+the geometric series gives \eqref{eq:series}. If only $\Phi_{Z_1Z_2}$ has rank one, the
+factorization holds at the jumps from $Z_1$ to $Z_2$ alone, and the same induction gives the ratio
+$n_{\lw{Z_1Z_2Z_1Z_2}}/n_{\lw{Z_1Z_2}}$ for every bounce. The words from $Y$ through $Z_2$ and $Z_1$ to $X$
+sum in the same way to
+$n_{\lw{YZ_2Z_1}}\,n_{\lw{Z_2Z_1X}}/[n_{\lw{Z_2Z_1}}(1-\rho_1\rho_2)]$, and the logarithm of the
+ratio is \eqref{eq:series-force}. At equilibrium every word has the rate of its reverse. Write
+$a=n_{\lw{Z_1Z_2}}$, $p_1=n_{\lw{XZ_1Z_2}}$ and $p_2=n_{\lw{Z_1Z_2Y}}$. If $Z_1$ has the doors $X$
+and $Z_2$ only, and $Z_2$ the doors $Z_1$ and $Y$ only, closing gives
+$n_{\lw{Z_2Z_1Z_2}}=a-p_1$ and $n_{\lw{Z_1Z_2Z_1}}=a-p_2$, so that
+$1-\rho_1\rho_2=[a(p_1+p_2)-p_1p_2]/a^2$ and
+$n_{\lw{XZY}}=a\,p_1p_2/[a(p_1+p_2)-p_1p_2]$, which is \eqref{eq:series-eq}. For two microstates,
+$n_{\lw Xc_1c_2}=\phi_{Xc_1}\phi_{c_1c_2}/\lambda_{c_1}$,
+$n_{c_1c_2\lw Y}=\phi_{c_1c_2}\phi_{c_2Y}/\lambda_{c_2}$ and
+$\rho_1\rho_2=\phi_{c_1c_2}\phi_{c_2c_1}/\lambda_{c_1}\lambda_{c_2}$ give
+\eqref{eq:series-example}.
+\end{proof}
+
+\subsection{Proofs for tables of any depth (Theorem~\ref{thm:depth} and Proposition~\ref{prop:words})}\label{app:depth}
+
+In a network without edges inside sets every jump changes the label. For a path
+$\xi=(c_0,c_1,\dots,c_k)$ of $k$ jumps in such a network let
+\begin{equation}\label{eq:pathweight}
+n_\xi=\frac{\phi_{c_0c_1}\,\phi_{c_1c_2}\cdots\phi_{c_{k-1}c_k}}{\lambda_{c_1}\cdots\lambda_{c_{k-1}}},
+\end{equation}
+be the rate of the word of microstates $\xi$ (Rule~1), and $n_{\rv\xi}$ the rate of the
+reversed word, the same expression with every flux replaced by its reverse (Rule~3). Since forces
+add in series,
+$\ln[n_\xi/n_{\rv\xi}]=\sum_{r=1}^kf_{c_{r-1}c_r}$. Closing gives, for every $r$ and every
+ordered pair $(i,j)$ of adjacent microstates,
+\begin{equation}\label{eq:pathcount}
+\sum_{\xi:\ (c_{r-1},c_r)=(i,j)}n_\xi=\phi_{ij},\qquad\sum_{\xi:\ (c_{r-1},c_r)=(i,j)}n_{\rv\xi}=\phi_{ji},
+\end{equation}
+because the factors after the $r$th jump sum to one and so do the factors before it. Therefore
+\begin{equation}\label{eq:pathsum}
+\sum_{\xi}\big[n_\xi-n_{\rv\xi}\big]\ln\frac{n_\xi}{n_{\rv\xi}}
+=\sum_{r=1}^k\sum_{(i,j)}(\phi_{ij}-\phi_{ji})\,f_{ij}=2k\,\sigma ,
+\end{equation}
+the first sum over all paths of $k$ jumps and the last over the ordered pairs, which count every
+edge twice.
+
+\begin{proof}[Proof of Theorem~\ref{thm:depth}]
+(a) In a network without edges inside sets a visit to $Z$ is a visit to one relay $c$. By the
+Markov property the labels after the visit and the labels before it are independent given $c$, so
+the word $\rv u\lw Zv$ has the rate $\sum_{c\in Z}\lambda_c\,p^{(k)}_c(u)\,q^{(k)}_c(v)$.
+Theorem~\ref{thm:relay}, applied to all sets, gives such a network with the same law of the label
+sequence, hence with the same tables of every depth.
+
+(b) Let the network be at equilibrium. The reduction of Theorem~\ref{thm:relay} does not increase
+the entropy production, so the reduced network is at equilibrium, every flux equals its reverse,
+and $n_\xi=n_{\rv\xi}$ for every path. Hence $p^{(k)}_c=q^{(k)}_c$ for every relay, and by (a)
+$N^{Z,k}=\sum_c\lambda_c\,p^{(k)}_c\,p^{(k)\,\T}_c$. The inequality is the Cauchy--Schwarz
+inequality, as in Theorem~\ref{thm:eq}(c).
+
+(c) The reduction keeps the tables and does not increase $\sigma$, so it suffices to consider a
+network without edges inside sets. For a relay $c$ and a door $v$ of depth $k$ write $\xi\in v$
+if $\xi$ starts at $c$ and the labels of $c_1,\dots,c_k$ are $v$. Then
+$\lambda_cq^{(k)}_c(v)=\sum_{\xi\in v}n_\xi$ and
+$\lambda_cp^{(k)}_c(v)=\sum_{\xi\in v}n_{\rv\xi}$, and Lemma~\ref{lem:pooling} gives
+\[
+\lambda_c\big[q^{(k)}_c(v)-p^{(k)}_c(v)\big]\ln\frac{q^{(k)}_c(v)}{p^{(k)}_c(v)}\ \le\
+\sum_{\xi\in v}\big[n_\xi-n_{\rv\xi}\big]\ln\frac{n_\xi}{n_{\rv\xi}} .
+\]
+Summing over the doors, over the relays of a set and over the sets, and using
+\eqref{eq:pathsum}, $\sum_Z\sum_{c\in Z}\lambda_c\,\mis\big(p^{(k)}_c,q^{(k)}_c\big)\le2k\sigma$. By
+(a) the relays of $Z$ form a mixture with the table $N^{Z,k}$, whose cost is at least
+$\vcost(N^{Z,k})$; this is \eqref{eq:depthbound}. If every set is a single microstate, each door
+contains one path from $c$, so the step through Lemma~\ref{lem:pooling} is an equality, and the
+table of a set has rank one. A table $\lambda\,pq^{\T}$ of rank one has the visit cost
+$\lambda\,\mis(p,q)$: every mixture with this table has $\sum_c\lambda_cp_c=\lambda p$ and
+$\sum_c\lambda_cq_c=\lambda q$, and $\mis$ is jointly convex (Lemma~\ref{lem:mismatch}), so its
+cost is at least $\lambda\,\mis(p,q)$ by Jensen's inequality. Hence equality holds in
+\eqref{eq:depthbound}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:words}]
+Reduce the network as in the previous proof. A word $w$ of $m$ labels is then the class of the
+paths $\xi$ of $m-1$ jumps whose microstates carry its labels, with
+$n_w=\sum_{\xi\in w}n_\xi$ and $n_{\rv w}=\sum_{\xi\in w}n_{\rv\xi}$ by Rule~2.
+Lemma~\ref{lem:pooling} gives
+$(n_w-n_{\rv w})\ln(n_w/n_{\rv w})\le\sum_{\xi\in w}[n_\xi-n_{\rv\xi}]\ln[n_\xi/n_{\rv\xi}]$,
+and the sum over all words is $2(m-1)\sigma$ by \eqref{eq:pathsum}. Hence
+$\Xiw_m\le(m-1)\sigma$, with equality if every word contains one path.
+
+For the example, number the microstates $0,\dots,5$ along the cycle, with the fluxes $2$ and $1$
+on the edges that leave an even microstate in the direction of the cycle and $5$ and $4$ on the
+others, and the labels $A,B,C,A,B,C$. Every microstate has the visit rate $6$, and
+$\sigma=3\,(\ln2+\ln\tfrac54)=3\ln\tfrac52$. Every boundary has the rates $7$ and $5$, so
+$\Xiw_2=3\cdot2\ln\tfrac75$. Each set consists of two relays, and by Rule~1 each of them
+contributes $2\cdot5/6$ to the passage in the direction of the cycle and $4\cdot1/6$ to the
+reverse passage. The passages thus have the rates $\tfrac{10}3$ and $\tfrac43$, the returns do
+not contribute to \eqref{eq:xi}, and $\Xiw_3=3\cdot2\ln\tfrac52$.
+\end{proof}

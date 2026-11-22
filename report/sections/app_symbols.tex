@@ -1,0 +1,192 @@
+\section{Tables of notation}\label{app:symbols}
+\renewcommand{\thetheorem}{C.\arabic{theorem}}\setcounter{theorem}{0}
+
+\subsection{List of symbols}
+
+Table~\ref{tab:symbols} collects the symbols of this note by topic, so that a symbol met away from
+its definition can be looked up. Each row gives the place where the symbol is defined. The
+pictograms of the quantities are listed separately, in Table~\ref{tab:quantities}.
+
+\begin{wide}
+{\small
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.84cm}>{\raggedright\arraybackslash}p{9.03cm}>{\raggedright\arraybackslash}p{2.78cm}@{}}
+\caption{Symbols of this note.}\label{tab:symbols}\\
+\toprule
+symbol & meaning & defined in\\\midrule
+\endfirsthead
+\toprule
+symbol & meaning & defined in\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}Hidden network}\\*
+$i,j,c$;\ \ $e=\{i,j\}$ & microstates; an edge & Sec.~\ref{sec:network}\\*
+$\phi_{ij}$;\ \ $\lambda_i=\sum_j\phi_{ij}$ & stationary flux from $i$ to $j$; visit rate of the microstate $i$ & Sec.~\ref{sec:network}\\*
+$\tau_e,\ j_e,\ \theta_e,\ f_e$ & traffic, current, bias and force of an edge & Eq.~\eqref{eq:edge}\\*
+$\cost(D,K)$;\ \ $\psi(\theta)$ & edge cost $2D\artanh(D/K)$; $\psi(\theta)=\cost(\theta,1)$ & Def.~\ref{def:cost}\\
+$\sigma$ & entropy production rate of the network & Eq.~\eqref{eq:sigma}\\
+$A_c$ & affinity of an oriented cycle $c$ & Sec.~\ref{sec:network}\\
+$\Lm(x,y)$;\ \ $\ell_e$ & logarithmic mean; conductance $\Lm(\phi_{ij},\phi_{ji})$ of an edge & Sec.~\ref{sec:forces}\\
+$\Omega$ & overlap of a family of edges, $2\sum_e\sqrt{\phi_e\phi'_e}$ & Lemma~\ref{lem:pooling}\\[3pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}Observer and record}\\*
+$X,Y,Z,W,U,V$;\ \ $A,B,C$;\ \ $n$ & sets of a partition; three sets of an example; number of sets & Sec.~\ref{sec:observer}\\
+$n_{\lw{XY}}$,\ $n_{\lw{XZY}}$,\ $n_w$;\ \ $\rv w$ & rates of words of two labels, of three labels, of any word $w$; the word $w$ reversed & Sec.~\ref{sec:observer}, Eq.~\eqref{eq:marks}\\
+$Z|X$;\ \ $b=\{X,Y\}$ & the door of $Z$ toward $X$; a boundary & Sec.~\ref{sec:observer}\\
+$K_{XY},\ J_{XY},\ f_{XY}$ & traffic, net current and force of a boundary; also $K_b,J_b,f_b$ & Eq.~\eqref{eq:boundary}\\
+$J$ & the common net current of the boundaries of a ring & Sec.~\ref{sec:observer}\\
+$N^Z$;\ \ $\nu_Z$ & scattering matrix of $Z$; its visit rate & Eqs.~\eqref{eq:table}, \eqref{eq:margins}\\
+$K^Z_{XY},\ J^Z_{XY},\ f^Z_{XY}$ & passage traffic, current and force; $K^Z$, $f^Z$ for a set with two doors & Eq.~\eqref{eq:passage}\\
+$\kappa_{Z|X}$;\ \ $\kappa_Z$ & door covariance; its common value for a set with two doors & Eq.~\eqref{eq:kappa}\\
+$e_X(c)$,\ $P_{c\to Y}$;\ \ $P_{cj}$ & flux from $X$ into $c\in Z$; probability to leave $Z$ from $c$ to $Y$; jump probability $\phi_{cj}/\lambda_c$ & Eq.~\eqref{eq:table-formula}\\
+$\Sstar^{(L)}$ & least entropy production compatible with the record of length $L$ & Sec.~\ref{sec:resolution}\\
+$\Sone$ & apparent entropy production & Eq.~\eqref{eq:sone}\\
+$\Sstar$;\ \ tight, exact & least entropy production compatible with the record; a bound equal to $\Sstar$, to $\sigma$ & Def.~\ref{def:sstar}, Sec.~\ref{sec:infer}\\[3pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}One set}\\*
+$\lambda_c,\ p_c,\ q_c$ & visit rate, entry and exit distribution of a relay $c$ & Sec.~\ref{sec:set}\\
+$\mis(p,q)$ & Jeffreys divergence of two distributions on the doors & Eq.~\eqref{eq:mismatch}\\
+$\sigma_Z$ & entropy production of the edges with an end in $Z$ & Thm.~\ref{thm:vcost}\\
+$\vcost(N^Z)$;\ \ $\vcost^-_Z$ & visit cost of a scattering matrix; a lower bound on it & Thms.~\ref{thm:vcost}, \ref{thm:two}\\
+$D_Z$ & demand of a set with two doors & Eq.~\eqref{eq:twodoor}\\
+$D^Z_{XY}$ & its analogue for a pair of doors of any set & Eq.~\eqref{eq:pairwise}\\
+$d$;\ \ $g$ & number of doors of a set; a function on the doors & Sec.~\ref{sec:tables}, Prop.~\ref{prop:manydoors}\\
+$a$ & rate of the passages between adjacent doors in the example of five doors & Prop.~\ref{prop:frustrated}\\
+$H$ & symmetric matrix on the doors with $\abs{H_{XY}}\le1$ and $u^{\mathsf T}Hu\ge0$ for $u\ge0$ & Prop.~\ref{prop:manydoors}(b)\\
+$(u)_+$ & positive part, $\max\{u,0\}$ & Eq.~\eqref{eq:twodoor}\\[3pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}Shared boundaries}\\*
+$D_{Z|X}$;\ \ $D_{XY}$ & door demand; demand of a boundary, also $D_b$ & Def.~\ref{def:demand}\\
+$\Sdoor$ & door bound & Eq.~\eqref{eq:door}\\
+$m_c,\ \theta_c$;\ \ $\varrho_{X|Y}$ & traffic and bias of a contact; contact distribution of $X$ on $\{X,Y\}$ & Eq.~\eqref{eq:contact}\\
+$\zeta$;\ \ $\cx$;\ \ $\vee$ & distribution of the biases of the edges of a boundary; convex order; its least upper bound & Sec.~\ref{sec:boundaries}, App.~\ref{app:exact}\\
+$\omega_Z$ & packing: weight of the set $Z$, $\omega_X+\omega_Y\le1$ for neighbours & Sec.~\ref{sec:boundaries}\\
+$\Stwo$;\ \ $s_b$ & packing bound; dissipation assigned to a boundary & Thm.~\ref{thm:two}\\
+$U_\mu$;\ \ $P_{ik}$, $P'_{jk}$ & potential of a measure; allocations of contacts to the atoms of a wider distribution & Sec.~\ref{sec:boundaries}, App.~\ref{app:exact}\\
+$Z-$,\ $Z+$ & the two boundaries of a set with two doors & Thm.~\ref{thm:exact}\\[3pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}Forces}\\*
+$i_e$;\ \ $\scirc,\ \sroute$ & a current pattern; circulation part and routing part of $\sigma$ & Thm.~\ref{thm:circ}\\
+$d_b$,\ $G(d)$,\ $J(d)$,\ $w_c(d)$ & electromotive forces on the boundaries, the power that they dissipate, the work that they do on the stationary currents, the winding of a cycle & Thm.~\ref{thm:force}\\
+$G$;\ \ $w_c$;\ \ $\Amax$ & conductance of a ring; winding number; largest affinity per winding & Eq.~\eqref{eq:amax}\\
+$f_b,\ f^Z$;\ \ $h_Z$ & forces of the boundaries and passages of a ring; excess passage force of a set & Eqs.~\eqref{eq:ringforces}, \eqref{eq:hidden}\\
+$\Fring$ & ring force & Prop.~\ref{prop:ring}\\
+$I_X$,\ $Q_Z(I)$,\ $\Theta_Z(\gamma)$ & net currents into a set through its doors; lower bound, from the scattering matrix of the set, on the Joule heat of the currents through it; the function of $\gamma$ that bounds its conductance & Eq.~\eqref{eq:HZ}\\
+$G_Z(\gamma)$;\ \ $G_Z$ & least Joule heat at a set with the potentials $\gamma$ on its doors; for two doors, its conductance & Lemma~\ref{lem:conductance}\\
+$\alpha_i,\ \beta_i,\ q_i$;\ \ $t_i,\ u_i,\ v_i$ & half-forces of a ring and the allocation of its force & App.~\ref{app:attain}\\
+$\Lm_b$,\ $\Lm^Z_{XY}$;\ \ $Q_\omega(I)$;\ \ $R_b$ & conductances of a boundary and of a passage taken as one edge; heat bound of a packing; resistance of the rest of the coarse circuit & Prop.~\ref{prop:general}\\[3pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}Longer words}\\*
+$\Phi_{XY}$;\ \ $\Gam_Z$ & block of the fluxes of the jumps from $X$ to $Y$, whose rank is the rank of the boundary; propagator of the set $Z$ & Eq.~\eqref{eq:gamma}, Sec.~\ref{sec:cuts}\\
+$e_X,\ o_Y$;\ \ $a_u,\ b_v$ & fluxes from $X$ into the microstates of $Z$ and out of them to $Y$; the same for the words $u$ before and $v$ after $Z$ & Eqs.~\eqref{eq:table-product}, \eqref{eq:cutrule}\\
+$\pi_c$;\ \ $s$ & occupation probability of a microstate; Laplace variable of the duration of a visit & Secs.~\ref{sec:tables}, \ref{sec:calculus}\\
+$Z=Z_1\cup Z_2$;\ \ $\Gam_Z^{11}$;\ \ $\rho_1,\rho_2$ & a region, the union of two sets with their junction; the block of its propagator on $Z_1$; probabilities of return across the junction & Sec.~\ref{sec:series}\\
+$u,v$;\ \ $N^{Z,k}$ & doors of depth $k$ of $Z$; table of depth $k$ & Eq.~\eqref{eq:depthtable}\\
+$p^{(k)}_c,\ q^{(k)}_c$ & laws of the $k$ labels before a visit to the relay $c$, read backwards, and after it & Thm.~\ref{thm:depth}\\
+$\Xiw_m$ & irreversibility of the words of $m$ labels & Eq.~\eqref{eq:xi}\\
+$n_\xi,\ n_{\rv\xi}$ & rate of a word of microstates $\xi$ and of its reverse & Eq.~\eqref{eq:pathweight}\\
+$m$;\ \ $L$;\ \ $k$ & number of labels of a word; length of a record; depth of a door, with $m=2k+1$ & Secs.~\ref{sec:resolution}, \ref{sec:doors}\\
+$a'$,\ $b'$;\ \ $\bone$ & the factors before and after a jump at which a word is cut; a vector of ones & Secs.~\ref{sec:cuts}, \ref{sec:calculus}\\[3pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}Resolution}\\*
+$\Pp,\ \mathcal Q$;\ \ $\Sms$ & partitions; multiscale value & Prop.~\ref{prop:ladder}\\
+\end{longtable}}
+\end{wide}
+
+\subsection{The quantities and their pictograms}\label{app:quantities}
+
+Table~\ref{tab:quantities} gives, for each quantity of this note, its pictogram, its symbol and
+its definition, so that a pictogram can be read without returning to the section that introduces
+it. The quantities appear in the order in which they are defined. Table~\ref{tab:longwords} in
+Section~\ref{sec:doors} continues the list for longer words.
+
+\begin{table}[!htbp]
+\begin{wide}
+\centering
+\caption{The quantities of this note with their pictograms. The sets are $X,Y,Z$. In a pictogram
+with one square, the square is $Z$, the door $X$ is on its left and the door $Y$ on its right. The
+function $\cost$ is the edge cost \eqref{eq:cost}, and $\Lm$ is the logarithmic mean
+(Sec.~\ref{sec:forces}). Table~\ref{tab:longwords} continues the list for longer
+words.}\label{tab:quantities}
+\small
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.88cm}>{\raggedright\arraybackslash}p{5.95cm}>{\raggedright\arraybackslash}p{6.82cm}@{}}
+\toprule
+pictogram & symbol and definition & name\\\midrule
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}An edge of the hidden network, oriented from $i$ to $j$ (Sec.~\ref{sec:network})}\\
+\vgedge[1.7] & $\phi_{ij},\ \phi_{ji}$ & fluxes: jumps per unit time\\
+\vgetraffic[1.7] & $\tau_e=\phi_{ij}+\phi_{ji}$ & traffic\\
+\vgecurrent[1.7] & $j_e=\phi_{ij}-\phi_{ji}$;\ \ $\theta_e=j_e/\tau_e$ & current; bias\\
+\vgeforce[1.7] & $f_e=\ln(\phi_{ij}/\phi_{ji})=2\artanh\theta_e$ & force; around a cycle $c$: its affinity $A_c$\\
+\vgecond[1.7] & $\ell_e=\Lm(\phi_{ij},\phi_{ji})=j_e/f_e$ & conductance\\
+\vgeheat[1.7]\ \ \vgheat[1.7] & $j_ef_e=\cost(\abs{j_e},\tau_e)$;\ \ $\sigma=\sum_ej_ef_e$ & entropy production: edge; network\\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}A boundary $\{X,Y\}$; drawn with one of its sets, a door (Secs.~\ref{sec:observer}, \ref{sec:boundaries})}\\
+\vgbtraffic[1.7]\ \ \vgtraffic[1.7] & $K_{XY}=n_{\lw{XY}}+n_{\lw{YX}}$ & traffic\\
+\vgbcurrent[1.7]\ \ \vgcurrent[1.7] & $J_{XY}=n_{\lw{XY}}-n_{\lw{YX}}$ & net current; as a door: into the set\\
+\vgbforce[1.7]\ \ \vgdforce[1.7] & $f_{XY}=\ln(n_{\lw{XY}}/n_{\lw{YX}})$ & force\\
+\vgbcond[1.7] & $\Lm_{XY}=\Lm(n_{\lw{XY}},n_{\lw{YX}})$ & conductance of the boundary as one edge\\
+\vgbdemand[1.7]\ \ \vgdemand[1.7] & $D_{XY}=\max\{D_{X|Y},D_{Y|X}\}$;\ \ $D_{Z|X}$ & demand of a boundary; of a door (Def.~\ref{def:demand})\\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}A set $Z$ and its visits (Secs.~\ref{sec:tables}, \ref{sec:set})}\\
+\vgin[1.7]\ \ \vgout[1.7] & $n_{\lw{XZ}},\ n_{\lw{ZX}}$ & jumps into the set and out of it\\
+\vgvisit[1.7] & $\nu_Z=\sum_Xn_{\lw{XZ}}$ & visit rate: entries into $Z$ per unit time\\
+\vgreturn[1.7]\ \ \vgreturnR[1.7] & $n_{\lw{XZX}},\ n_{\lw{YZY}}$ & returns\\
+\vgpassage[1.7]\ \ \vgback[1.7] & $n_{\lw{XZY}},\ n_{\lw{YZX}}$ & passages\\
+\vgcross[1.7] & $K^Z_{XY}=n_{\lw{XZY}}+n_{\lw{YZX}}$ & passage traffic ($K^Z$ for two doors)\\
+\vgpcurrent[1.7] & $J^Z_{XY}=n_{\lw{XZY}}-n_{\lw{YZX}}$ & passage current\\
+\vgpforce[1.7] & $f^Z_{XY}=\ln(n_{\lw{XZY}}/n_{\lw{YZX}})$ & passage force ($f^Z$ for two doors)\\
+\vgpcond[1.7] & $\Lm^Z_{XY}=\Lm(n_{\lw{XZY}},n_{\lw{YZX}})$ & conductance of the passages as one edge\\
+\vgkappa[1.7] & $\kappa_{Z|X}$, Eq.~\eqref{eq:kappa} & door covariance\\
+\vgheatset[1.7] & $\sigma_Z$ & entropy production of the edges that touch $Z$\\
+\vghub[1.25]{3}{1}{3}{w} & $n_{\lw{XZW}}$ & passage between two of three doors $X,Y,W$\\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}Inside a set (Sec.~\ref{sec:set})}\\
+\vgrelay[1.7] & $(\lambda_c,p_c,q_c)$ & relay: a microstate without edges inside its set\\
+\vgmix[1.7] & $N^Z=\sum_c\lambda_c\,p_c\,q_c^{\T}$ & mixture of relays\\
+\vglanes[1.7]\ \ \vgpocket[1.7] & $\kappa_Z<0$;\ \ $\kappa_Z\ge0$ & lanes; pocket\\[2pt]
+\multicolumn{3}{@{}l}{\sffamily\bfseries\color{navy}Parts of the entropy production (Sec.~\ref{sec:forces})}\\
+\vgcirc[1.7]\ \ \vgroute[1.7] & $\scirc,\ \sroute$ & circulation part; routing part\\
+\bottomrule
+\end{tabular}
+\end{wide}
+\end{table}
+
+\subsection{How to compose a pictogram}
+
+The pictograms are produced by the package \texttt{doorglyphs.sty} in the folder \texttt{report/}.
+A single command draws any word with any mark, \verb|\vgdiag{nodes}{mark}{path}|. Its first
+argument lists the nodes from left to right. The letter \texttt{s} is a set and \texttt{m} a
+microstate, and \texttt{S} and \texttt{M} are the same with the visit rate marked. The letter
+\texttt{W} is a region of two sets, and \texttt{x} is a free end, which stands for a neighbouring
+set that is not drawn. The path lists the node at which the word starts, the nodes at which it
+turns round, and the node at which it ends. The marks are \texttt{w} word, \texttt{t} traffic,
+\texttt{c} net current, \texttt{f} force, \texttt{r} conductance and \texttt{h} irreversibility, as
+in Section~\ref{sec:pictograms}, and \texttt{d} draws the demand on the same row of nodes.
+
+Two further commands use the same alphabet. A cut is added by the command
+\verb|\vgcut{nodes}{mark}{path}{pos}|, through the node \texttt{pos}, or between two nodes if
+\texttt{pos} is a half-integer. The
+command \verb|\vghub{d}{a}{b}{mark}| draws a set with $d$ doors and the word that enters through the
+door $a$ and leaves through the door $b$. Table~\ref{tab:compose} gives examples. Since the alphabet
+covers every word, new quantities of the same kind, for longer words or other rows of nodes, need no
+new drawing. The composite pictograms of Section~\ref{sec:pictograms} stand for an object and not
+for a rate. They are drawn by their own commands, which are listed at the head of the package.
+
+\begin{table}[!htb]
+\begin{wide}
+\centering\small
+\caption{Composing pictograms with the command \texttt{vgdiag}.}\label{tab:compose}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{@{}llp{6.4cm}@{}}\toprule
+command & pictogram & meaning\\\midrule
+\verb|\vgdiag{x,s}{w}{1,2}| & \vgdiag[1.6]{x,s}{w}{1,2} & jump into a set through its left door, $n_{\lw{XZ}}$\\
+\verb|\vgdiag{x,s}{w}{1,2,1}| & \vgdiag[1.6]{x,s}{w}{1,2,1} & return, $n_{\lw{XZX}}$\\
+\verb|\vgdiag{x,s,x}{t}{1,3}| & \vgdiag[1.6]{x,s,x}{t}{1,3} & passage traffic, $K^Z_{XY}$\\
+\verb|\vgdiag{s,s}{f}{1,2}| & \vgdiag[1.6]{s,s}{f}{1,2} & force of a boundary, $f_{XY}$\\
+\verb|\vgdiag{m,m}{h}{1,2}| & \vgdiag[1.6]{m,m}{h}{1,2} & entropy production of an edge, $j_ef_e$\\
+\verb|\vgdiag{x,s,s,x}{w}{1,4}| & \vgdiag[1.6]{x,s,s,x}{w}{1,4} & a word of four labels, $n_{\lw{XZ_1Z_2Y}}$\\
+\verb|\vgdiag{x,s,s,x}{w}{1,3,2,4}| & \vgdiag[1.6]{x,s,s,x}{w}{1,3,2,4} & the same with one bounce, $n_{\lw{XZ_1Z_2Z_1Z_2Y}}$\\
+\verb|\vgdiag{x,s,s,x}{f}{1,4}| & \vgdiag[1.6]{x,s,s,x}{f}{1,4} & force of the passages through two sets (the battery is on the word, which here spans both squares)\\
+\verb|\vgdiag{x,m,m,x}{c}{1,4}| & \vgdiag[1.6]{x,m,m,x}{c}{1,4} & net current through two microstates in series\\
+\verb|\vgdiag{s,s,s}{t}{1,3}| & \vgdiag[1.6]{s,s,s}{t}{1,3} & traffic of the words $\lw{XZY}$ and $\lw{YZX}$ with all three sets drawn\\
+\verb|\vgdiag{x,W,x}{w}{1,3}| & \vgdiag[1.6]{x,W,x}{w}{1,3} & passage through a region $Z=Z_1\cup Z_2$, $n_{\lw{XZY}}$\\
+\verb|\vgdiag{x,s,s}{w}{1,3,1}| & \vgdiag[1.6]{x,s,s}{w}{1,3,1} & a return of depth two to the middle set\\
+\verb|\vgcut{x,s,s,x}{w}{1,4}{2.5}| & \vgcut[1.6]{x,s,s,x}{w}{1,4}{2.5} & a word cut at the jump between two sets\\
+\verb|\vghub{4}{1}{3}{w}| & \vghub[1.4]{4}{1}{3}{w} & a passage between two of four doors\\
+\bottomrule
+\end{tabular}
+\end{wide}
+\end{table}

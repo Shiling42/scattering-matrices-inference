@@ -1,0 +1,101 @@
+% fig_depth: two readings of a word of more than three labels (opening of Section 8).
+% Left ("A region is a wider scatterer"): neutral rooms X, Z1, Z2, Y; the region Z = Z1 u Z2 is an ink2 outline
+%   with a brace.  Itineraries with 0, 1, 2 bounces across the junction are blue streams (they entered from X),
+%   named by their words.  Below a hairline, on a fixed grid (lhs right-aligned, "=" signs aligned, both rows on
+%   set baselines), the same sum as a formula in pictograms, which keep their own colours (doorglyphs.sty).
+% Right ("Longer words resolve finer doors"): the label sequence U X Z Y V as chips, the passage UXZYV and the
+%   return of depth two UXZXU in blue, the doors of depth two (U-turns at Z in ink2, braces), and the table of
+%   depth two N^{Z,2} on the blue ramp (diagonal seq3, rest seq1), heads as chip pairs (nearest label first),
+%   the cells of UXZXU and UXZYV outlined in ink.
+% Local styles: pass, ret (blue streams), stl, sstl (Stealth tips), wlbl (words), bigroom (stone room X, Y),
+%   rchip, hchip (chips of the sequence and of the heads), brc (brace), cell (table cell), dret (U-turn at Z),
+%   zlbl (secondary label), fgrid (hairline above the formula).
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round,
+  pass/.style={pblue,rounded corners=3.2pt},
+  ret/.style={pblue,line width=0.7pt,rounded corners=2.4pt},
+  wlbl/.style={font=\footnotesize,text=ink,inner sep=0pt},
+  bigroom/.style={rectangle,draw=ink2,line width=0.6pt,fill=stone,rounded corners=5pt,minimum width=0.6cm,
+    minimum height=2.46cm,inner sep=0pt,font=\small\bfseries\sffamily,text=ink},
+  rchip/.style={chip=#1,minimum size=0.6cm,font=\small\bfseries\sffamily,text=ink},
+  hchip/.style={chip=#1,minimum size=0.35cm,font=\footnotesize},
+  brc/.style={ink2,line width=0.5pt,decorate,decoration={brace,mirror,amplitude=3pt}},
+  cell/.style={minimum size=0.80cm,inner sep=0pt,draw=white,line width=1pt},
+  stl/.style={-{Stealth[length=5pt,width=4.2pt]}},
+  sstl/.style={-{Stealth[length=3.6pt,width=3pt]}},
+  dret/.style={ink2,line width=0.7pt,-{Stealth[length=3.6pt,width=3pt]}},
+  zlbl/.style={font=\scriptsize,text=ink2,inner sep=0pt},
+  fgrid/.style={axisc,line width=0.4pt},
+  ]
+% ================================================================= 1  a region is a wider scatterer
+\node[plabel,anchor=west,inner sep=0pt] at (0,5.05) {A region is a wider scatterer};
+\draw[draw=ink2,line width=0.6pt,rounded corners=8pt] (0.80,2.02) rectangle (4.00,4.72);
+\draw[room] (0.92,2.14) rectangle (2.34,4.60);
+\draw[room] (2.46,2.14) rectangle (3.88,4.60);
+\node[setlabel,text=ink] at (1.18,4.34) {$Z_1$};
+\node[setlabel,text=ink] at (2.72,4.34) {$Z_2$};
+\node[bigroom] (X) at (0.30,3.37) {$X$};
+\node[bigroom] (Y) at (4.50,3.37) {$Y$};
+% three passages: no bounce, one bounce, two bounces
+\draw[pass,line width=1.3pt,stl] (0.60,4.02) -- (4.20,4.02);
+\draw[pass,line width=1.0pt,stl] (0.60,3.60) -- (3.35,3.60) -- (3.35,3.42) -- (1.45,3.42) -- (1.45,3.24) -- (4.20,3.24);
+\draw[pass,line width=0.7pt,stl] (0.60,2.94) -- (3.35,2.94) -- (3.35,2.77) -- (1.45,2.77) -- (1.45,2.60)
+  -- (3.35,2.60) -- (3.35,2.43) -- (1.45,2.43) -- (1.45,2.26) -- (4.20,2.26);
+\node[wlbl,anchor=west] at (4.95,4.02) {$\mathsf{XZ_1Z_2Y}$};
+\node[wlbl,anchor=west] at (4.95,3.24) {$\mathsf{XZ_1Z_2Z_1Z_2Y}$};
+\node[wlbl,anchor=west] at (4.95,2.26) {$\dots$};
+\draw[brc] (0.80,1.90) -- (4.00,1.90);
+\node[font=\footnotesize,text=ink,anchor=north,inner sep=0pt] at (2.40,1.70) {$Z=Z_1\cup Z_2$};
+% the formula: hairline, then two rows on fixed baselines, "=" at x = 1.00
+\draw[fgrid] (0,1.22) -- (6.80,1.22);
+\node[text=ink,anchor=base east,inner sep=0pt] at (0.92,0.70) {\footnotesize$n_{\mathsf{XZY}}$};
+\node[text=ink,anchor=base west,inner sep=0pt] at (1.00,0.70) {\footnotesize$=\ \vgdiag[2.25]{x,W,x}{w}{1,3}$};
+\node[text=ink,anchor=base west,inner sep=0pt] at (1.00,-0.02)
+  {\footnotesize$=\ \vgdiag[2.25]{x,s,s,x}{w}{1,4}\ +\ \vgdiag[2.25]{x,s,s,x}{w}{1,3,2,4}\ +\ \cdots$};
+\node[note,text=ink2,anchor=north west,align=left,inner sep=0pt] at (0,-0.40)
+  {summed over its itineraries, the words through a region\\[-1pt]form its scattering matrix};
+% ================================================================= 2  longer words resolve finer doors
+\begin{scope}[shift={(7.75,0)}]
+\node[plabel,anchor=west,inner sep=0pt] at (0,5.05) {Longer words resolve finer doors};
+\begin{scope}[yshift=-0.42cm]
+\def\yr{2.92}
+\foreach \n/\x in {U/0.30,X/1.15,Z/2.00,Y/2.85,V/3.70} \node[rchip=\n] (\n) at (\x,\yr) {$\n$};
+% the long passage UXZYV
+\draw[pass,line width=1.1pt,stl] (0.30,4.04) -- (3.70,4.04);
+\node[wlbl,anchor=south] at (2.00,4.20) {$\mathsf{UXZYV}$};
+% the return of depth two UXZXU
+\draw[ret,sstl] (0.30,3.66) -- (2.00,3.66) -- (2.00,3.46) -- (0.30,3.46);
+\node[wlbl,anchor=west] at (2.22,3.56) {$\mathsf{UXZXU}$};
+% doors of depth two
+\draw[dret,rounded corners=1.8pt] (1.72,2.50) -- (1.04,2.50) -- (1.04,2.36) -- (1.72,2.36);
+\draw[dret,rounded corners=1.8pt] (2.28,2.50) -- (2.96,2.50) -- (2.96,2.36) -- (2.28,2.36);
+\draw[brc] (0.00,2.16) -- (1.45,2.16);
+\draw[brc] (2.55,2.16) -- (4.00,2.16);
+\node[lbl,anchor=base,inner sep=0pt] at (0.725,1.70) {door $\mathsf{XU}$};
+\node[lbl,anchor=base,inner sep=0pt] at (3.275,1.70) {door $\mathsf{YV}$};
+\node[zlbl,anchor=north,align=center] at (0.725,1.48) {or $\mathsf{XZ}$:\\[-1pt]back into $Z$};
+\node[zlbl,anchor=north,align=center] at (3.275,1.48) {or $\mathsf{YZ}$:\\[-1pt]back into $Z$};
+% the table of depth two: rows = door of entry, columns = door of exit
+\begin{scope}[shift={(5.15,0.64)}]
+  \foreach \r in {0,1,2,3} {
+    \foreach \c in {0,1,2,3} {
+      \ifnum\r=\c
+        \node[cell,fill=seq3] (t\r\c) at (0.40+0.80*\c,2.80-0.80*\r) {};
+      \else
+        \node[cell,fill=seq1] (t\r\c) at (0.40+0.80*\c,2.80-0.80*\r) {};
+      \fi}
+    }
+  % heads: a door of depth two is a pair of chips, nearest label first
+  \foreach \a/\b [count=\k from 0] in {X/U,X/Z,Y/Z,Y/V} {
+    \node[hchip=\a] at (-0.64,2.80-0.80*\k) {$\a$}; \node[hchip=\b] at (-0.26,2.80-0.80*\k) {$\b$};
+    \node[hchip=\a] at (0.21+0.80*\k,-0.27) {$\a$}; \node[hchip=\b] at (0.59+0.80*\k,-0.27) {$\b$};}
+  \draw[ink0,line width=0.9pt] ([shift={(1pt,1pt)}]t03.south west) rectangle ([shift={(-1pt,-1pt)}]t03.north east);
+  \draw[ink0,line width=0.9pt] ([shift={(1pt,1pt)}]t00.south west) rectangle ([shift={(-1pt,-1pt)}]t00.north east);
+  \node[font=\footnotesize,text=ink,anchor=base,inner sep=0pt] at (1.60,-0.84) {$N^{Z,2}$};
+  % the words of the two outlined cells, each centred over its cell on a short leader
+  \foreach \c/\w in {t00/UXZXU,t03/UXZYV} {
+    \draw[ink2,line width=0.4pt] ([yshift=-1pt]\c.north) -- ([yshift=5pt]\c.north);
+    \node[wlbl,anchor=south] at ([yshift=6.5pt]\c.north) {$\mathsf{\w}$};}
+\end{scope}
+\end{scope}
+\end{scope}
+\end{tikzpicture}%

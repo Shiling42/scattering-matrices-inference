@@ -1,0 +1,90 @@
+% fig_tenstate (variant A: aqua shades for Z1, Z2; neutral X and Y). Summing words against lengthening them.
+% Left: ten microstates. A driven six-cycle x -> a+ -> b+ -> y -> b- -> a- -> x crosses Z1 and Z2 in two lanes
+% (upper lane blue = entered from X, lower lane orange = entered from Y; mid-edge arrows along the net current);
+% four reversible side branches (thin grey, double-headed) cross the junction between Z1 and Z2. Fluxes
+% (4 | 1 on the cycle, 7 | 7 on the branches) are given in the caption. Fine sets X={x}, Y={y},
+% Z1={a+,a-,t_b+,t_b-}, Z2={b+,b-,t_a+,t_a-}; the merged set Z is an ink2 outline around Z1 and Z2.
+% Right: share of sigma recovered from the fine labels through words of 3, 5, 7, 9 labels (0, 11, 17, 21 %),
+% and from the merged labels X, Z, Y through words of 3 labels (42 %). Bars ink (qcert) on qempty tracks.
+% Local styles: mlane (lane with a mid-edge arrow), branch (side branch), sroom=<set> (room of a set, fill f<set>),
+% hchip=<set> (chip of the headings, fill f<set>, hairline h<set>). Local colours f*, h* set the variant.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,font=\footnotesize,
+  mlane/.style={line width=1.2pt,postaction={decorate},decoration={markings,
+    mark=at position 0.56 with {\arrow{Stealth[length=5pt,width=4.2pt]}}}},
+  branch/.style={muted,line width=0.5pt,{Stealth[length=1.3mm,width=1.1mm]}-{Stealth[length=1.3mm,width=1.1mm]},
+    shorten <=2.2pt,shorten >=2.2pt},
+  sroom/.style={draw=ink2,line width=0.6pt,fill=f#1,rounded corners=5pt},
+  hchip/.style={rectangle,rounded corners=1.5pt,fill=f#1,draw=h#1,line width=0.4pt,minimum size=0.42cm,
+    minimum width=0.44cm,inner sep=0pt,inner xsep=1.5pt,font=\footnotesize,text=ink},
+  ]
+% ---- variant: fills f<set> and chip hairlines h<set> (a hairline only where the fill is stone)
+\colorlet{fX}{stone}\colorlet{fY}{stone}\colorlet{fZa}{tZa}\colorlet{fZb}{tZb}\colorlet{fZ}{tZ}
+\colorlet{hX}{axisc}\colorlet{hY}{axisc}\colorlet{hZa}{tZa}\colorlet{hZb}{tZb}\colorlet{hZ}{tZ}
+% ================================================================= left: the network
+\node[plabel,anchor=base west,inner sep=0pt] at (0,4.70) {A driven cycle crosses $Z_1$ and $Z_2$ in two lanes};
+\def\ca{2.25}\def\cb{4.65}% columns of Z1 and Z2
+\def\tsH{1.55}\def\tsT{0.55}% height of the lanes and of the side branches
+\def\tsC{2.05}% centre line
+\coordinate (x)  at (0.55,\tsC);
+\coordinate (y)  at (6.35,\tsC);
+\coordinate (ap) at (\ca,\tsC+\tsH);  \coordinate (am) at (\ca,\tsC-\tsH);
+\coordinate (bp) at (\cb,\tsC+\tsH);  \coordinate (bm) at (\cb,\tsC-\tsH);
+\coordinate (tbp) at (\ca,\tsC+\tsT); \coordinate (tbm) at (\ca,\tsC-\tsT);
+\coordinate (tap) at (\cb,\tsC+\tsT); \coordinate (tam) at (\cb,\tsC-\tsT);
+% sets: the merged set Z as an outline around its parts Z1, Z2
+\draw[draw=ink2,line width=0.6pt,rounded corners=8pt] (\ca-0.58,\tsC-\tsH-0.42) rectangle (\cb+0.58,\tsC+\tsH+0.42);
+\draw[sroom=Za] (\ca-0.38,\tsC-\tsH-0.28) rectangle (\ca+0.38,\tsC+\tsH+0.28);
+\draw[sroom=Zb] (\cb-0.38,\tsC-\tsH-0.28) rectangle (\cb+0.38,\tsC+\tsH+0.28);
+\draw[sroom=X] ($(x)+(-0.28,-0.28)$) rectangle ($(x)+(0.28,0.28)$);
+\draw[sroom=Y] ($(y)+(-0.28,-0.28)$) rectangle ($(y)+(0.28,0.28)$);
+\node[setlabel,text=ink,anchor=south] at ($(x)+(0,0.32)$) {$X$};
+\node[setlabel,text=ink,anchor=south] at ($(y)+(0,0.32)$) {$Y$};
+\node[setlabel,text=ink] at (\ca,\tsC) {$Z_1$};
+\node[setlabel,text=ink] at (\cb,\tsC) {$Z_2$};
+\node[font=\footnotesize,text=ink,anchor=south,inner sep=2pt] at ($(\ca,\tsC+\tsH+0.42)!0.5!(\cb,\tsC+\tsH+0.42)$) {$Z=Z_1\cup Z_2$};
+% side branches (each crosses from one column to the other)
+\draw[branch] (ap) -- (tap);
+\draw[branch] (bp) -- (tbp);
+\draw[branch] (am) -- (tam);
+\draw[branch] (bm) -- (tbm);
+\node[font=\scriptsize,text=ink2,align=center,inner sep=1pt,fill=white,fill opacity=0.85,text opacity=1]
+  at ($(\cb,\tsC)!0.5!(\ca,\tsC)$) {side\\[-2pt]branches};
+% the cycle: upper lane left to right (blue), lower lane right to left (orange)
+\draw[mlane,pblue] (x) -- (ap);
+\draw[mlane,pblue] (ap) -- (bp);
+\draw[mlane,pblue] (bp) -- (y);
+\draw[mlane,porange] (y) -- (bm);
+\draw[mlane,porange] (bm) -- (am);
+\draw[mlane,porange] (am) -- (x);
+% microstates
+\foreach \p in {x,y,ap,am,bp,bm,tap,tam,tbp,tbm} \node[ms,minimum size=6pt] at (\p) {};
+\node[lbl,anchor=east,inner sep=0pt] at ($(x)+(-0.36,0)$) {$x$};
+\node[lbl,anchor=west,inner sep=0pt] at ($(y)+(0.36,0)$) {$y$};
+% ================================================================= right: recovered shares
+\def\xl{8.05}% left edge of the text
+\def\xt{12.00}% left edge of the tracks
+\def\L{3.10}% length of a track (100 %)
+\def\bh{0.20}% bar height
+\def\xr{15.82}% right edge of the panel
+\node[plabel,anchor=base west,inner sep=0pt] at (\xl,4.70) {Share of the entropy production recovered};
+% one row: #1 = baseline y, #2 = text, #3 = share, #4 = label
+\def\row#1#2#3#4{%
+  \node[font=\footnotesize,text=ink,anchor=base west,inner sep=0pt] at (\xl+0.15,#1) {#2};
+  \fill[qempty] (\xt,#1-0.02) rectangle ++(\L,\bh);
+  \ifdim#3pt>0pt \fill[qcert] (\xt,#1-0.02) rectangle ++(\L*#3,\bh);\fi
+  \node[font=\footnotesize,text=ink,anchor=base east,inner sep=0pt] at (\xr,#1) {#4\,\%};}
+\node[font=\footnotesize\bfseries,text=ink,anchor=base west,inner sep=0pt] (h1) at (\xl,4.02) {labels};
+\foreach \s/\t [count=\k from 0] in {X/X,Za/Z_1,Zb/Z_2,Y/Y}
+  \node[hchip=\s,anchor=west] at ([xshift=4pt+0.50cm*\k]h1.east |- 0,4.09) {$\t$};
+\row{3.56}{words of 3 labels (depth 1)}{0}{0}
+\row{3.12}{words of 5 labels (depth 2)}{0.11}{11}
+\row{2.68}{words of 7 labels (depth 3)}{0.17}{17}
+\row{2.24}{words of 9 labels (depth 4)}{0.21}{21}
+\draw[midgrey,line width=0.5pt] (\xl,1.90) -- (\xr,1.90);
+\node[font=\footnotesize\bfseries,text=ink,anchor=base west,inner sep=0pt] (h2) at (\xl,1.46) {labels};
+\foreach \s/\t [count=\k from 0] in {X/X,Z/Z,Y/Y}
+  \node[hchip=\s,anchor=west] at ([xshift=4pt+0.50cm*\k]h2.east |- 0,1.53) {$\t$};
+\node[font=\footnotesize\bfseries,text=ink,anchor=base west,inner sep=0pt] at ([xshift=4pt+1.62cm]h2.east |- 0,1.46) {($Z_1$ and $Z_2$ merged)};
+\row{1.00}{words of 3 labels}{0.42}{42}
+\node[note,font=\footnotesize,anchor=base west,inner sep=0pt] at (\xl,0.22) {Every word of the fine labels is as frequent as its reverse.};
+\end{tikzpicture}%

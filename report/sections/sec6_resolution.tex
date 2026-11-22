@@ -1,0 +1,93 @@
+\section{How the bounds depend on the resolution}\label{sec:resolution}
+
+\begin{lead}
+The statements of Sections~\ref{sec:set}--\ref{sec:forces} hold for every partition, from two sets
+to single microstates. Call the rates of all words of at most $L$ labels the \defn{record of length
+$L$}, and let $\Sstar^{(L)}$ be the least entropy production over the networks that reproduce it, as
+in Definition~\ref{def:sstar}. The record of Sections~\ref{sec:set}--\ref{sec:forces} is the record
+of length three, so $\Sstar=\Sstar^{(3)}$. The record of length two holds the rates of the words of
+two labels, the jump rates between the sets. A network with one microstate per set reproduces it, so
+$\Sstar^{(2)}=\Sone$. A longer record contains the shorter ones, so $\Sstar^{(L)}$ does not decrease
+with $L$.
+\end{lead}
+
+\begin{proposition}[The two ends]\label{prop:ends}
+\textup{(a)} For two sets $A,B$ the label sequence is $\lw{ABAB}\ldots$ for every network, and
+$\Sstar^{(L)}=0$ for every $L$. \textup{(b)} If every set is a single microstate, every scattering
+matrix has rank one, every door covariance vanishes, every door demand equals the magnitude of the
+net current, and $\Sone=\Sdoor=\Stwo=\Sstar=\sigma$. If in addition the network is a single cycle,
+the ring force $\Fring=J/G$ is its affinity.
+\end{proposition}
+
+In pictograms, the door demand \eqref{eq:demand} at the two ends is
+\begin{align}
+\text{two sets:}\quad& \gd{\vgreturn}=\gd{\vgvisit},\ \ \gd{\vgtraffic}=2\;\gd{\vgvisit}
+\quad\Longrightarrow\quad \gd{\vgdemand}=0,\label{eq:end-two}\\[4pt]
+\text{single microstates:}\quad& \gd{\vgvisit}\;\gd{\vgreturn}=\gd{\vgin}\;\gd{\vgout}
+\quad\Longrightarrow\quad \gd{\vgdemand}^{\;2}=\gd{\vgcurrent}^{\;2} .\label{eq:end-single}
+\end{align}
+With two sets a set has a single door, so every visit is a return. A single microstate does not
+remember its door of entry, so the rate of a return is the rate of entry times the probability of
+leaving through the same door. Every entry of its matrix factorizes in the same way, so the matrix
+adds nothing to the jump rates between the sets, which are then the fluxes of all edges.
+
+If the label sequence of a coarse partition is a Markov chain, the label after a visit does not
+depend on the label before it, and every scattering matrix has rank one. There is then no door
+covariance and no demand beyond the net currents, so $\Sdoor=\Sone$. Part~(a) concerns the order of
+the labels only. With two sets the durations of the visits still give a lower bound on the entropy
+production \cite{Skinner2021PRL}.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_plane}
+\caption{The least compatible entropy production against the resolution of the partition
+and the length of the record. Each point stands for the record of length $L$ of a partition and
+has the value $\Sstar^{(L)}$. Along a column the value does not decrease with $L$. In the row
+of the scattering matrices, $L=3$, it can drop when the partition is refined
+(Prop.~\ref{prop:ladder}(b)), because merging sets turns long words into short ones (blue arrow).
+The multiscale value of Prop.~\ref{prop:ladder}(c), the largest packing bound over all coarsenings
+of a partition, cannot drop.}
+\label{fig:plane}
+\end{wide}
+\end{figure}
+
+\begin{proposition}[Between the ends]\label{prop:ladder}
+\textup{(a)} The apparent entropy production $\Sone$ does not decrease when the partition is refined, and
+neither does the least entropy production compatible with the whole label sequence.
+\textup{(b)} There is a network of ten microstates with nested partitions into four and into three
+sets such that the record of the finer partition is compatible with equilibrium, $\Sstar=0$,
+while the coarser one has $\Sdoor>0$. \textup{(c)} The \defn{multiscale value}
+$\Sms(\Pp)=\max\{\Stwo(\mathcal Q):\mathcal Q\text{ a coarsening of }\Pp\}$ never exceeds $\sigma$
+and does not decrease when $\Pp$ is refined; it vanishes for two sets and equals $\sigma$ for
+single microstates.
+\end{proposition}
+
+A visit to a merged set is, in the finer labels, a word of any length, since the system can cross
+back and forth between the merged sets before it leaves. The matrix of the merged set is the sum
+\eqref{eq:region} of all these words. The finer record of length three contains only the shortest of
+them, so the scattering matrices of a coarse partition are not functions of those of a finer one
+(Fig.~\ref{fig:plane}). Section~\ref{sec:region} describes the network of part~(b).
+
+The multiscale value avoids this loss, because it is the largest packing bound over all
+coarsenings. An observer who holds the fine label sequence holds all of them. A coarsening of $\Pp$ is
+also a coarsening of every refinement of $\Pp$, so refining $\Pp$ enlarges the family over which the
+maximum is taken.
+
+Some dissipation is invisible to every observer of the labels, whatever the length of the words.
+It happens, for example, when the dynamics has two independent coordinates and the labels depend on
+only one of them.
+
+\begin{proposition}[Sealed cycles]\label{prop:sealed}
+Let the microstates be pairs $(x,y)$ such that the jumps that change $x$ have rates independent of
+$y$ and leave $y$ unchanged, and the jumps that change $y$ have rates independent of $x$ and leave
+$x$ unchanged. If the labels depend on $x$ only, the law of the label process, durations included,
+does not depend on the dynamics of $y$, while $\sigma$ contains the full entropy production of the
+dynamics of $y$.
+\end{proposition}
+
+A futile cycle that runs in the same way at every position of a motor is of this kind. Cycles that
+lie inside one set and mix before the visit ends come close to this case. The exit of a visit is
+then nearly independent of its entry, so the scattering matrix of the set is nearly of rank one. The
+bounds of Sections~\ref{sec:set} and~\ref{sec:boundaries} then give little beyond the apparent
+entropy production, however strongly such a cycle is driven.

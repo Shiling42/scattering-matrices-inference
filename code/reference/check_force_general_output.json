@@ -1,0 +1,40 @@
+{
+ "networks": 290,
+ "networks_without_cycle": 1,
+ "sets_tested": 4680,
+ "sets_three_or_more_doors": 3112,
+ "T1_min_slack": -4.414730513203573e-14,
+ "T2_tests": 8224,
+ "T2_min_slack": -1.6393143886271081e-15,
+ "T3_tests": 289,
+ "T3_violations": 0,
+ "T4_boundaries": 1696,
+ "T4_min_slack_G": -1.6726856587673517e-16,
+ "T4_cycle_tests": 590,
+ "T4_cycle_min_slack": -1.5021514102362736e-15,
+ "tightness_set_three_or_more_doors_q10_q50_q90": [
+  0.7900551279306709,
+  0.9646992082229979,
+  0.9999999999999993
+ ],
+ "tightness_quadratic_version_q10_q50_q90": [
+  0.44306708119717403,
+  0.6810722132656422,
+  0.8924999837275521
+ ],
+ "share_of_sigma_circ_one_step_q10_q50_q90": [
+  0.5700997125464367,
+  0.797544855722414,
+  0.9624230125867367
+ ],
+ "share_of_sigma_circ_two_step_q10_q50_q90": [
+  0.7460009581935955,
+  0.8917839783803244,
+  0.9876019226998712
+ ],
+ "one_step_force_over_true_force_q10_q50_q90": [
+  0.5678422270350911,
+  0.8346467386209445,
+  0.9794679832002785
+ ]
+}

@@ -1,0 +1,14 @@
+% fonts.tex -- the one place where the fonts of text, mathematics and figures are chosen (design A, first choice).
+% Input by preamble.tex and by the figure wrapper in buildfig.sh.  amsmath must be loaded before this file.
+% Text: XCharter (Bitstream Charter, a sturdy serif drawn for low resolution, large x-height).
+% Mathematics: newtxmath with Charter letters.  Sans (headings, captions, tables, figure labels, label words XZY):
+% Source Sans Pro, scaled to the x-height of Charter.  Mono: Inconsolata.
+\usepackage[T1]{fontenc}
+\usepackage[scaled=0.97,semibold]{sourcesanspro}
+\usepackage[lining]{XCharter}
+\usepackage[xcharter,vvarbb]{newtxmath}
+\usepackage[scaled=0.92,varqu]{zi4}
+% label words (\lw = \mathsf) in the same sans as the figures and headings
+\DeclareMathAlphabet{\mathsf}{T1}{SourceSansPro-TLF}{m}{n}
+\SetMathAlphabet{\mathsf}{bold}{T1}{SourceSansPro-TLF}{sb}{n}
+\providecommand\sbseries{\fontseries{sb}\selectfont}

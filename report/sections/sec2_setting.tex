@@ -1,0 +1,381 @@
+\section{A hidden network observed through a partition}\label{sec:setting}
+
+\subsection{The entropy production is a sum of edge costs}\label{sec:network}
+
+The system is a continuous-time Markov jump process on a finite connected network of
+\defn{microstates} $i,j,\dots$, in which every allowed jump has an allowed reverse. It is observed in
+its stationary state. The \defn{flux} $\phi_{ij}$ is the mean number of jumps from $i$ to $j$ per unit
+time. The fluxes are then balanced at every microstate, $\sum_j\phi_{ij}=\sum_j\phi_{ji}$, and this
+common value $\lambda_i$ is the \defn{visit rate} of the microstate, the rate at which it is entered.
+Two microstates joined by jumps form an \defn{edge} $e=\{i,j\}$ with an orientation $i\to j$
+(Fig.~\ref{fig:cost}, left). Its two fluxes define its traffic, current, bias and force,
+\begin{equation}\label{eq:edge}
+\underbrace{\tau_e=\phi_{ij}+\phi_{ji}}_{\text{traffic}},\qquad
+\underbrace{j_e=\phi_{ij}-\phi_{ji}}_{\text{current}},\qquad
+\underbrace{\theta_e=\frac{j_e}{\tau_e}}_{\text{bias}},\qquad
+\underbrace{f_e=\ln\frac{\phi_{ij}}{\phi_{ji}}=2\artanh\theta_e}_{\text{force}} .
+\end{equation}
+The traffic of an edge is its dynamical activity, the time-symmetric counterpart of its current
+\cite{Maes2020}. The force is the thermodynamic force of the edge. The literature also calls it an
+affinity, a word that this note keeps for cycles.
+
+With Boltzmann's constant set to one, the entropy production rate of the network is
+$\sigma=\sum_ej_ef_e$, summed over all edges \cite{Schnakenberg1976,Seifert2012}. The
+\defn{affinity} of an oriented cycle $c$ of the network is
+$A_c=\sum_{e\in c}f_e$, the sum of the forces of its edges, each taken in the direction of the
+cycle. At equilibrium every flux equals its reverse, which is detailed balance. All currents, all
+affinities and $\sigma$ then vanish.
+
+\begin{figure}[!htb]
+\begin{wide}
+\centering
+\includegraphics{fig_cost}
+\caption{The entropy production of an edge is convex in its bias. Left: an edge of the
+hidden network with its two fluxes, and the four quantities derived from them with their
+pictograms. Right: the entropy production of an edge per unit traffic, $\psi(\theta)$, as a function
+of its bias $\theta$. The chord joins two edges with equal traffics and the biases $0.2$ and
+$0.8$. Kept apart, the two edges dissipate the value at the midpoint of the chord. The single edge
+that carries their total traffic and total current lies on the curve below it, so merging lowers
+the cost (Lemma~\ref{lem:merging}). The dashed line is the approximation $2\theta^2$ for a small
+bias.}
+\label{fig:cost}
+\end{wide}
+\end{figure}
+
+\begin{definition}[Edge cost]\label{def:cost}
+For $0\le D<K$,
+\begin{equation}\label{eq:cost}
+\cost(D,K)=2D\,\artanh\frac DK=D\,\ln\frac{K+D}{K-D},\qquad \psi(\theta)=\cost(\theta,1)=2\theta\artanh\theta ,
+\end{equation}
+with $\cost(0,0)=0$ and $\cost(K,K)=+\infty$ for $K>0$.
+\end{definition}
+
+The edge cost $\cost(D,K)$ is the entropy production of an edge with the traffic $K$ and a current
+of magnitude $D$. By \eqref{eq:edge} the product of the current and the force of an edge is
+$j_ef_e=\cost(\abs{j_e},\tau_e)=\tau_e\,\psi(\theta_e)$, so the entropy production of the network
+is a sum of edge costs,
+\begin{equation}\label{eq:sigma}
+\begin{gathered}\sigma=\sum_ej_ef_e=\sum_e\cost\big(\abs{j_e},\tau_e\big),\qquad\text{in pictograms}\\
+\gd{\vgheat}\;=\sum_{\text{edges}}\cost\Big(\big|\gd{\vgecurrent}\big|,\ \gd{\vgetraffic}\Big).\end{gathered}
+\end{equation}
+The edge cost increases with $D$ and decreases with $K$. It is homogeneous of degree one,
+$\cost(D,K)=K\psi(D/K)$, and jointly convex, because $\psi$ is convex. For a small bias it is close
+to $2D^2/K$.
+
+\begin{lemma}[Merging]\label{lem:merging}
+Let the edges of a family have traffics $\tau_e$ and currents $j_e$, in orientations fixed in
+advance. Then
+\begin{equation}\label{eq:merging}
+\sum_e\cost\big(\abs{j_e},\tau_e\big)\ \ge\ \cost\Big(\Big|\sum_ej_e\Big|,\ \sum_e\tau_e\Big),
+\end{equation}
+with equality if and only if all edges have the same bias.
+\end{lemma}
+
+An observer who knows only the total traffic and the total current of a family of edges therefore
+underestimates its entropy production, unless all its edges have the same bias
+(Fig.~\ref{fig:cost}, right). The merged edge has the traffic-weighted mean of the biases, and the
+convexity of $\psi$ puts its cost below the weighted mean of the costs. Every bound of the note
+recovers part of this hidden spread of the biases from the statistics of the labels.
+
+\subsection{The observer records the order of the sets visited}\label{sec:observer}
+
+The microstates are partitioned into $n\ge2$ \defn{sets}, denoted $X,Y,Z,W,U,V$
+(Fig.~\ref{fig:coarse}, first panel). In the theory of Markov chains the sets are lumps
+\cite{Kemeny1976finite}, and in stochastic thermodynamics they are the macrostates of a
+coarse-graining \cite{Esposito2012}. The observer sees which set the system occupies and keeps only
+the \defn{label sequence} of successive distinct labels, for example $\lw{\dots XZXZYZW\dots}$\,
+(third panel). A \defn{word} is a string of consecutive labels of this sequence, and its \defn{rate}
+is the mean number of its occurrences per unit time. The words of three labels are the visits of
+Section~\ref{sec:tables}.
+
+A word of two labels is a jump between two sets, and its rate sums the fluxes along all edges from
+one set to the other, $n_{\lw{XY}}=\sum_{i\in X}\sum_{j\in Y}\phi_{ij}$. Two sets with $n_{\lw{XY}}>0$ are
+\defn{neighbours}, and an unordered pair $b=\{X,Y\}$ of neighbours is a \defn{boundary}. Seen from
+one set $Z$, a neighbour $X$ is a \defn{door} of $Z$, written $Z|X$. A boundary thus has two sides,
+the door $X|Y$ of the set $X$ and the door $Y|X$ of the set $Y$. The \defn{coarse graph} has the
+sets as vertices and the boundaries as edges (second panel). If every set has at most two doors,
+it is a \defn{path} or a \defn{ring} of sets.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_coarse_graining}
+\caption{From the hidden network to the scattering matrix of a set. First panel: a hidden
+network of fifteen microstates in four sets. A piece of a hidden path (black) contains one
+visit to $Z$, which enters from $X$, makes three hidden jumps and leaves to $Y$. Second panel: the coarse graph draws each boundary, the whole bundle
+of edges between two sets, as one link. Seen from $Z$, the link to $X$ is the door $Z|X$. Third
+panel: the observer drops the times and keeps the order of the labels, the label sequence. A word of two labels is a jump between sets, and a word of three labels is a
+visit to its middle set, either a passage or a return. Fourth panel: the rates of the visits to
+$Z$ form its scattering matrix $N^Z$, drawn with darker shades for larger rates. Rows are doors of
+entry and columns doors of exit.}
+\label{fig:coarse}
+\end{wide}
+\end{figure}
+
+A boundary is the whole bundle of edges between its two sets, and the coarse graph draws the
+bundle as one line. An entry into $Z$ from $X$ can run along any edge of the boundary and land at
+any microstate of $Z$ that is joined to $X$. The label sequence records only that the visit came
+from $X$. Where the entries land stays hidden, and Section~\ref{sec:relays} shows that this is
+what lets a set remember its door of entry.
+
+The jumps across a boundary have a traffic, a net current and a force, like the jumps along an
+edge,
+\begin{equation}\label{eq:boundary}
+K_{XY}=n_{\lw{XY}}+n_{\lw{YX}},\qquad J_{XY}=n_{\lw{XY}}-n_{\lw{YX}},\qquad
+f_{XY}=\ln\frac{n_{\lw{XY}}}{n_{\lw{YX}}}=2\artanh\frac{J_{XY}}{K_{XY}} .
+\end{equation}
+For a boundary $b$ we also write $K_b$, $J_b$, $f_b$. Stationarity balances the net currents at
+every set, $\sum_XJ_{XZ}=0$. On a path of sets all net currents therefore vanish, and on a ring
+all boundaries carry the same net current, written $J$.
+
+Applied to the boundaries, the edge cost gives the \defn{apparent entropy production}
+\begin{equation}\label{eq:sone}
+\Sone=\sum_{\text{boundaries }b}\cost\big(\abs{J_b},K_b\big)=\sum_bJ_bf_b
+\end{equation}
+which uses the words of two labels only. It is the entropy production of a Markov chain on the sets
+with the fluxes $n_{\lw{XY}}$ \cite{Esposito2012}. The edges of a boundary form a family with the
+total traffic $K_b$ and the total current $J_b$, so Lemma~\ref{lem:merging} gives $\sigma\ge\Sone$.
+
+\subsection{The visits to a set form its scattering matrix}\label{sec:tables}
+
+A \defn{visit} to $Z$ is a sojourn in $Z$ between an entry from a door $X$ and the next exit to a
+door $Y$. In the label sequence it is the word $\lw{XZY}$, so $n_{\lw{XZY}}$ is the rate of such
+visits. These rates form the matrix
+\begin{equation}\label{eq:table}
+N^Z=\big(n_{\lw{XZY}}\big)_{X,Y}=\begin{pmatrix}\gd{\vgreturn}&\gd{\vgpassage}\\[4pt]\gd{\vgback}&\gd{\vgreturnR}\end{pmatrix}
+\quad\text{(two doors)},
+\end{equation}
+whose rows are indexed by the door of entry and whose columns by the door of exit
+(Fig.~\ref{fig:visit} and Fig.~\ref{fig:coarse}, fourth panel). A set with $d$ doors has a
+$d\times d$ matrix.
+
+We call $N^Z$ the \defn{scattering matrix} of $Z$. It is a classical object, and its entries are
+rates of events, not amplitudes. A row of $N^Z$, divided by the rate $n_{\lw{XZ}}$ of the entries
+through its door, gives the probabilities of the doors of exit. These are the reflection and
+transmission probabilities of the set, which the theory of Markov processes knows as exit or
+splitting probabilities. Time reversal transposes the matrix. Unlike the scattering matrix of a
+wave it is not unitary, and its row sums and column sums differ when a net current flows.
+
+The diagonal entries $n_{\lw{XZX}}$ are \defn{returns}, visits that leave through their door of
+entry, and the off-diagonal entries are \defn{passages}. Every visit ends, so the entries through
+$X$ are shared among the exits, and every exit ends a visit that began with an entry. The margins
+of the matrix are therefore jump rates between the sets,
+\begin{equation}\label{eq:margins}
+\sum_Yn_{\lw{XZY}}=n_{\lw{XZ}},\qquad\sum_Xn_{\lw{XZY}}=n_{\lw{ZY}},\qquad\sum_{X,Y}n_{\lw{XZY}}=\nu_Z ,
+\end{equation}
+where $\nu_Z=\sum_Xn_{\lw{XZ}}$ is the \defn{visit rate} of $Z$. It is the rate of the entries into
+$Z$, and it is not the sum of the visit rates of the microstates of $Z$, which also counts the jumps
+inside $Z$.
+
+The scattering matrices of all sets together form \defn{the record}. It contains the rates of all
+words of three labels and, through the margins, of all words of two labels. Longer words are further
+data (Sec.~\ref{sec:depth}).
+
+Time reversal turns the passage $\lw{XZY}$ into $\lw{YZX}$. This pair of passages between two doors
+$X,Y$ of $Z$ has a traffic, a current and a force,
+\begin{equation}\label{eq:passage}
+K^Z_{XY}=n_{\lw{XZY}}+n_{\lw{YZX}},\qquad J^Z_{XY}=n_{\lw{XZY}}-n_{\lw{YZX}},\qquad
+f^Z_{XY}=\ln\frac{n_{\lw{XZY}}}{n_{\lw{YZX}}},
+\end{equation}
+the \defn{passage traffic}, the \defn{passage current} and the \defn{passage force}. If $Z$ has two
+doors there is one pair, and we write $K^Z$ and $f^Z$ without subscripts. The passage current then
+equals the net current through the set, $J^Z_{XY}=J_{XZ}=J_{ZY}$, because the returns cancel in
+$n_{\lw{XZ}}-n_{\lw{ZX}}$.
+
+The \defn{door covariance}
+\begin{equation}\label{eq:kappa}
+\kappa_{Z|X}=\frac{n_{\lw{XZX}}}{\nu_Z}-\frac{n_{\lw{XZ}}}{\nu_Z}\,\frac{n_{\lw{ZX}}}{\nu_Z}
+=\frac{\gd{\vgreturn}}{\gd{\vgvisit}}-\frac{\gd{\vgin}}{\gd{\vgvisit}}\cdot\frac{\gd{\vgout}}{\gd{\vgvisit}}
+\end{equation}
+is the covariance, over the visits to $Z$, between the events ``the visit enters through $X$'' and
+``the visit leaves through $X$''. It is positive if visits tend to leave through their door of entry
+and negative if they tend to avoid it. For a set with two doors it has the same value at both
+doors, $\nu_Z^2\,\kappa_{Z|X}=n_{\lw{XZX}}\,n_{\lw{YZY}}-n_{\lw{XZY}}\,n_{\lw{YZX}}=\det N^Z$, and we
+write $\kappa_Z$. The pictogram of the door covariance is $\gt{\vgkappa}$.
+
+\paragraph{The scattering matrix of a known network.} An entry from $X$ lands at the microstate
+$c\in Z$ at the rate $e_X(c)=\sum_{i\in X}\phi_{ic}$, the flux along all edges from $X$ to $c$.
+By the Markov property the visit leaves $c$ for $Y$ with a probability $P_{c\to Y}$ that does not
+depend on how $c$ was reached. Therefore
+\begin{equation}\label{eq:table-formula}
+n_{\lw{XZY}}=\sum_{c\in Z}e_X(c)\,P_{c\to Y},
+\end{equation}
+and the exit probabilities solve the linear equations
+$P_{c\to Y}=\sum_{c'\in Z}P_{cc'}\,P_{c'\to Y}+\sum_{j\in Y}P_{cj}$ with the jump probabilities
+$P_{cj}=\phi_{cj}/\lambda_c$. The row of $X$ thus depends on where the entries from $X$ land.
+
+The rates of all words are functions of the fluxes alone (Rule~1 below), and so are $\sigma$ and all
+affinities. The occupations of the microstates are not fixed by the fluxes. For any positive
+occupation probabilities $\pi_i$, the jump rates $\phi_{ij}/\pi_i$ define a process with the
+stationary distribution $\pi$ and the same fluxes. Changing the occupations at fixed fluxes
+therefore changes every waiting time and none of these quantities.
+
+\subsection{A pictogram stands for the rate of a word}\label{sec:pictograms}
+
+A pictogram draws a word as an arrow through nodes and stands for its rate. A mark on the arrow
+combines the word with its reverse. Table~\ref{tab:quantities} in Appendix~\ref{app:symbols} lists
+the pictograms of the note, and three rules compute them from the fluxes (Table~\ref{tab:rules}).
+
+\begin{table}[!htb]
+\begin{wide}
+\centering
+\caption{The three rules of the pictograms and the identities that follow from them. A dot is a
+microstate, an enlarged dot its visit rate, and a square a set. In Rule~1 the numerator holds the
+jumps of the word and the denominator the microstates in between. In Rule~2 the sums run over the
+microstates of the set. The identities of the lower half are written for a set with two doors.
+Every line is an identity between rates. The conductance mark, the last pictogram of Rule~3, is
+defined in Section~\ref{sec:forces}.}\label{tab:rules}
+\small
+\renewcommand{\arraystretch}{2.2}\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.7cm}l@{}}
+\toprule
+Rule 1\ \ weight &
+$\vgdiag[1.5]{m,m,m,m}{w}{1,4}=\dfrac{\vgdiag[1.5]{m,m}{w}{1,2}\ \ \vgdiag[1.5]{m,m}{w}{1,2}\ \ \vgdiag[1.5]{m,m}{w}{1,2}}{\vgcanvas[1.5]{M}{}\ \ \vgcanvas[1.5]{M}{}}$\\[12pt]
+Rule 2\ \ hidden paths &
+$\vgpassage[1.5]=\displaystyle\sum\vgdiag[1.5]{x,m,x}{w}{1,3}+\sum\vgdiag[1.5]{x,m,m,x}{w}{1,4}+\cdots$\\[6pt]
+Rule 3\ \ reversal;\newline the marks &
+$\vgcross[1.5]=\vgpassage[1.5]+\vgback[1.5]$,\quad
+$\vgpcurrent[1.5]=\vgpassage[1.5]-\vgback[1.5]$,\quad
+$\vgpforce[1.5]=\ln\dfrac{\vgpassage[1.5]}{\vgback[1.5]}$\\[6pt]
+ & $\vgeheat[1.5]=\vgecurrent[1.5]\times\vgeforce[1.5]=\cost\big(\big|\vgecurrent[1.5]\big|,\ \vgetraffic[1.5]\big)$,\quad
+$\vgecond[1.5]=\vgecurrent[1.5]\big/\vgeforce[1.5]$\\\midrule
+closing &
+$\vgreturn[1.5]+\vgpassage[1.5]=\vgin[1.5]$,\qquad$\vgreturnR[1.5]+\vgpassage[1.5]=\vgoutR[1.5]$\\
+factorization &
+$\vgcut[1.5]{x,m,x}{w}{1,3}{2}\times\vgcanvas[1.5]{M}{}=\vgdiag[1.5]{x,m}{w}{1,2}\times\vgdiag[1.5]{m,x}{w}{1,2}$\\
+forces add in series &
+$\vgdiag[1.5]{x,m,x}{f}{1,3}=\vgdiag[1.5]{x,m}{f}{1,2}+\vgdiag[1.5]{m,x}{f}{1,2}$,\quad
+$\vgdiag[1.5]{m,m,m}{f}{1,3}=\vgdiag[1.5]{m,m}{f}{1,2}+\vgdiag[1.5]{m,m}{f}{1,2}$\\
+\bottomrule
+\end{tabular}
+\end{wide}
+\end{table}
+
+\paragraph{How a pictogram is read.} A dot is a microstate, a square is a set, and a wide square is
+a region, two sets merged into one (Sec.~\ref{sec:series}). An arrow with one head is a word. An end
+of the arrow outside the nodes lies in a neighbouring set that is not drawn. An arrow that enters a
+square from the left therefore comes through one door, and an arrow that leaves to the right goes
+through another. For example, $\gt{\vgin}$ and $\gt{\vgout}$ are the jumps $n_{\lw{XZ}}$ and
+$n_{\lw{ZX}}$ through the door $X$ of the set $Z$, $\gt{\vgreturn}$ is the return $n_{\lw{XZX}}$, $\gt{\vgpassage}$ is the
+passage $n_{\lw{XZY}}$, and $\gt{\vgdiag}{s,s}{w}{1,2}$ is the jump $n_{\lw{XY}}$ between two drawn
+sets.
+
+A set with more than two doors is drawn with the two doors that the formula concerns, or with all of
+them, as in $\vghub[1.1]{3}{1}{3}{w}$\,, when the others matter. A filled node carries no arrow and
+stands for its visit rate, $\gt{\vgvisit}=\nu_Z$ for a set and $\gt{\vgcanvas}{M}{}=\lambda_c$ for a
+microstate. Blue marks a jump between two adjacent nodes, purple a word that returns to where it
+started, and vermilion a word that passes on.
+
+Four marks combine a word $w$ with the reversed word $\rv w$, with the same meaning on every word,
+\begin{equation}\label{eq:marks}
+\underbrace{n_w+n_{\rv w}}_{\text{traffic: two heads}},\quad
+\underbrace{n_w-n_{\rv w}}_{\text{net current: double shaft}},\quad
+\underbrace{\ln\frac{n_w}{n_{\rv w}}}_{\text{force: battery}},\quad
+\underbrace{(n_w-n_{\rv w})\ln\frac{n_w}{n_{\rv w}}}_{\text{irreversibility: wavy line}} .
+\end{equation}
+By \eqref{eq:cost} the last mark is the edge cost of the net current and the traffic of the word.
+On an edge it is the entropy production of the edge, and a wavy line without nodes, $\gt{\vgheat}$,
+is $\sigma$. A wavy line at a square, $\gt{\vgheatset}$, is the entropy production of the edges
+that have an end in the set (Sec.~\ref{sec:vcost}). The definitions \eqref{eq:edge}, \eqref{eq:boundary} and \eqref{eq:passage} are these
+marks, so $\gt{\vgetraffic}$, $\gt{\vgbtraffic}$ and $\gt{\vgcross}$ are the traffics $\tau_e$,
+$K_{XY}$ and $K^Z_{XY}$. A boundary can also be drawn as a door, with one of its sets. Then
+$\gt{\vgtraffic}$ is the same number $K_{XZ}$, and $\gt{\vgcurrent}$ is the net current $J_{XZ}$ into
+the set.
+
+\paragraph{Three rules give the rate of every word.}
+\begin{enumerate}[label=\textup{Rule \arabic*},leftmargin=3.6em,itemsep=3pt]
+\item (\emph{weight of a word of microstates}). A word of microstates has the rate
+\begin{equation}\label{eq:rule1}
+n_{i_0i_1\dots i_m}=\frac{\phi_{i_0i_1}\,\phi_{i_1i_2}\cdots\phi_{i_{m-1}i_m}}{\lambda_{i_1}\cdots\lambda_{i_{m-1}}} ,
+\end{equation}
+the product of the fluxes of its jumps divided by the product of the visit rates of the
+microstates in between. By the Markov property, after an arrival at $i$ the next jump leads to $j$
+with probability $\phi_{ij}/\lambda_i$, whatever happened before.
+\item (\emph{sum over hidden paths}). A word of two or more labels has consecutive labels
+distinct. Its rate is the sum of the rates of all words of microstates that it contains. These
+are the words that visit the sets in the order of the word, with one microstate in the first and in
+the last set and any positive number of microstates, not necessarily distinct, in each set in
+between. The word of one label $Z$ has the rate $\nu_Z$, the rate of the entries into $Z$
+(Sec.~\ref{sec:tables}).
+\item (\emph{reversal}). Time reversal reverses every arrow. It replaces every flux $\phi_{ij}$
+by $\phi_{ji}$, leaves the visit rates unchanged, and sends the rate of a word to the rate of the
+reversed word.
+\end{enumerate}
+Three identities follow from the rules.
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+\item \emph{Closing.} Summing a word over its last letter gives the word without it. For a word
+of microstates this is $\sum_j\phi_{ij}=\lambda_i$. For a word of sets one uses in addition that a
+visit to a set ends with probability one (Appendix~\ref{app:calculus}). Summing over the first
+letter does the same, because the fluxes are balanced, $\sum_j\phi_{ji}=\lambda_i$. These are the
+margins \eqref{eq:margins}.
+\item \emph{Factorization.} A word factorizes where it passes through a microstate $c$,
+$n_{\lw{X}c\lw{Y}}\,\lambda_c=n_{\lw{X}c}\,n_{c\lw{Y}}$. By Rule~1 the next jump from $c$ does not
+depend on the past, so the exit of a visit to a microstate is independent of its entry. A
+microstate thus has a scattering matrix of rank one, all its door covariances vanish, and the
+product of its two passages between a pair of doors equals the product of its two returns.
+\item \emph{Forces add in series.} In the ratio of a word of microstates and its reverse the visit
+rates cancel. The force of the word is therefore the sum of the forces of its edges, and around a
+closed word it is the affinity of the cycle. For a microstate between two doors,
+$f^c_{XY}=f_{Xc}+f_{cY}$.
+\end{itemize}
+A set with several microstates can violate the last two identities. Its violation of factorization
+is the door covariance \eqref{eq:kappa}, the part of a return that is not the product of an entry
+and an exit. Its violation of the addition of forces is the excess passage force of
+Section~\ref{sec:forces}. The rules extend to words of any length (Sec.~\ref{sec:calculus}).
+
+
+\subsection{What can be inferred from a record}\label{sec:infer}
+
+Many networks have the same record, and the observer cannot tell them apart. What the record
+implies for the observed system is what holds for all of them.
+
+\begin{definition}[Least compatible entropy production]\label{def:sstar}
+A network is \defn{compatible} with a record if, for some assignment of its microstates to the
+labels, it has the scattering matrices of the record. It may have any finite number of microstates and
+any topology. $\Sstar$ denotes the infimum of the entropy production $\sigma$ over all networks
+compatible with the record.
+\end{definition}
+
+A function of the record is therefore a valid lower bound on the entropy production of the observed system if and only if it
+never exceeds $\Sstar$. It cannot be improved without further data if and only if it equals
+$\Sstar$. We call a bound \defn{tight} for a record if it equals $\Sstar$, and \defn{exact} if it
+equals the entropy production of the network that produced the record. The same convention is
+used for forces in Section~\ref{sec:forces}.
+
+\subsection{The running example is a triangle with two lanes}\label{sec:example}
+
+\begin{figure}[!htb]
+\begin{wide}
+\centering
+\includegraphics{fig_example}
+\caption{The running example and four nested partitions of its microstates. Left: six
+microstates on an outer and an inner lane, joined at every position by an exchange edge. The legend
+gives the fluxes of the three kinds of edges, and the two lanes carry opposite net currents.
+Right: four nested partitions of the six microstates, in which each hull is one set. The bars give the share of $\sigma$ that is
+recovered from the words of two labels (grey, the apparent entropy production $\Sone$) and from the
+words of three labels (black, the packing bound $\Stwo$ of Theorem~\ref{thm:two}). $\Pp_6$ resolves
+every microstate, and $\Pp_3$ groups the two microstates of each position. $\Pp_4$ splits one
+position of $\Pp_3$ into its two microstates, and $\Pp_2$ merges two positions of $\Pp_3$.}
+\label{fig:example}
+\end{wide}
+\end{figure}
+
+Six microstates lie at the three positions of a triangle, on an outer and an inner lane
+(Fig.~\ref{fig:example}). On every edge the outer lane carries the flux $4$ clockwise and $1$
+anticlockwise, and the inner lane carries the flux $1$ clockwise and $2$ anticlockwise. The lanes
+exchange at each position with the flux $1$ in each direction, and the entropy production is
+$\sigma=21\ln2$. Take the three positions as sets, and for a set $Z$ let $X$ be the previous
+position in the clockwise sense and $Y$ the next one. Each boundary between two positions consists
+of two edges, one on each lane. A visit that enters a position from the previous one therefore
+lands at its outer or at its inner microstate, and the observer cannot tell which.
+
+Every boundary has $\gt{\vgbtraffic}=8$ and $\gt{\vgbcurrent}=2$, and every set has
+\begin{equation}\label{eq:extable}
+N^Z=\frac1{23}\begin{pmatrix}37&78\\32&37\end{pmatrix}:\quad
+\gd{\vgin}=5,\ \ \gd{\vgout}=3,\ \ \gd{\vgvisit}=8,\ \ \gd{\vgkappa}<0 .
+\end{equation}
+The apparent entropy production is \NUMexOnePct\% of $\sigma$. The net current $2$ of a boundary is
+the difference of the opposite lane currents $3$ and $1$, so most of the dissipation of the lanes is
+not visible in the jumps between the sets. In the scattering matrix the lanes appear as a negative
+door covariance. Entries from $X$ arrive mostly on the outer lane, which leads on to $Y$. Entries
+from $Y$ arrive mostly on the inner lane, which leads on to $X$.

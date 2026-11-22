@@ -1,0 +1,103 @@
+% fig_calculus: the calculus of words (Sec. 7), figure language v2.1.
+% Left: the word XZ1Z2Y drawn on the hidden network (blobs Z1, Z2 in tZa, tZb; chips X, Y). One realised path in
+%   ink: thick arrows = jumps across a boundary (a block Phi of fluxes), thin ink = hidden jumps inside a set (summed
+%   by the propagator Gamma). The other edges of each boundary are bedge strands. Below: the factors on the grid of
+%   the drawing and Eq. (eq:product) for this word; a key with the two line styles.
+% Right: a cut. Top: through a single microstate c the word factorizes (pictograms of Eq. eq:cutrule / Prop. Cuts a).
+%   Bottom: through a set Z the rate is a_u^T Gamma_Z b_v, a sum over the microstates on the cut (Prop. Cuts b).
+%   Both cuts sit on one vertical line x = 1.2 of the right panel.
+% Local styles: jmp (jump across a boundary), hid (hidden jump in a set), strm (a stream at a cut), cut, tickl, fac,
+%   mean (one line of meaning).
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round,
+  jmp/.style={draw=ink0,line width=1.15pt,-{Stealth[length=4.6pt,width=4pt]}},
+  hid/.style={draw=ink0,line width=0.6pt,-{Stealth[length=3pt,width=2.6pt]}},
+  strm/.style={draw=ink0,line width=0.7pt,-{Stealth[length=3.4pt,width=3pt]}},
+  cut/.style={draw=ink2,line width=0.6pt,dash pattern=on 2.2pt off 1.6pt,line cap=butt},
+  tickl/.style={draw=axisc,line width=0.5pt},
+  fac/.style={font=\footnotesize,text=ink,inner sep=0pt,anchor=base},
+  mean/.style={font=\scriptsize\sffamily,text=ink2,align=left,inner sep=0pt},
+  ]
+% ================================================================= 1  the rate of a word is a product of matrices
+\node[plabel,anchor=base west,inner sep=0pt] at (0,4.80) {The rate of a word is a product of matrices};
+\def\yw{3.20}% height of the word
+\draw[blob=Za] plot[smooth cycle,tension=0.6] coordinates
+  {(0.88,3.25) (1.10,3.95) (2.05,4.30) (3.02,3.98) (3.22,3.15) (2.85,2.45) (1.85,2.30) (1.05,2.58)};
+\draw[blob=Zb] plot[smooth cycle,tension=0.6] coordinates
+  {(4.18,3.25) (4.40,3.95) (5.35,4.30) (6.32,3.98) (6.52,3.15) (6.15,2.45) (5.15,2.30) (4.35,2.58)};
+\node[setlabel] at (1.18,2.82) {$Z_1$};
+\node[setlabel] at (4.48,2.82) {$Z_2$};
+\node[chip=X] (X) at (0.25,\yw) {$X$};
+\node[chip=Y] (Y) at (6.85+0.40,\yw) {$Y$};
+\foreach \n/\x/\y in {a/1.25/\yw, b/1.95/2.68, c/2.75/\yw, d/2.20/3.88,
+                      e/4.55/\yw, f/5.25/2.68, h/6.05/\yw, g/5.50/3.88}
+  \coordinate (\n) at (\x,\y);
+\draw[iedge] (a)--(b) (b)--(c) (a)--(d) (d)--(c) (b)--(d)
+             (e)--(f) (f)--(h) (e)--(g) (g)--(h) (f)--(g);
+% the other edges of the three boundaries
+\draw[bedge] (X.east) -- (d) (d)--(g) (c)--(g) (g) -- (Y.west);
+% the realised path: jump in, two hidden jumps, jump across, two hidden jumps, jump out
+\draw[jmp,shorten >=2.6pt] (X.east) -- (a);
+\draw[hid,shorten <=2.4pt,shorten >=2.6pt] (a) -- (b);
+\draw[hid,shorten <=2.4pt,shorten >=2.6pt] (b) -- (c);
+\draw[jmp,shorten <=2.4pt,shorten >=2.6pt] (c) -- (e);
+\draw[hid,shorten <=2.4pt,shorten >=2.6pt] (e) -- (f);
+\draw[hid,shorten <=2.4pt,shorten >=2.6pt] (f) -- (h);
+\draw[jmp,shorten <=2.4pt] (h) -- (Y.west);
+\foreach \n in {a,b,c,d,e,f,g,h} \node[ms] at (\n) {};
+% the factors, each under its place
+\def\yf{1.50}
+\draw[tickl] (0.66,\yw-0.14) -- (0.66,\yf+0.30);
+\draw[tickl] (3.65,\yw-0.14) -- (3.65,\yf+0.30);
+\draw[tickl] (6.84,\yw-0.14) -- (6.84,\yf+0.30);
+\draw[bracem] (1.05,2.12) -- (3.05,2.12);
+\draw[bracem] (4.35,2.12) -- (6.35,2.12);
+\node[fac] at (0.66,\yf) {$\Phi_{XZ_1}$};
+\node[fac] at (2.05,\yf) {$\Gamma_{Z_1}$};
+\node[fac] at (3.65,\yf) {$\Phi_{Z_1Z_2}$};
+\node[fac] at (5.35,\yf) {$\Gamma_{Z_2}$};
+\node[fac] at (6.84,\yf) {$\Phi_{Z_2Y}$};
+\node[font=\footnotesize,text=ink,inner sep=0pt,anchor=base] at (3.65,0.90)
+  {$n_{\mathsf{XZ_1Z_2Y}}=\mathbf 1^{\mathsf T}\,\Phi_{XZ_1}\,\Gamma_{Z_1}\,\Phi_{Z_1Z_2}\,\Gamma_{Z_2}\,\Phi_{Z_2Y}\,\mathbf 1$};
+% key
+\draw[jmp] (0.05,0.47) -- (0.62,0.47);
+\node[mean,anchor=base west] at (0.82,0.41) {jump across a boundary: a block of fluxes};
+\draw[hid] (0.05,0.12) -- (0.62,0.12);
+\node[mean,anchor=base west] at (0.82,0.06) {stay in a set: its propagator};
+% ================================================================= 2  cutting a word
+\begin{scope}[shift={(8.55,0)}]
+\node[plabel,anchor=base west,inner sep=0pt] at (0,4.80) {Cutting a word at a microstate or at a set};
+\def\xc{1.20}% the cut
+\def\xf{2.75}% left edge of the formulas
+% --- through a microstate
+\node[lbl,anchor=base west,inner sep=0pt] at (0,4.25) {through a microstate};
+\coordinate (cc) at (\xc,3.45);
+\draw[strm,shorten >=2.6pt] (0.30,3.85) to[out=0,in=150] (cc);
+\draw[strm,shorten >=2.6pt] (0.30,3.05) to[out=0,in=-150] (cc);
+\draw[strm,shorten <=2.4pt] (cc) to[out=30,in=180] (2.10,3.85);
+\draw[strm,shorten <=2.4pt] (cc) to[out=-30,in=180] (2.10,3.05);
+\draw[cut] (\xc,3.00) -- (\xc,4.05);
+\node[ms] at (cc) {};
+\node[lbl,anchor=north,inner sep=0pt] at (\xc,2.92) {$c$};
+\node[font=\footnotesize,text=ink,anchor=base west,inner sep=0pt] at (\xf,3.45)
+  {$\vgcut[3.15]{x,m,x}{w}{1,3}{2}\;\times\;\vgcanvas[3.15]{M}{}\;=\;\vgdiag[3.15]{x,m}{w}{1,2}\;\times\;\vgdiag[3.15]{m,x}{w}{1,2}$};
+\node[mean,anchor=base west] at (\xf,2.98) {a product: no memory across the cut};
+% --- through a set
+\node[lbl,anchor=base west,inner sep=0pt] at (0,2.45) {through a set};
+\draw[blob=Z,rounded corners=6pt] (\xc-0.50,0.06) rectangle (\xc+0.50,2.22);
+\node[setlabel] at (\xc-0.25,1.97) {$Z$};
+\foreach \k/\y in {1/1.62,2/1.12,3/0.62} {
+  \coordinate (p\k) at (\xc,\y);
+  \draw[strm,shorten >=2.6pt] (0.30,\y) -- (p\k);
+  \draw[strm,shorten <=2.4pt] (p\k) -- (2.10,\y);}
+% one stream through each microstate on the cut; the rate is their sum
+\foreach \y in {1.37,0.87} \node[font=\footnotesize,text=ink2,inner sep=0pt] at (\xc+0.30,\y) {$+$};
+\draw[cut] (\xc,-0.10) -- (\xc,2.36);
+\foreach \k in {1,2,3} \node[ms] at (p\k) {};
+\node[lbl,anchor=east,inner sep=1.5pt] at (0.30,1.12) {$a_u$};
+\node[lbl,anchor=west,inner sep=1.5pt] at (2.10,1.12) {$b_v$};
+\node[font=\footnotesize,text=ink,anchor=base west,inner sep=0pt] at (\xf,1.30)
+  {$n_{u\mathsf Zv}=a_u^{\mathsf T}\,\Gamma_Z\,b_v$};
+\node[mean,anchor=base west] at (\xf,0.83) {a sum over the microstates on the cut:};
+\node[mean,anchor=base west] at (\xf,0.47) {rank at most their number};
+\end{scope}
+\end{tikzpicture}%

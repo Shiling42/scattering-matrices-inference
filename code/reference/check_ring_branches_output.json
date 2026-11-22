@@ -1,0 +1,16 @@
+{
+ "part1_cases": 4000,
+ "part1_max_relative_difference": 4.103957410689269e-16,
+ "part2_records": 600,
+ "part2_max_record_error": 2.811528321907031e-16,
+ "part2_max_sigma_minus_JA": 1.0770246578415651e-14,
+ "part2_single_cycle": 600,
+ "part2_max_Fring_formula_error": 7.350116896381275e-16,
+ "part2_min_A_minus_F": -7.239368503998449e-16,
+ "part2_max_gap_eps2": 0.11393564552143176,
+ "part2_max_gap_eps4": 0.002954690805007533,
+ "part2_max_gap_eps6": 3.0203313024785117e-05,
+ "part2_max_winding_affinity_checked": 524,
+ "part2_max_winding_affinity_error": 1.0640484571446674e-14,
+ "part2_max_JoverG_minus_A": 4.182815841156396e-12
+}

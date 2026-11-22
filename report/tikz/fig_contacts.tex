@@ -1,0 +1,84 @@
+% fig_contacts: contact distributions on one boundary (Sec. 4.2, Eq. eq:contact, Theorem thm:sstar).
+% Drawn after fig_wall_max of note 12: X side blue, Y side orange, the edges of the boundary ink.
+% Left: two neutral rooms X and Y; relays of X blue (contact biases +0.8, -0.4), relays of Y orange (+0.5, -0.1);
+%   every contact has traffic 1 (K = 2, J = 0.4). Four ink edges, width = traffic (0.75, 0.25, 0.25, 0.75);
+%   the two edges of the upper relay of X have bias +0.8, those of the lower one -0.4.
+% Right: three rows on one bias axis [-1,1]: stems for the contacts of X (blue), of Y (orange), of the edges (ink);
+%   stem height = traffic; a triangle marks the common mean bias J/K = 0.2 on every row.
+%   Cost column: bar length = int psi d(distribution), psi(t) = 2 t artanh t weighted by traffic:
+%   X 2.097, Y 0.569, edges 2.097; grey = apparent entropy production K psi(J/K) = 2 psi(0.2) = 0.162;
+%   dashed outline = sum of X and Y, 2.666.
+% Local macros: \mn (math minus), \xa/\sa (bias axis), \ystem (cm per unit traffic), \cx/\cs (cost scale),
+%   \row (axis of one row), \stem (one atom), \cbar (one cost bar).
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round]
+\newcommand\mn{\ensuremath{-}}
+\tikzset{
+  axisline/.style={draw=ink2,line width=0.5pt},
+  stem/.style={draw=#1,line width=1.6pt,line cap=butt},
+  stemhead/.style={circle,fill=#1,draw=white,line width=0.5pt,inner sep=0pt,minimum size=4.8pt},
+  crelay/.style={relay,fill=#1,minimum size=8pt},
+}
+% ================================================================= left: relays and edges
+\node[plabel,anchor=west,inner sep=0pt] at (0,4.75) {Relays of two sets meet at one boundary};
+\draw[nroom] (0.10,0.60) rectangle (1.85,4.05);
+\draw[nroom] (3.35,0.60) rectangle (5.10,4.05);
+\node[lbl] at (0.40,3.75) {$X$};
+\node[lbl] at (4.80,3.75) {$Y$};
+\coordinate (x1) at (1.40,3.00); \coordinate (x2) at (1.40,1.60);
+\coordinate (y1) at (3.80,3.00); \coordinate (y2) at (3.80,1.60);
+\draw[ink0,line width=1.8pt] (x1) -- (y1);
+\draw[ink0,line width=0.6pt] (x1) -- (y2);
+\draw[ink0,line width=0.6pt] (x2) -- (y1);
+\draw[ink0,line width=1.8pt] (x2) -- (y2);
+\node[crelay=pblue] at (x1) {}; \node[crelay=pblue] at (x2) {};
+\node[crelay=porange] at (y1) {}; \node[crelay=porange] at (y2) {};
+% ================================================================= right: three distributions of bias
+\def\xa{10.40}\def\sa{2.15}\def\ystem{0.72}
+\def\cx{13.70}\def\cs{0.80}
+\node[plabel,anchor=west,inner sep=0pt] at (6.15,4.75) {The edges must spread both contact distributions};
+% faint guides through the two atoms of X
+\foreach \t in {-0.4,0.8}
+  \draw[draw=gridc,line width=0.6pt,dash pattern=on 1.5pt off 1.5pt] ({\xa+\sa*\t},0.95) -- ({\xa+\sa*\t},4.15);
+\def\row#1#2{% y, label
+  \draw[axisline] ({\xa-\sa},#1) -- ({\xa+\sa},#1);
+  \fill[ink2] ({\xa+\sa*0.2},#1-0.03) -- ++(-0.07,-0.13) -- ++(0.14,0) -- cycle;
+  \node[lbl,anchor=east,align=right,inner sep=0pt] at ({\xa-\sa-0.20},#1+0.30) {#2};}
+\def\stem#1#2#3#4{% y, bias, traffic, colour
+  \draw[stem=#4] ({\xa+\sa*#2},#1) -- ++(0,\ystem*#3);
+  \node[stemhead=#4] at ({\xa+\sa*#2},{#1+\ystem*#3}) {};}
+\def\cbar#1#2#3{% y of the bar centre, cost, colour
+  \fill[#3] (\cx,#1-0.12) rectangle ++(\cs*#2,0.24);}
+\row{3.35}{contacts of $X$}
+\stem{3.35}{0.8}{1}{pblue}\stem{3.35}{-0.4}{1}{pblue}
+\row{2.15}{contacts of $Y$}
+\stem{2.15}{0.5}{1}{porange}\stem{2.15}{-0.1}{1}{porange}
+\row{0.95}{edges of the\\boundary}
+\stem{0.95}{0.8}{1}{ink0}\stem{0.95}{-0.4}{1}{ink0}
+\foreach \t/\l in {-1/{\mn1},0/{0},1/{1}}{
+  \draw[axisline] ({\xa+\sa*\t},0.95) -- ++(0,-0.07);
+  \node[sub,anchor=north,inner sep=0pt] at ({\xa+\sa*\t},0.80) {\l};}
+\node[sub,anchor=north west,inner sep=0pt] at ({\xa+\sa+0.28},0.80) {bias};
+% ----------------------------------------------------------------- costs on one scale
+\node[sub,anchor=south west,inner sep=0pt] at (\cx,4.00) {cost};
+\draw[axisline] (\cx,0.88) -- (\cx,3.90);
+\cbar{3.65}{2.0967}{pblue}
+\cbar{2.45}{0.5694}{porange}
+\draw[draw=muted,line width=0.5pt,dash pattern=on 2pt off 1.5pt] (\cx,1.40-0.12) rectangle ++(\cs*2.6661,0.24);
+\cbar{1.40}{2.0967}{ink0}
+\cbar{1.08}{0.1622}{axisc}
+% ================================================================= one key, on one line under both panels
+\begin{scope}[every node/.style={sub,anchor=west,inner sep=0pt}]
+\draw[ink0,line width=0.6pt] (0.02,0.19) -- ++(0.30,0);
+\draw[ink0,line width=1.8pt] (0.42,0.19) -- ++(0.30,0);
+\node (k1) at (0.84,0.19) {width: traffic of an edge};
+\node (k2) at ([xshift=0.42cm]k1.east) {$\blacktriangle$ common mean bias $J/K$};
+\fill[pblue]   ([xshift=0.42cm,yshift=-0.07cm]k2.east) coordinate (k3) rectangle ++(0.16,0.14);
+\fill[porange] ([xshift=0.18cm]k3) rectangle ++(0.16,0.14);
+\fill[ink0]    ([xshift=0.36cm]k3) rectangle ++(0.16,0.14);
+\node (k3t) at ([xshift=0.60cm,yshift=0.07cm]k3) {cost of each distribution};
+\fill[axisc] ([xshift=0.42cm,yshift=-0.07cm]k3t.east) coordinate (k4) rectangle ++(0.30,0.14);
+\node (k4t) at ([xshift=0.38cm,yshift=0.07cm]k4) {apparent entropy production};
+\draw[draw=muted,line width=0.5pt,dash pattern=on 2pt off 1.5pt] ([xshift=0.42cm,yshift=-0.07cm]k4t.east) coordinate (k5) rectangle ++(0.30,0.14);
+\node at ([xshift=0.38cm,yshift=0.07cm]k5) {$X$ and $Y$ added};
+\end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,77 @@
+% fig_mixture: one position Z of the running example (doors X = previous, Y = next position).
+% Left: the scattering matrix N^Z = (1/23)(37 78; 32 37) as a heat map on the blue ramp (shades only),
+%   heads are chips, with a ramp key.
+% Middle, top: the true interior: two microstates (outer lane blue X->Y, inner lane orange Y->X) joined
+%   by a thin grey exchange edge.  Middle, bottom: the cheapest mixture with the same matrix: the same
+%   two lanes and returns, carried by two relays without exchange.  Both rooms draw the same visit streams
+%   (passage + return U-turn of each lane); stroke width follows the rate.
+% Right: the two costs on one scale: pale = true entropy production of the edges at the set (9.70),
+%   ink = lower bound, the visit cost of the matrix (6.73), drawn on a pale track of the true value; the bar
+%   prints its share of the true value (\NUMexDoorPct = 69 %, numbers.tex), in the manner of fig_door.
+\providecommand{\NUMexDoorPct}{69}
+% Local styles: stream=<door>/<width> (lane with a width), xedge (exchange edge), \mroom (room + streams),
+%   \cbar (cost bar).
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round,
+  stream/.style args={#1/#2}{lane=#1,line width=#2},
+  head/.style={sub,text=ink2,inner sep=0pt},
+  xedge/.style={draw=muted,line width=0.7pt},
+  ]
+% ------------------------------------------------------------------ geometry
+\def\bx{10.6}   % left edge of the bars
+\def\bs{0.385}   % cm per unit of entropy production (the true value spans 3.73 cm)
+% room centred at (#1,#2); #3 = 1 draws the exchange edge
+\newcommand{\mroom}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \draw[room] (-1.85,-0.92) rectangle (1.85,0.92);
+  \doorv{-1.85}{-0.68}{0.68} \doorv{1.85}{-0.68}{0.68}
+  \node[lbl] at (-1.58,-0.74) {$Z$};
+  \node[chip=X] at (-2.32,0.86) {$X$}; \node[chip=Y] at (2.32,0.86) {$Y$};
+  % returns: U-turns at the door of entry
+  \draw[stream=X/0.80pt] (-2.45,0.555) -- (-1.2,0.555) arc[start angle=90,end angle=-90,radius=0.075] -- (-2.45,0.405);
+  \draw[stream=Y/0.45pt] (2.45,-0.52) -- (1.2,-0.52) arc[start angle=270,end angle=90,radius=0.06] -- (2.45,-0.40);
+  % passages: the two lanes
+  \draw[stream=X/1.60pt] (-2.45,0.24) -- (2.45,0.24);
+  \draw[stream=Y/0.66pt] (2.45,-0.24) -- (-2.45,-0.24);
+  \ifnum#3=1 \draw[xedge] (0,0.24) -- (0,-0.24); \fi
+  \node[relay] at (0,0.24) {}; \node[relay] at (0,-0.24) {};
+  \end{scope}}
+% cost bar at height #1: #2 value, #3 = 1 prints the share of the true value, #4 label
+\def\ctrue{9.70}
+\newcommand{\cbar}[4]{%
+  \draw[axisc,line width=0.5pt] (\bx,#1-0.30) -- (\bx,#1+0.30);
+  \filldraw[fill=qempty,draw=muted,line width=0.3pt] (\bx,#1-0.15) rectangle (\bx+\bs*\ctrue,#1+0.15);
+  \ifnum#3=1
+    \fill[qcert] (\bx,#1-0.15) rectangle (\bx+\bs*#2,#1+0.15);
+    \node[lbl,anchor=west,inner sep=0pt] at (\bx+\bs*\ctrue+0.14,#1) {\NUMexDoorPct\,\%};
+  \fi
+  \node[lbl,anchor=north west,inner sep=0pt,align=left] at (\bx,#1-0.30) {#4};}
+% ================================================================== left: the matrix
+\node[plabel,anchor=base west,inner sep=0pt] at (0,5.2) {The matrix of one position};
+\begin{scope}[shift={(1.5,2.03)}]
+  \def\c{1.15}
+  \node[numcell,minimum size=\c cm,fill=heat!47] at (0,\c) {};   % XZX 37/23
+  \node[numcell,minimum size=\c cm,fill=heat!88] at (\c,\c) {};  % XZY 78/23
+  \node[numcell,minimum size=\c cm,fill=heat!41] at (0,0) {};    % YZX 32/23
+  \node[numcell,minimum size=\c cm,fill=heat!47] at (\c,0) {};   % YZY 37/23
+  \node[chip=X] at (-0.92,\c) {$X$}; \node[chip=Y] at (-0.92,0) {$Y$};
+  \node[chip=X] at (0,\c+0.92) {$X$}; \node[chip=Y] at (\c,\c+0.92) {$Y$};
+  \node[head,anchor=south] at (0.5*\c,\c+1.27) {out to};
+  \node[head,anchor=south,rotate=90] at (-1.27,0.5*\c) {in from};
+  % ramp key
+  \shade[left color=heat!8,right color=heat!95] (-0.4,-1.47) rectangle (\c+0.4,-1.33);
+  \node[head,anchor=east] at (-0.5,-1.40) {rare};
+  \node[head,anchor=west] at (\c+0.5,-1.40) {frequent};
+  \node[head,anchor=north] at (0.5*\c,-1.62) {rate of each word};
+\end{scope}
+% ================================================================== from the matrix to the two interiors
+\draw[brace] (4.5,0.05) -- (4.5,4.7);
+% ================================================================== middle: the two interiors
+\node[plabel,anchor=base west,inner sep=0pt] at (4.85,5.2) {The true network inside the set};
+\mroom{7.55}{3.83}{1}
+\node[plabel,anchor=base west,inner sep=0pt] at (4.85,2.3) {The cheapest mixture with the same matrix};
+\mroom{7.55}{0.92}{0}
+% ================================================================== right: the two costs on one scale
+\node[plabel,anchor=base west,inner sep=0pt] at (\bx,5.2) {The mixture dissipates less};
+\cbar{3.95}{9.70}{0}{true entropy production\\of the edges at the set}
+\cbar{1.04}{6.73}{1}{lower bound: the visit cost}
+\end{tikzpicture}%

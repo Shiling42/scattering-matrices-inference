@@ -1,0 +1,117 @@
+% fig_state_diagram (v3): the state diagram of a set Z with two doors X, Y (note 13, Sec. 3.2, Theorem "Two doors").
+% Main panel: x = J/K^Z, y = 2 sqrt(n_XZX n_YZY)/K^Z.  The unit circle holds the rank-one tables (kappa_Z = 0,
+% e.g. one microstate); inside kappa_Z < 0 (lanes, D_Z/K^Z = sqrt(1-y^2) > |x|), outside kappa_Z > 0 (pockets,
+% D_Z = |J|).  Colour: visit cost per passage traffic, E(N^Z)/K^Z = psi(D_Z/K^Z), square-root scale clipped at 4,
+% on the blue ramp (white, seq1..seq6, dark navy); the colour bar reads only "0" and "large".  The field is exact:
+% outside it depends on x only, inside on y only.  Unlabelled lines: constant demand D_Z/K^Z = 0.2, 0.4, 0.6, 0.8
+% (lines of constant shade: dark blue seq5 on the pale shades 0.2, 0.4; white on 0.6, 0.8); they break under text.  Thick segment x = 0, y >= 1: zero cost.  Marked points (check.py of the sample):
+% squares n = 1, 2, 3 microstates in series; circle with lead: running example (P3); open circle: equilibrium set.
+% Ticks only at the ends and at the circle.
+% Side panels (top and bottom aligned with the plot frame): neutral rooms; the cheapest mixture inside the circle
+% (two counter-flowing lanes through relays) and microstates in series with returns outside.
+% Main panel title "Each scattering matrix is one point", baseline aligned with the side-panel titles.
+% Local definitions: colour sdnavy, colormap sdblue, macros \sdroom, \sdcontour, styles sd/... ; everything else from figstyle(2).tex.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round,
+  sd/contour/.style={white,line width=0.55pt},
+  sd/contourd/.style={seq5,line width=0.45pt},
+  sd/pt/.style={circle,draw=ink,fill=white,line width=0.7pt,inner sep=0pt,minimum size=5.2pt},
+  sd/sq/.style={rectangle,draw=ink,fill=white,line width=0.7pt,inner sep=0pt,minimum size=4.8pt},
+  sd/t/.style={font=\scriptsize\sffamily,text=ink,inner sep=1.5pt,align=left},
+  sd/w/.style={font=\scriptsize\sffamily,text=white,inner sep=1.5pt,align=left},
+  sd/wlead/.style={white,line width=0.45pt},
+  sd/door/.style={font=\footnotesize,text=ink2,inner sep=0pt},
+  sd/title/.style={plabel,anchor=base west,inner sep=0pt},
+  sd/line/.style={font=\footnotesize\sffamily,text=ink2,anchor=base west,inner sep=0pt},
+  ]
+\definecolor{sdnavy}{HTML}{0E2A55}% local: the dark end of the map
+\def\sdcontour#1/#2\relax{\draw[#2] (axis cs:-#1,2,0) -- (axis cs:-#1,{sqrt(1-#1*#1)},0) -- (axis cs:#1,{sqrt(1-#1*#1)},0) -- (axis cs:#1,2,0);}
+% ================================================================= main panel (frame 5.5 cm square)
+\node[sd/title] at (0,5.9) {Each scattering matrix is one point};
+\begin{axis}[report,at={(0,0)},anchor=south west,scale only axis,width=5.5cm,height=5.5cm,
+  view={0}{90},
+  xmin=-1,xmax=1,ymin=0,ymax=2,zmin=0,zmax=2,
+  xtick={-1,0,1},ytick={0,1,2},
+  xlabel={net current per passage traffic,\quad $J/K^Z$},
+  ylabel={twice the geometric mean of the returns\\per passage traffic,\quad $2\sqrt{n_{\mathsf{XZX}}\,n_{\mathsf{YZY}}}\,/K^Z$},
+  xlabel style={yshift=2pt},ylabel style={yshift=-2pt,align=center},
+  colormap={sdblue}{color(0)=(white) color(1)=(seq1) color(2)=(seq2) color(3)=(seq3)
+    color(4)=(seq4) color(5)=(seq5) color(6)=(seq6) color(7)=(sdnavy)},point meta min=0,point meta max=2,
+  colorbar,colorbar style={width=0.25cm,ytick pos=right,at={(1.05,0)},anchor=south west,
+    ytick={0,2},yticklabels={0,large},
+    every tick label/.append style={font=\scriptsize\sffamily,text=ink2},
+    axis line style={draw=none},tick style={draw=none},
+    ylabel={visit cost per passage traffic},
+    ylabel style={font=\footnotesize\sffamily,text=ink,yshift=4pt}},
+  ]
+% outside the circle: psi(|x|), a function of x alone
+\addplot3[surf,shader=interp,domain=-89.4:89.4,samples=121,y domain=0:2,samples y=2]
+  ({sin(x)},{y},{sqrt(min(4,abs(sin(x))*ln((1+abs(sin(x)))/(1-abs(sin(x))))))});
+% inside the circle: psi(sqrt(1-y^2)), a function of y alone
+\addplot3[surf,shader=interp,domain=-1:1,samples=2,y domain=0.0:1,samples y=101]
+  ({x*sqrt(1-y^2)},{y},{sqrt(min(4,sqrt(1-y^2+1e-9)*ln((1+sqrt(1-y^2+1e-9))/(1.000001-sqrt(1-y^2)))))});
+% ---- text (named: the lines of constant demand break under it)
+\node[sd/t,anchor=center,align=center,inner sep=0pt] (tP) at (axis cs:-0.55,1.30,0)
+  {{\bfseries Pockets}\\[1pt]{\scriptsize $\kappa_Z\ge0$,\ \ $D_Z=|J|$}};
+\node[sd/w,anchor=center,align=center,inner sep=0pt] (tL) at (axis cs:-0.36,0.27,0)
+  {{\footnotesize\bfseries Lanes}\\[1pt]{\scriptsize $\kappa_Z<0$,\ \ $D_Z>|J|$}};
+\node[sd/w,anchor=south west] (tK) at (axis cs:-0.975,0.945,0) {$\kappa_Z=0$, for example\\one microstate};
+\node[sd/t,anchor=north east,align=right] (tE) at (axis cs:-0.05,1.95,0) {zero cost:\\equilibrium possible};
+\node[sd/w,anchor=north east,align=right] (tN) at (axis cs:0.98,1.95,0) {$n$ microstates\\in series};
+\node[sd/t,anchor=west] (tQ) at (axis cs:0.05,1.5,0) {equilibrium set};
+\node[sd/w,anchor=west,inner sep=3.5pt] at (axis cs:0.6,0.8,0) {1};
+\node[sd/w,anchor=east,inner sep=3pt] at (axis cs:0.7778,1.3333,0) {2};
+\node[sd/w,anchor=east,inner sep=3pt] (t3) at (axis cs:0.8824,1.6471,0) {3};
+% ---- lines of constant demand D_Z/K^Z = 0.2, 0.4, 0.6, 0.8 (unlabelled; they are lines of constant shade):
+%      a dark blue line on the pale shades (0.2, 0.4), a white line on the dark ones (0.6, 0.8)
+\begin{scope}[even odd rule]
+\clip (axis cs:-1,0,0) rectangle (axis cs:1,2,0)
+  ([shift={(-1.5pt,-1pt)}]tK.south west) rectangle ([shift={(1.5pt,1pt)}]tP.north east)
+  ([shift={(-1.5pt,-1pt)}]tE.south west) rectangle ([shift={(1.5pt,1pt)}]tE.north east)
+  ([shift={(-1.5pt,-1pt)}]tN.south west) rectangle ([shift={(1.5pt,1pt)}]tN.north east)
+  ([shift={(-1.5pt,-1pt)}]tQ.south west) rectangle ([shift={(1.5pt,1pt)}]tQ.north east)
+  ([shift={(-0.5pt,-1pt)}]t3.south west) rectangle ([shift={(-1.5pt,1pt)}]t3.north east);
+\pgfplotsinvokeforeach{0.2/sd/contourd,0.4/sd/contourd,0.6/sd/contour,0.8/sd/contour}{\sdcontour#1\relax}
+\end{scope}
+% the circle: kappa_Z = 0
+\draw[ink,line width=1.1pt] (axis cs:1,0,0) arc[start angle=0,end angle=180,radius=2.75cm];
+% zero cost
+\draw[ink,line width=1.8pt,line cap=butt] (axis cs:0,1,0) -- (axis cs:0,2,0);
+\draw[sd/wlead] (axis cs:-0.70,0.714,0) -- (axis cs:-0.85,0.955,0);
+% ---- marked points
+\draw[white,line width=0.7pt,densely dotted] (axis cs:0.6,0.8,0) -- (axis cs:0.7778,1.3333,0) -- (axis cs:0.8824,1.6471,0);
+\node[sd/sq] at (axis cs:0.6,0.8,0) {};
+\node[sd/sq] at (axis cs:0.7778,1.3333,0) {};
+\node[sd/sq] at (axis cs:0.8824,1.6471,0) {};
+\node[sd/pt] at (axis cs:0,1.5,0) {};
+\draw[sd/wlead] (axis cs:0.418,0.673,0) -- (axis cs:0.40,0.50,0);
+\node[sd/pt] at (axis cs:0.418,0.673,0) {};
+\node[sd/w,anchor=north,align=center] at (axis cs:0.40,0.50,0) {running\\example};
+\end{axis}
+% ================================================================= side panels (neutral rooms)
+% room in local coordinates: walls from (0.45,0) to (6.65,1.5), doors from 0.35 to 1.15
+\def\sdroom{%
+  \draw[room] (0.45,0) rectangle (6.65,1.5);
+  \doorv{0.45}{0.35}{1.15} \doorv{6.65}{0.35}{1.15}
+  \node[sd/door] at (0.12,1.32) {$X$};
+  \node[sd/door] at (6.98,1.32) {$Y$};
+  \node[sd/door,anchor=north west] at (0.62,1.36) {$Z$};}
+% upper panel: title on the baseline of the title of the main panel (y = 5.9)
+\begin{scope}[shift={(7.75,3.95)}]
+  \node[sd/title] at (0,1.95) {Inside the circle the set has two lanes};
+  \sdroom
+  \draw[lane=X] (-0.15,0.91) -- (7.25,0.91);
+  \draw[lane=Y] (7.25,0.59) -- (-0.15,0.59);
+  \node[relay] at (3.55,0.91) {}; \node[relay] at (3.55,0.59) {};
+  \node[sd/line] at (0,-0.48) {a cost even without a net current};
+\end{scope}
+% lower panel: last baseline at the bottom of the frame (y = 0)
+\begin{scope}[shift={(7.75,0.48)}]
+  \node[sd/title] at (0,1.95) {Outside the circle visitors return more often};
+  \sdroom
+  \draw[lane=X] (-0.15,0.75) -- (7.25,0.75);
+  \draw[uturn=X] (-0.15,1.08) -- (1.35,1.08) arc[start angle=90,end angle=-90,radius=0.08] -- (-0.15,0.92);
+  \draw[uturn=Y] (7.25,0.58) -- (5.75,0.58) arc[start angle=90,end angle=270,radius=0.08] -- (7.25,0.42);
+  \node[ms] at (2.65,0.75) {}; \node[ms] at (3.55,0.75) {}; \node[ms] at (4.45,0.75) {};
+  \node[sd/line] at (0,-0.48) {no cost without a net current};
+\end{scope}
+\end{tikzpicture}%

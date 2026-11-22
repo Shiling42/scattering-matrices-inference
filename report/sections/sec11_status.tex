@@ -1,0 +1,53 @@
+\section{What is checked and what remains open}\label{sec:status}
+
+\paragraph{How the statements were checked.} The proofs (Appendix~\ref{app:proofs}) and the
+comparison with the literature (Section~\ref{sec:others}) were written with an AI system. They were
+tested numerically (Appendix~\ref{app:checks}) and read by AI referees. Neither the proofs nor
+the comparison with the literature has been checked by a person.
+
+\paragraph{Problems that remain open.}
+\begin{enumerate}[leftmargin=1.4em]
+\item \emph{Sets with three or more doors.} No closed form of the visit cost is known for such sets.
+Without it there is no criterion for $\Sdoor$ or $\Stwo$ to be tight beyond paths and rings. The
+pairwise bound and the bound \eqref{eq:feature} with a positive semidefinite matrix can both vanish on a
+scattering matrix whose visit cost is positive (Proposition~\ref{prop:frustrated}). By
+Theorem~\ref{thm:eq}(b), detecting a positive visit cost is a question of membership in the cone of
+completely positive matrices, and this membership is NP-hard to decide \cite{Dickinson2014}. Unless
+$\mathrm P=\mathrm{NP}$, no test that runs in polynomial time in the number of doors therefore
+detects every scattering matrix with a positive visit cost.
+\item \emph{Rings that mix the two regimes.} In such a ring, sets with and without a negative door
+covariance are neighbours. No closed form of $\Sstar$ and no criterion is known for these rings.
+The least value of $\Amax$ is also unknown when some door covariance is negative.
+\item \emph{Forces beyond rings.} The tightness of Proposition~\ref{prop:general} is unknown. The
+force bounds vanish at zero net current, although a record with $\Sdoor>0$ excludes equilibrium.
+Every network compatible with such a record therefore has a driven cycle. Whether the door
+covariances bound the least value of its affinity away from zero is open.
+\item \emph{Longer words.} No closed form is known for the least entropy production compatible
+with a record of length four or more. Nor is one known for the tables of a hierarchy of regions
+taken together. Theorem~\ref{thm:depth}(c) weights all sets equally and has the factor $2k$. A
+packing of tables of different depths and of different regions that counts every edge once would
+be sharper. When both flux blocks of a junction have rank larger than one, the series law fails.
+It is open which additional statistics would give a closed composition rule.
+\item \emph{Durations.} The propagator with the Laplace variable $s$ (Sec.~\ref{sec:products}) gives the joint
+statistics of the doors and the duration of a visit. Bounds that use the doors and the duration
+together are open.
+\item \emph{Statistics.} All bounds are functions of rates. Estimates from finite records are
+biased upward near $\kappa_{Z|X}=0$, because the demand contains the positive part of an estimated
+covariance. Confidence limits have not been derived.
+\end{enumerate}
+
+\paragraph{Note on the use of AI.} This note was written by an AI system, Claude (Anthropic), at
+the request of the project's principal investigator. Its sources were an unpublished draft of
+2 November 2026 \cite{Draft1102} and two unpublished reports of 12 November 2026
+\cite{Report11,Report12}, which were themselves drafted with AI systems at the principal
+investigator's request. The AI system compared the three documents, wrote the proofs of
+Appendix~\ref{app:proofs}, designed the pictogram package from the door pictograms of
+\cite{Report11}, derived the statements of Sections~\ref{sec:calculus} and~\ref{sec:depth}, and
+wrote the text. AI sub-agents drew the figures, wrote the numerical checks of
+Sections~\ref{sec:calculus} and~\ref{sec:depth} from a specification, checked the bibliography
+against the publishers' records, and refereed the proofs, the definitions of the symbols and the
+prose. The principal investigator proposed to read the record as scattering matrices of the sets,
+with a continuation to single microstates. The principal investigator also asked for pictograms
+that form one visual language with rules of computation, and asked whether words of more than three
+labels can be read as scattering and expanded in the manner of diagrams. The principal investigator
+set the rules for the wording, the terminology and the figures.

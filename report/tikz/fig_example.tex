@@ -1,0 +1,119 @@
+% fig_example: the two-lane triangle and the four nested partitions of the running example (Sec. 2.6).
+% Left: six microstates; outer lane blue (net current clockwise), inner lane orange (net current
+% anticlockwise), exchange edges grey. Line width follows the traffic of an edge (outer 5, inner 3,
+% exchange 2); one mid-edge Stealth head per lane edge gives the sense of the net current. The fluxes
+% clockwise | anticlockwise of the three kinds of edges stand once in the legend (one row per kind).
+% Right: the partitions P2, P3, P4, P6 as hulls (one aqua family for the top position, one neutral grey
+% family for the lower positions; refining splits a shade into two), each with two bars: grey (qone) the share
+% of sigma from words of two labels (apparent entropy production), ink (qcert) from words of three labels
+% (packing bound); data/example_levels.dat (one-step 0, 0.2106, 0.7369, 1; two-step 0, 0.6930, 0.8977, 1).
+% Under the gauges one key line: the two bars, and two small hulls (aqua and grey family) = one set.
+% Local definitions: \lanetip (mid-edge head), \netcoords, \netdraw, \hull, \hullarea, \gauge, colours
+% famW/famU, rimW/rimU and the shade constants.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round]
+\def\wO{1.5pt}\def\wI{1.0pt}\def\wE{0.6pt}% widths: outer, inner lane, exchange
+\tikzset{midtipO/.style={-{Stealth[length=6.2pt,width=5.4pt]}},midtipI/.style={-{Stealth[length=5.2pt,width=4.5pt]}}}
+% mid-edge head: #1 colour, #2 width, #3 tip style, #4 tail point, #5 head point of the edge
+\def\lanetip#1#2#3#4#5{\draw[#1,line width=#2,#3,line cap=butt] ($(#4)!0.46!(#5)$) -- ($(#4)!0.58!(#5)$);}
+% ================================================================= left: the network
+\node[plabel,anchor=base west,inner sep=0pt] at (0,5.80) {Two lanes with opposite net currents};
+\begin{scope}[shift={(2.5,2.68)}]
+  \def\R{2.4}\def\r{0.96}
+  \foreach \k/\a in {1/90,2/-30,3/210} {\coordinate (O\k) at (\a:\R); \coordinate (I\k) at (\a:\r);}
+  \draw[muted,line width=\wE] (O1)--(I1) (O2)--(I2) (O3)--(I3);
+  \draw[pblue,line width=\wO] (O1)--(O2)--(O3)--cycle;
+  \draw[porange,line width=\wI] (I1)--(I2)--(I3)--cycle;
+  % net currents: outer clockwise, inner anticlockwise
+  \lanetip{pblue}{\wO}{midtipO}{O1}{O2} \lanetip{pblue}{\wO}{midtipO}{O2}{O3} \lanetip{pblue}{\wO}{midtipO}{O3}{O1}
+  \lanetip{porange}{\wI}{midtipI}{I1}{I3} \lanetip{porange}{\wI}{midtipI}{I3}{I2} \lanetip{porange}{\wI}{midtipI}{I2}{I1}
+  \foreach \k in {1,2,3} {\node[micro,minimum size=5.5pt] at (O\k) {}; \node[micro,minimum size=5.5pt] at (I\k) {};}
+\end{scope}
+% legend: one row per kind of edge, its fluxes clockwise | anticlockwise in a column whose bars line up with
+% the bar of the footer line
+\def\lgx{0.45}\def\lgbar{2.80}% x of the line sample, x of the column of bars
+\def\lgk#1#2#3#4#5#6{% #1 y (baseline), #2 colour, #3 width, #4 name, #5 #6 fluxes
+  \draw[#2,line width=#3,line cap=butt] (\lgx,#1+0.07) -- (\lgx+0.45,#1+0.07);
+  \node[font=\scriptsize,text=ink,anchor=base west,inner sep=0pt] at (\lgx+0.58,#1) {#4};
+  \node[font=\scriptsize,text=ink,anchor=base,inner sep=0pt] at (\lgbar,#1) {\llap{#5\,}|\rlap{\,#6}};}
+\lgk{0.92}{pblue}{\wO}{outer lane}{4}{1}
+\lgk{0.63}{porange}{\wI}{inner lane}{1}{2}
+\lgk{0.34}{muted}{\wE}{exchange}{1}{1}
+\node[font=\scriptsize,text=ink2,anchor=base,inner sep=0pt] at (\lgbar,0.05) {\llap{fluxes clockwise\,}|\rlap{\,anticlockwise}};
+% ================================================================= right: four partitions
+\def\xr{5.80}% left edge of the right block
+\node[plabel,anchor=base west,inner sep=0pt] at (\xr,5.80) {Four nested partitions and the share of {\boldmath$\sigma$} they recover};
+\def\Rs{0.92}\def\rs{0.37}
+\def\hw{0.37cm}% width of a hull
+% the small network: #1 = x of its centre, #2 = y of its centre
+\def\netcoords#1#2{%
+  \foreach \k/\a in {1/90,2/-30,3/210} {\coordinate (o\k) at ($(#1,#2)+(\a:\Rs)$); \coordinate (i\k) at ($(#1,#2)+(\a:\rs)$);}}
+\def\netdraw{%
+  \draw[muted,line width=0.4pt] (o1)--(i1) (o2)--(i2) (o3)--(i3);
+  \draw[pblue,line width=0.9pt] (o1)--(o2)--(o3)--cycle;
+  \draw[porange,line width=0.6pt] (i1)--(i2)--(i3)--cycle;
+  \foreach \k in {1,2,3} {\node[micro,minimum size=3.4pt] at (o\k) {}; \node[micro,minimum size=3.4pt] at (i\k) {};}}
+% hull of a set: #1 = family (W = top position, U = lower positions), #2 = shade (percent of the hue of the
+% family), #3 = path through its states; the rim is a thin line of the family's hue
+\def\hull#1#2#3{\draw[rim#1,line width=\hw] #3; \draw[fam#1!#2,line width=\hw-0.8pt] #3;}
+\def\hullarea#1#2#3{\filldraw[rim#1,line width=\hw] #3; \filldraw[fam#1!#2,line width=\hw-0.8pt] #3;}
+\colorlet{famW}{paqua}\colorlet{famU}{muted}% aqua family, neutral stone-grey family
+\colorlet{rimW}{paqua!50}\colorlet{rimU}{axisc}
+\def\sW{20}\def\sWo{9}\def\sWi{34}%  P2/P3 top | P4/P6 outer, inner
+\def\sU{14}\def\sUa{8}\def\sUb{26}%  P2 merged | P3/P4 right, left position
+\def\sUao{4}\def\sUai{13}\def\sUbo{20}\def\sUbi{36}% P6
+% gauge: #1 = x of the left end, #2 = y of the upper track, #3/#4 one-step share and its label, #5/#6 two-step
+\def\exGl{3.55}
+\def\gauge#1#2#3#4#5#6{%
+  \begin{scope}[shift={(#1,#2)},line cap=butt]
+    \fill[qempty] (0,0) rectangle (\exGl,0.15);
+    \ifdim#3pt>0pt \fill[qone] (0,0) rectangle (\exGl*#3,0.15);\fi
+    \node[font=\footnotesize,text=ink2,anchor=base east,inner sep=0pt] at (\exGl+0.95,0.005) {#4\,\%};
+    \fill[qempty] (0,-0.23) rectangle (\exGl,-0.08);
+    \ifdim#5pt>0pt \fill[qcert] (0,-0.23) rectangle (\exGl*#5,-0.08);\fi
+    \node[font=\footnotesize,text=ink,anchor=base east,inner sep=0pt] at (\exGl+0.95,-0.225) {#6\,\%};
+  \end{scope}}
+\def\xa{\xr}\def\xb{\xr+5.00}% left edges of the two columns
+\def\ya{4.33}\def\yb{1.70}% centres of the networks in the two rows
+\def\exTx{2.05}% x of a network centre from the left edge of its column
+% symbol of a partition: #1 = x of the column, #2 = y of the network, #3 = index
+\def\exPsym#1#2#3{\node[plabel,anchor=base west,inner sep=0pt] at (#1,#2+0.55) {{\boldmath$\mathcal{P}_{#3}$}};}
+% ----------------------------------------------------------------- P2
+\exPsym{\xa}{\ya}{2}
+\netcoords{\xa+\exTx}{\ya}
+\hull{W}{\sW}{(o1)--(i1)}
+\hullarea{U}{\sU}{(o3)--(o2)--(i2)--(i3)--cycle}
+\netdraw
+\gauge{\xa}{\ya-0.97}{0}{0}{0}{0}
+% ----------------------------------------------------------------- P3
+\exPsym{\xb}{\ya}{3}
+\netcoords{\xb+\exTx}{\ya}
+\hull{W}{\sW}{(o1)--(i1)} \hull{U}{\sUa}{(o2)--(i2)} \hull{U}{\sUb}{(o3)--(i3)}
+\netdraw
+\gauge{\xb}{\ya-0.97}{0.210562}{21}{0.693012}{69}
+% ----------------------------------------------------------------- P4
+\exPsym{\xa}{\yb}{4}
+\netcoords{\xa+\exTx}{\yb}
+\hull{W}{\sWo}{(o1)--(o1)} \hull{W}{\sWi}{(i1)--(i1)} \hull{U}{\sUa}{(o2)--(i2)} \hull{U}{\sUb}{(o3)--(i3)}
+\netdraw
+\gauge{\xa}{\yb-0.97}{0.736854}{74}{0.897671}{90}
+% ----------------------------------------------------------------- P6
+\exPsym{\xb}{\yb}{6}
+\netcoords{\xb+\exTx}{\yb}
+\hull{W}{\sWo}{(o1)--(o1)} \hull{W}{\sWi}{(i1)--(i1)}
+\hull{U}{\sUao}{(o2)--(o2)} \hull{U}{\sUai}{(i2)--(i2)} \hull{U}{\sUbo}{(o3)--(o3)} \hull{U}{\sUbi}{(i3)--(i3)}
+\netdraw
+\gauge{\xb}{\yb-0.97}{1}{100}{1}{100}
+% ----------------------------------------------------------------- legend of the gauges (one line)
+\node[font=\scriptsize,text=ink,anchor=base west,inner sep=0pt] (gl) at (\xa,0.05) {share of $\sigma$ recovered from};
+\fill[qone] ([xshift=0.30cm]gl.base east) ++(0,-0.02) rectangle ++(0.30,0.15);
+\node[font=\scriptsize,text=ink,anchor=base west,inner sep=0pt] (k1) at ([xshift=0.72cm]gl.base east) {words of two labels};
+\fill[qcert] ([xshift=0.30cm]k1.base east) ++(0,-0.02) rectangle ++(0.30,0.15);
+\node[font=\scriptsize,text=ink,anchor=base west,inner sep=0pt] (k2) at ([xshift=0.72cm]k1.base east) {words of three labels};
+% key of the hulls: two small hulls of the two families, each one set
+\coordinate (hk) at ([xshift=0.50cm,yshift=0.07cm]k2.base east);
+\begin{scope}[line cap=round]
+  \draw[rimW,line width=0.22cm] (hk) -- ++(0.14,0); \draw[famW!\sW,line width=0.22cm-0.8pt] (hk) -- ++(0.14,0);
+  \draw[rimU,line width=0.22cm] ([xshift=0.40cm]hk) -- ++(0.14,0); \draw[famU!\sU,line width=0.22cm-0.8pt] ([xshift=0.40cm]hk) -- ++(0.14,0);
+\end{scope}
+\node[font=\scriptsize,text=ink,anchor=base west,inner sep=0pt] at ([xshift=1.28cm]k2.base east) {one set};
+\end{tikzpicture}

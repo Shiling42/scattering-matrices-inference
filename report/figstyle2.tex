@@ -1,0 +1,124 @@
+% figstyle2.tex -- figure language for the synthesis note, VERSION 2.1 (14 November 2026, accepted by the PI):
+% THE COLOUR SCHEME OF NOTE 12 (12_261112entropy_production_across_scales/figs/tikz/reportstyle.tex), in the
+% fonts of note 13.  Loaded AFTER figstyle.tex, ONLY in the stand-alone figure wrapper (buildfig.sh), never in the
+% preamble of the note: it remaps cgrey, midgrey, lightgrey, which the page design also uses.
+% The NAMES below are stable; the VALUES may still be tuned, so always use the names in figures.
+% (Version 1, with a green set Z and green tables, was rejected by the PI; it is kept as figstyle2_v1_green.tex.)
+%
+% ---------------------------------------------------------------------------------------------- rules
+% Restraint is the point of this scheme: warm neutral greys, one blue ramp, blue and orange as the two
+% accents, ink for text.  A figure uses as few colours as its content needs.
+%
+% Rule 1  WHO.   Identity tints appear only where the hidden network with its partition, the coarse graph
+%                or the label sequence is drawn: blobs and chips.  X blue, Y orange, Z aqua (exactly the
+%                tints of note 12's blocks A, B, C); further sets: W yellow, U violet, V magenta.  Parts
+%                of a merged set are two shades of its hue (tZa, tZb).
+%                A set drawn as a mechanism is NEUTRAL: a room is "stone" with dark grey walls, its doors
+%                are gaps with grey jambs, exactly as in note 12 (Figs. 1, 6, 7 there).  No green rooms.
+% Rule 2  WHAT MOVES.  Colour by job, as in note 12: blue = forward = the stream that entered through the
+%                first door (X); orange = backward = the stream that entered through the second door (Y);
+%                aqua = a third stream.  One realised hidden path is ink (near black).  Line width follows
+%                the rate.  A passage is a line through the room, a return a U-turn at its door.  A stream
+%                that has passed a relay and forgotten its door is grey (style gone).
+% Rule 3  HOW MUCH.  Tables and maps use the blue sequential ramp (seq1..seq6, or heat!<percent>), never
+%                green.  Bars: grey = one-step value (currents only), ink = the certified value, dashed
+%                outline = a naive sum, pale neutral = not certified; blue / orange = the separate
+%                contributions of the two sides.  The demand has one accent, yellow (qdemand).
+% Rule 4  TEXT is ink (labels) or ink2 / muted (secondary), never a series colour.  Panel titles: plabel.
+% Rule 5  TABLES. A scattering matrix (visit table) is a heat map on the blue ramp with a white grid;
+%                rows = door of entry, columns = door of exit, returns on the diagonal; heads are plain
+%                letters (ink2), or chips when the same figure shows the tinted sets; numbers are printed
+%                only when the text uses them (white on seq4..seq6); otherwise the shades alone.
+% Rule 7  NUMBERS. A figure that can be understood qualitatively carries no numbers: rates become line widths,
+%                table entries become shades, shares become bar lengths.  A number stays only if the text or the
+%                caption uses it, if it is the result the figure exists to show, or if it is one of two or three
+%                axis ticks.
+% Rule 6  ZOOM.  The same set is drawn at three zoom levels and must be recognisable across them:
+%                blob with microstates and edges  ->  room with door gaps  ->  chip / pictogram square.
+%
+% ---------------------------------------------------------------------------------------------- palette of note 12
+\definecolor{pblue}{HTML}{2A78D6}    \definecolor{porange}{HTML}{EB6834}
+\definecolor{paqua}{HTML}{1BAF7A}    \definecolor{pyellow}{HTML}{EDA100}
+\definecolor{pmagenta}{HTML}{E87BA4} \definecolor{pgreen}{HTML}{008300}
+\definecolor{pviolet}{HTML}{6250D6}  \definecolor{pred}{HTML}{E34948}
+\definecolor{ink0}{HTML}{0B0B0B}     % emphasised paths, the final (certified) value
+\definecolor{ink2}{HTML}{52514E}     % walls, microstates, secondary labels
+\definecolor{muted}{HTML}{898781}    % tertiary text, strands of a door
+\definecolor{gridc}{HTML}{E1E0D9}    \definecolor{axisc}{HTML}{C3C2B7}
+\definecolor{stone}{HTML}{F4F3EF}    % fill of a room (note 12: blockfill)
+\definecolor{neutral}{HTML}{F0EFEC}  % "not certified", empty bar
+% sequential blue ramp (tables, maps, weights)
+\definecolor{seq1}{HTML}{CDE2FB}\definecolor{seq2}{HTML}{9EC5F4}\definecolor{seq3}{HTML}{6DA7EC}
+\definecolor{seq4}{HTML}{3987E5}\definecolor{seq5}{HTML}{256ABF}\definecolor{seq6}{HTML}{184F95}
+\colorlet{heat}{pblue}               % continuous alternative: fill=heat!<percent>
+% identities of the sets and their tints (tX, tY, tZ are exactly tintA, tintB, tintC of note 12)
+\colorlet{idX}{pblue}    \colorlet{idY}{porange}  \colorlet{idZ}{paqua}
+\colorlet{idW}{pyellow}  \colorlet{idU}{pviolet}  \colorlet{idV}{pmagenta}
+\colorlet{idZa}{paqua}   \colorlet{idZb}{paqua}
+\colorlet{tX}{pblue!16}  \colorlet{tY}{porange!18} \colorlet{tZ}{paqua!20}
+\colorlet{tW}{pyellow!22}\colorlet{tU}{pviolet!24} \colorlet{tV}{pmagenta!20}  % tU 24: apart from tX for red-green dichromats
+\colorlet{tZa}{paqua!12} \colorlet{tZb}{paqua!32}
+\colorlet{tstone}{stone} \colorlet{idstone}{muted}
+\colorlet{edgegrey}{axisc}
+% quantities
+\colorlet{qdemand}{pyellow}   \colorlet{qcert}{ink0}   \colorlet{qone}{axisc}   \colorlet{qempty}{neutral}
+% ---- the colour names of note 13's style, mapped onto the palette of note 12, so that figures of the
+%      note recompile in the new scheme: blue and vermilion become the two accents, gold the yellow,
+%      purple the magenta, the cool greys warm; green (certified) becomes ink.
+\colorlet{cblue}{pblue}   \colorlet{cverm}{porange}  \colorlet{corange}{pyellow}
+\colorlet{cpurple}{pmagenta} \colorlet{csky}{seq3}   \colorlet{cgreen}{ink0}
+\definecolor{cgrey}{HTML}{6B6A66} \colorlet{midgrey}{axisc} \colorlet{lightgrey}{neutral}
+\colorlet{bluetint}{pblue!10} \colorlet{vermtint}{porange!11} \colorlet{orangetint}{pyellow!14}
+\colorlet{purpletint}{pmagenta!14} \colorlet{greentint}{neutral} \colorlet{darkgreen}{ink0}
+\colorlet{gCircFig}{ink2}
+% ---- pictograms: NOT touched.  Decision of the PI (14 Nov 2026): the pictograms keep the colours they have in
+%      the note (doorglyphs.sty: jump blue, passage vermilion, return purple, demand gold).  This file must not
+%      define gDirect, gCross, gReturn, gDemand, gCirc, gHeat, gFaint or gFrame.
+
+% ---------------------------------------------------------------------------------------------- TikZ styles
+\tikzset{
+  % --- sets.  blob=X (tinted, hidden network), room (NEUTRAL mechanism; an argument is accepted and ignored),
+  %     troom=X (tinted room, only in pictures of a partition), chip=Y (tinted label), nchip (neutral label)
+  blob/.style={draw=ink2,line width=0.6pt,fill=t#1},
+  room/.style={draw=ink2,line width=0.6pt,fill=stone,rounded corners=5pt},
+  room/.default=stone,
+  nroom/.style={draw=ink2,line width=0.6pt,fill=stone,rounded corners=5pt},
+  troom/.style={draw=ink2,line width=0.6pt,fill=t#1,rounded corners=5pt},
+  chip/.style={rectangle,rounded corners=1.5pt,fill=t#1,minimum size=0.42cm,inner sep=0pt,font=\small,text=ink},
+  nchip/.style={rectangle,rounded corners=1.5pt,fill=stone,minimum size=0.42cm,inner sep=0pt,font=\small,text=ink},
+  % --- microstates and edges
+  ms/.style={circle,fill=ink2,draw=white,line width=0.5pt,inner sep=0pt,minimum size=4.4pt},
+  relay/.style={circle,fill=ink2,draw=white,line width=0.6pt,inner sep=0pt,minimum size=6.4pt},
+  iedge/.style={draw=axisc,line width=0.5pt},              % edge inside a set
+  bedge/.style={draw=muted,line width=0.7pt},              % edge across a boundary: a strand of a door
+  % --- what moves (Stealth tips as in note 12)
+  path1/.style={draw=ink0,line width=1.25pt,-{Stealth[length=5pt,width=4.2pt]}},
+  lane/.style={draw=id#1,line width=1.2pt,-{Stealth[length=5pt,width=4.2pt]}},
+  uturn/.style={draw=id#1,line width=0.7pt,-{Stealth[length=3.6pt,width=3pt]}},
+  gone/.style={draw=ink2,line width=1.2pt,-{Stealth[length=5pt,width=4.2pt]}},
+  jump/.style={draw=ink2,line width=0.6pt,-{Stealth[length=3.6pt,width=3pt]}},
+  % --- tables
+  numcell/.style={draw=white,line width=0.8pt,minimum size=0.78cm,inner sep=0pt,font=\footnotesize,text=ink},
+  symcell/.style={draw=white,line width=0.8pt,minimum height=0.56cm,inner sep=0pt,font=\footnotesize,text=ink},
+  % --- annotation
+  brace/.style={decorate,decoration={brace,amplitude=3.5pt},draw=ink2,line width=0.5pt},
+  bracem/.style={decorate,decoration={brace,amplitude=3.5pt,mirror},draw=ink2,line width=0.5pt},
+  sub/.style={font=\scriptsize\sffamily,text=ink2},
+}
+% white text for dark cells (seq4..seq6)
+\newcommand{\wt}[1]{\textcolor{white}{#1}}
+
+% ---------------------------------------------------------------------------------------------- doors
+% A door is a gap in the wall of a room, with two grey jambs (note 12).  The optional colour argument is
+% kept for compatibility and ignored; leave it out.
+%   \doorv{x}{y0}{y1}  door in a vertical wall at x;   \doorh{x0}{x1}{y}  door in a horizontal wall at y
+%   \doorarc{(centre)}{radius}{angle0}{angle1}   door in a circular wall
+\newcommand{\doorv}[4][ink2]{%
+  \draw[white,line width=2.8pt,line cap=butt] (#2,#3) -- (#2,#4);
+  \draw[ink2,line width=0.6pt,line cap=butt] (#2-0.09,#3) -- (#2+0.09,#3) (#2-0.09,#4) -- (#2+0.09,#4);}
+\newcommand{\doorh}[4][ink2]{%
+  \draw[white,line width=2.8pt,line cap=butt] (#2,#4) -- (#3,#4);
+  \draw[ink2,line width=0.6pt,line cap=butt] (#2,#4-0.09) -- (#2,#4+0.09) (#3,#4-0.09) -- (#3,#4+0.09);}
+\newcommand{\doorarc}[5][ink2]{%
+  \draw[white,line width=2.8pt,line cap=butt] ($#2+(#4:#3)$) arc[start angle=#4,end angle=#5,radius=#3];
+  \draw[ink2,line width=0.6pt,line cap=butt] ($#2+(#4:#3-0.09)$) -- ($#2+(#4:#3+0.09)$) ($#2+(#5:#3-0.09)$) -- ($#2+(#5:#3+0.09)$);}

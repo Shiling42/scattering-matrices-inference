@@ -1,0 +1,240 @@
+\section{Two ways to use longer words}\label{sec:depth}
+
+\begin{lead}
+A word of more than three labels can be used in two ways (Fig.~\ref{fig:depth}). A region makes the
+scatterer larger. A table of depth $k$ keeps the scatterer and resolves its doors more finely. The
+scattering matrix of a region \eqref{eq:region} inherits all results of
+Sections~\ref{sec:set}--\ref{sec:forces}, but it needs words of every length. The table of depth $k$
+of a set is formed by the words of $2k+1$ labels with the set in the middle. It stays within the
+record of length $2k+1$ and inherits the visit cost and the test of equilibrium
+(Theorem~\ref{thm:depth}).
+\end{lead}
+
+\begin{figure}[!htb]
+\begin{wide}
+\centering
+\includegraphics{fig_depth}
+\caption{Two ways to use a word of more than three labels. Left: the words that enter a
+region, follow any itinerary inside it and leave add up to an entry of the scattering matrix of the
+region \eqref{eq:region}. Right: a word of five labels is an entry of the table of depth two of its
+middle set $Z$. The row is the door through which the visit entered, here $\lw{XU}$, and the column
+the door through which it left, here $\lw{YV}$. The diagonal holds the returns of depth two, words
+that read the same in both directions.}
+\label{fig:depth}
+\end{wide}
+\end{figure}
+
+\subsection{A region is a scatterer}\label{sec:region}
+
+The network of Proposition~\ref{prop:ladder}(b) has ten microstates (Fig.~\ref{fig:tenstate}). A
+driven cycle of six microstates runs from $x$ through $Z_1$ and $Z_2$ to $y$ and back, in two
+opposite lanes. Four reversible side branches cross the junction between $Z_1$ and $Z_2$. Each of
+them is a single microstate attached to a microstate of the cycle on the other side. The finer
+partition has the four sets $X=\{x\}$, $Z_1$, $Z_2$ and $Y=\{y\}$, and the coarser one merges $Z_1$
+and $Z_2$ into the region $Z=Z_1\cup Z_2$.
+
+A visit to a side branch enters and leaves through the junction, so it is a return of the set that
+contains the branch. These returns are frequent enough that both fine matrices satisfy the
+inequality of Theorem~\ref{thm:eq}(c). The two lanes carry equal fluxes in opposite directions, so
+both matrices are also symmetric and therefore compatible with equilibrium. The sets $X$ and $Y$
+have a single door each, so their matrices are compatible as well. All net currents vanish, and by
+Theorem~\ref{thm:eq} the finer partition has $\Sstar=0$.
+
+In the matrix of the region the bounces across the junction are summed, and a visit that enters
+through $X$ mostly follows one lane to $Y$. The region therefore returns fewer visits than a single
+microstate with the same jump rates would, $\kappa_Z<0$, which is the regime of lanes. The door bound of
+the coarser partition recovers \NUMnonmonoPct\% of $\sigma$.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_tenstate}
+\caption{In the ten-state example, merging two sets recovers more than the tables of
+depth up to four. Left: a driven cycle of six microstates crosses the sets $Z_1$ and $Z_2$ in two opposite
+lanes, and four reversible side branches cross the junction between them. Every edge of the cycle
+has the flux $4$ along the cycle and $1$ against it, and every side branch has the flux $7$ in both
+directions. Right: the share of the entropy production that is recovered from the fine labels
+through tables of increasing depth, and from the scattering matrices after $Z_1$ and $Z_2$ are
+merged.}
+\label{fig:tenstate}
+\end{wide}
+\end{figure}
+
+\subsection{Longer words resolve how a visit is entered and left}\label{sec:doors}
+
+Longer words tell more about where a visit came from and where it went. A \defn{door of depth $k$}
+of a set $Z$ is a word $v$ of $k$ labels that can follow $Z$ in the label sequence. A visit to $Z$
+leaves through $v$ if the next $k$ labels are $v$, and it enters through $u$ if the $k$ preceding
+labels, read backwards, are $u$. Let $Z$ have the doors $X$ and $Y$, whose further neighbours are
+$U$ and $V$ (Fig.~\ref{fig:depth}). Its doors of depth two are $\lw{XU}$, $\lw{XZ}$, $\lw{YZ}$ and
+$\lw{YV}$, written with the nearest label first. The door $\lw{XZ}$ means that the system goes to
+$X$ and comes back to $Z$. The \defn{table of depth $k$}
+\begin{equation}\label{eq:depthtable}
+N^{Z,k}=\big(n_{\rv u\lw Zv}\big)_{u,v}
+\end{equation}
+has the doors of depth $k$ as rows and columns, with the door of entry as row. For example, a
+visit to $Z$ within the stretch $\lw{UXZYV}$ of the label sequence enters through $\lw{XU}$ and
+leaves through $\lw{YV}$, so $n_{\lw{UXZYV}}$ is the entry in the row $\lw{XU}$ and the column
+$\lw{YV}$.
+
+The table of depth one, $N^{Z,1}$, is the scattering matrix. Adding the rows and the columns of the
+doors that share their first $k-1$ labels gives $N^{Z,k-1}$, by closing (Table~\ref{tab:rules}).
+Time reversal transposes the table. Its diagonal holds the \defn{returns of depth $k$}, the words
+that read the same in both directions (Table~\ref{tab:longwords}).
+
+\begin{keyresult}{Result 5}
+\begin{theorem}[Tables of any depth]\label{thm:depth}
+For every $k\ge1$:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item In a network without edges inside sets,
+$N^{Z,k}=\sum_{c\in Z}\lambda_c\,p^{(k)}_c\,\big(q^{(k)}_c\big)^{\T}$, where $q^{(k)}_c(v)$ is the
+probability that the $k$ labels after a visit to the relay $c$ are $v$, and $p^{(k)}_c(u)$ the
+probability that the $k$ labels before it, read backwards, are $u$. By Theorem~\ref{thm:relay}
+every network has such a form with the same label sequence.
+\item At equilibrium every $N^{Z,k}$ is symmetric and completely positive. In particular
+$n_{\rv u\lw Zv}^{\,2}\le n_{\rv u\lw Zu}\;n_{\rv v\lw Zv}$ for all doors $u,v$ of depth $k$.
+\item In every network
+\begin{equation}\label{eq:depthbound}
+\sum_{\text{sets }Z}\vcost\big(N^{Z,k}\big)\ \le\ 2k\,\sigma ,
+\end{equation}
+with equality if every set is a single microstate.
+\end{enumerate}
+\end{theorem}
+\end{keyresult}
+
+\begin{table}[t]
+\begin{wide}
+\centering\small
+\caption{Pictograms of longer words. With two squares the sets are $Z_1$ and $Z_2$, with three
+they are $X$, $Z$, $Y$, and in the return of depth two $X$ and $Z$; the neighbours beyond them are
+not drawn.}\label{tab:longwords}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.17cm}>{\raggedright\arraybackslash}p{4.90cm}>{\raggedright\arraybackslash}p{7.59cm}@{}}
+\toprule
+pictogram & symbol & name\\\midrule
+\vgdiag[1.7]{x,s,s,x}{w}{1,4} & $n_{\lw{XZ_1Z_2Y}}$ & a word of four labels\\
+\vgdiag[1.7]{x,s,s,x}{w}{1,3,2,4} & $n_{\lw{XZ_1Z_2Z_1Z_2Y}}$ & the same with one bounce\\
+\vgdiag[1.7]{x,W,x}{w}{1,3} & $n_{\lw{XZY}}$,\ \ $Z=Z_1\cup Z_2$ & passage through a region, Eq.~\eqref{eq:region}\\
+\vgcut[1.7]{x,s,x}{w}{1,3}{2} & $a_u^{\T}\Gam_Zb_v$ & a word cut at a set, Eq.~\eqref{eq:cutrule}\\
+\vgcut[1.7]{x,s,s,x}{w}{1,4}{2.5} & $a'^{\T}\Phi_{Z_1Z_2}b'$ & a word cut at a jump\\
+\vgdiag[1.7]{x,s,s,s,x}{w}{1,5} & $n_{\lw{UXZYV}}$ & a passage between the doors $\lw{XU}$ and $\lw{YV}$ of depth two\\
+\vgdiag[1.7]{x,s,s}{w}{1,3,1} & $n_{\lw{UXZXU}}$ & a return of depth two\\
+\bottomrule
+\end{tabular}
+\end{wide}
+\end{table}
+
+The theorem rests on the relays of Theorem~\ref{thm:relay}, which are the same at every depth. A
+relay has no memory, so its term in the table is the product of an entry distribution and an exit
+distribution. Longer words resolve these two distributions more finely, but they change neither the
+relays nor their weights $\lambda_c$. At equilibrium detailed balance gives the $k$ labels before a
+visit to a relay, read backwards, the law of the $k$ labels after it, $p^{(k)}_c=q^{(k)}_c$. Every
+term of the mixture is then a symmetric matrix of rank one with non-negative entries, which gives
+(b).
+
+For a function $g$ on the doors of depth $k$, the mixture then gives
+\begin{equation}\label{eq:rp}
+\sum_{u,v}g(u)\,n_{\rv u\lw Zv}\,g(v)=\sum_{c\in Z}\lambda_c\Big(\sum_ug(u)\,p^{(k)}_c(u)\Big)^2\ \ge\ 0 :
+\end{equation}
+an observable of the past of a visit and the same observable of its future are non-negatively
+correlated. Field theory calls this property reflection positivity \cite{Osterwalder1973}, and
+stationary Markov processes with detailed balance have it \cite{Jorgensen2016}. Complete positivity
+is the stronger statement that the table is a mixture of symmetric tables of rank one, one for each
+relay. The inequality of Theorem~\ref{thm:eq}(c) is the case $k=1$. At depth two and at equilibrium,
+with the doors $\lw{XU}$ and $\lw{YV}$,
+\begin{equation}\label{eq:rp-glyph}
+\gd{\vgdiag}{x,s,s,s,x}{w}{1,5}\;\;\gd{\vgdiag}{x,s,s,s,x}{w}{5,1}\ \le\
+\gd{\vgdiag}{x,s,s}{w}{1,3,1}\;\;\gd{\vgdiag}{s,s,x}{w}{3,1,3}\,,
+\end{equation}
+so that the passages from $U$ through $X$, $Z$ and $Y$ to $V$ and their reverses are limited by the
+returns of depth two on either side.
+
+Part (c) turns every lower bound on a visit cost into a bound on $\sigma$. The visit cost assigns to
+every relay the Jeffreys divergence between the law of the $k$ jumps after a visit and the reversed
+law of the $k$ jumps before it. A given jump is among the $k$ jumps after $k$ visits and among the
+$k$ jumps before $k$ others, so it is counted $2k$ times. For $k=1$ this is the double count of
+every boundary at the start of Section~\ref{sec:boundaries}, and the bound is half the sum of the
+visit costs, the packing $\omega\equiv\tfrac12$ of Theorem~\ref{thm:two}.
+
+By Proposition~\ref{prop:manydoors}(a), $\vcost(N^{Z,k})$ is at least the sum, over the pairs of
+doors $u,v$ of depth $k$, of $\cost(D,K)$ with
+\begin{equation}\label{eq:depthpair}
+K=n_{\rv u\lw Zv}+n_{\rv v\lw Zu},\qquad
+D^2=\max\big\{(n_{\rv u\lw Zv}-n_{\rv v\lw Zu})^2,\ K^2-4\,n_{\rv u\lw Zu}\,n_{\rv v\lw Zv}\big\},
+\end{equation}
+so a table of any depth can show the same two violations of equilibrium as a scattering matrix,
+words that differ in rate from their reverses and returns that are too rare for the passages. Since $N^{Z,k-1}$ arises from $N^{Z,k}$ by
+merging doors, $\vcost(N^{Z,k})$ does not decrease with $k$ (Prop.~\ref{prop:manydoors}(c)). The
+bound $\sum_Z\vcost(N^{Z,k})/2k$ can still decrease.
+
+In the ten-state example the reflection of Fig.~\ref{fig:tenstate} about its horizontal axis
+exchanges the two lanes, keeps every label and reverses every flux, so every word of the fine labels
+has the rate of its reverse. The tables of depth two are nevertheless incompatible with equilibrium.
+Some returns of depth two are too rare, and the table of depth two of $Z_1$ has a negative
+eigenvalue. With \eqref{eq:depthpair}, part~(c) recovers \NUMwTenTwo\%, \NUMwTenThree\% and
+\NUMwTenFour\% of $\sigma$ at depths two, three and four, against \NUMnonmonoPct\% from the region.
+In the running example the scattering matrices already have a negative door covariance, and the
+same bound recovers
+\NUMexDoorPct\%, \NUMwRunTwo\% and \NUMwRunThree\% at depths one, two and three.
+
+\subsection{Comparing words with their reverses gives a weaker bound}\label{sec:xi}
+
+The irreversibility \eqref{eq:marks}, summed over the words of $m$ labels, is
+\begin{equation}\label{eq:xi}
+\Xiw_m=\frac12\sum_{w}\big(n_w-n_{\rv w}\big)\ln\frac{n_w}{n_{\rv w}}=\sum_{w}n_w\ln\frac{n_w}{n_{\rv w}} ,
+\end{equation}
+the Kullback--Leibler divergence between the words of $m$ labels and their reverses, per unit time
+\cite{Roldan2010}. For $m=2$ it is the apparent entropy production, $\Xiw_2=\Sone$.
+
+\begin{proposition}[Irreversibility of words]\label{prop:words}
+$\Xiw_m\le(m-1)\,\sigma$ for every $m\ge2$, with equality if every set is a single microstate.
+The differences $\Xiw_m-\Xiw_{m-1}$ can exceed $\sigma$.
+\end{proposition}
+
+A word of $m$ labels is a class of microscopic paths of $m-1$ jumps. Pooling paths into classes
+does not increase their irreversibility (Lemma~\ref{lem:pooling}). Every jump lies in $m-1$
+successive words (Fig.~\ref{fig:count}), and this gives the factor $m-1$. For odd $m=2k+1$ the
+statement also follows from Theorem~\ref{thm:depth}(c). The first entry of the maximum in
+\eqref{eq:depthpair} alone gives $\sum_Z\vcost(N^{Z,k})\ge\Xiw_{2k+1}$. The second entry adds the
+returns, on which $\Xiw_m$ does not depend.
+
+The difference $\Xiw_m-\Xiw_{m-1}$ is the irreversibility rate of a Markov chain of order $m-1$
+fitted to the label sequence. It has the same limit as $\Xiw_m/(m-1)$ for large $m$, the irreversibility rate of
+the label sequence \cite{Roldan2012}. It is a bound when the label sequence is a Markov chain of
+order at most $m-1$ \cite{Schwarz2026}. Otherwise it can exceed $\sigma$. Take the cycle of six
+microstates of Fig.~\ref{fig:count} (middle), which winds twice around three sets, with the fluxes
+$2$ and $1$ on every second edge and $5$ and $4$ on the others. Then $\sigma=3\ln\tfrac52$,
+$\Xiw_2=6\ln\tfrac75$ and $\Xiw_3=6\ln\tfrac52=2\sigma$, so that
+$\Xiw_3-\Xiw_2=6\ln\tfrac{25}{14}\approx1.27\,\sigma$.
+
+On a ring of sets the reason is explicit. There $\Xiw_3-\Xiw_2=J\,(\sum_bf_b+\sum_Zh_Z)$, which is
+$J$ times the expression \eqref{eq:fring} with every $\omega_Z=1$. These weights are not a packing,
+whereas $\tfrac12\Xiw_3$ corresponds to the packing $\omega\equiv\tfrac12$. In the example
+$\Xiw_m/(m-1)$ equals $\sigma$ at every odd $m$. The two microscopic paths of a word then have the
+same ratio of forward to backward rate, so pooling them loses nothing.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_count}
+\caption{The irreversibility of the words of $m$ labels is at most $(m-1)\,\sigma$. Left:
+successive words of $m$ labels overlap, and every jump lies in $m-1$ of them. For $m=3$ the shaded
+jump lies in the two words marked in black.
+Middle: a cycle of six microstates that winds twice around the three sets $A,B,C$. The fluxes are
+$5$ and $4$ on the thick edges and $2$ and $1$ on the thin ones, the larger in the direction of the
+arrows. Right: for this network $\Xiw_m/(m-1)$ never exceeds the entropy production, while the
+difference $\Xiw_m-\Xiw_{m-1}$, the irreversibility rate of a fitted Markov chain of order $m-1$,
+oscillates around it.}
+\label{fig:count}
+\end{wide}
+\end{figure}
+
+\subsection{What the whole label sequence constrains}\label{sec:whole}
+
+Words of every length together give the law of the whole label sequence. By
+Theorem~\ref{thm:relay} the least entropy production compatible with it is a minimum over networks
+of relays, in which every jump changes the label. Words of three labels constrain how often each
+relay is entered and left through each door. Longer words constrain how the relays of neighbouring
+sets are joined. For words of three labels this minimum is known in closed form on paths of sets
+and on the rings of Theorems~\ref{thm:exact}(b) and~\ref{thm:attain}. For longer words no closed
+form is known.

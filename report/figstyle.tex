@@ -1,0 +1,83 @@
+% Shared figure style: colours (Okabe--Ito, colour-blind safe), TikZ styles, pgfplots styles.
+% Loaded by preamble.tex (report) and by the standalone figure wrapper (buildfig.sh).
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,decorations.pathreplacing,
+  decorations.markings,decorations.pathmorphing,shapes.misc,shapes.geometric,patterns}
+\usepackage{pgfplots}
+\usepgfplotslibrary{colormaps,groupplots,fillbetween}
+\pgfplotsset{compat=1.18}
+
+% ------------------------------------------------------------------ colours
+\definecolor{ink}{HTML}{1F2937}
+\definecolor{navy}{HTML}{1F3B73}
+\definecolor{cblue}{HTML}{0072B2}
+\definecolor{cverm}{HTML}{D55E00}
+\definecolor{corange}{HTML}{E69F00}
+\definecolor{cgreen}{HTML}{009E73}
+\definecolor{csky}{HTML}{56B4E9}
+\definecolor{cpurple}{HTML}{CC79A7}
+\definecolor{cgrey}{HTML}{6B7280}
+\definecolor{midgrey}{HTML}{C9CED6}
+\definecolor{lightgrey}{HTML}{F1F2F4}
+\definecolor{bluetint}{HTML}{EAF3FA}
+\definecolor{vermtint}{HTML}{FBEEE6}
+\definecolor{greentint}{HTML}{E6F4EF}
+\definecolor{orangetint}{HTML}{FDF3E1}
+\definecolor{purpletint}{HTML}{F8EDF3}
+\definecolor{darkgreen}{HTML}{00543D}
+\definecolor{darkorange}{HTML}{8A5200}
+\definecolor{gCircFig}{HTML}{14213D}
+% One visual vocabulary in figures and pictograms (doorglyphs.sty): a rounded square is a set, a filled dot a microstate.
+% One meaning per colour in every figure:
+%   cblue   direct jumps across a boundary: traffic K, one-step rates   (also: clockwise lane in microscopic drawings)
+%   cverm   passages through a set: words XZY, passage traffic, routes  (also: anticlockwise lane in microscopic drawings)
+%   cpurple returns: words XZX, pockets
+%   corange the door demand D and its cost
+%   navy    net current J, visit rate, circulation part, circuits, forces and affinities, set labels
+%   cgreen  certified value from the visit tables (two-step); certified shares in heat maps
+%   cgrey   the one-step (apparent) value; neutral structure
+%   ink     the true entropy production
+
+% ------------------------------------------------------------------ TikZ styles
+\tikzset{
+  every node/.append style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  micro/.style={circle,draw=#1,fill=#1,minimum size=5pt,inner sep=0pt,line width=0.4pt},
+  micro/.default=gCircFig,
+  setbox/.style={draw=#1,fill=#1!7,rounded corners=6pt,line width=0.7pt},
+  setbox/.default=cgrey,
+  setnode/.style={rectangle,rounded corners=2.6pt,draw=#1,fill=#1!9,line width=0.8pt,minimum size=0.6cm,inner sep=0pt,
+    font=\small\bfseries,text=navy},
+  setnode/.default=cblue,
+  arr/.style={-{Latex[length=2.0mm,width=1.6mm]}},
+  sarr/.style={-{Latex[length=1.5mm,width=1.2mm]}},
+  setlabel/.style={font=\small\bfseries\sffamily,text=navy},
+  panel/.style={draw=midgrey,fill=white,rounded corners=3pt,line width=0.5pt},
+  plabel/.style={font=\small\bfseries\sffamily,text=navy},
+  badge/.style={circle,fill=cblue,text=white,font=\scriptsize\bfseries\sffamily,inner sep=0pt,minimum size=11pt},
+  note/.style={font=\scriptsize\sffamily,text=cgrey,align=center},
+  lbl/.style={font=\footnotesize\sffamily,text=ink},
+  resistor/.style={decorate,decoration={zigzag,segment length=3.2pt,amplitude=1.8pt}},
+}
+
+% ------------------------------------------------------------------ pgfplots styles
+\pgfplotsset{
+  colormap={certified}{color(0cm)=(white) color(0.25cm)=(greentint) color(1cm)=(cgreen) color(1.5cm)=(darkgreen)},
+  colormap={costmap}{color(0cm)=(white) color(0.25cm)=(orangetint) color(1cm)=(corange) color(1.5cm)=(darkorange)},
+  colormap={neutral}{color(0cm)=(white) color(1cm)=(cgrey) color(1.5cm)=(ink)},
+  colormap={signed}{color(0cm)=(cverm) color(1cm)=(white) color(2cm)=(cblue)},
+  report/.style={
+    axis lines=left,
+    axis line style={draw=cgrey,line width=0.5pt,-},
+    tick style={draw=cgrey,line width=0.5pt},
+    tick align=outside, major tick length=2pt,
+    every tick label/.append style={font=\scriptsize\sffamily,text=cgrey},
+    xticklabel={\pgfmathprintnumber[assume math mode=true]{\tick}},% tick numbers in the sans text font
+    yticklabel={\pgfmathprintnumber[assume math mode=true]{\tick}},
+    label style={font=\footnotesize\sffamily,text=ink},
+    title style={font=\footnotesize\bfseries\sffamily,text=navy},
+    legend style={font=\scriptsize\sffamily,draw=none,fill=none,text=ink},
+    legend cell align=left,
+    clip mode=individual,
+  },
+}
+\newcommand{\artanh}{\operatorname{artanh}}

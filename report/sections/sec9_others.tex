@@ -1,0 +1,63 @@
+\section{How the bounds relate to other estimators}\label{sec:others}
+
+\begin{lead}
+Table~\ref{tab:others} compares the bounds of this note with the estimators from coarse-grained
+trajectories. Some of these estimators use the same data as Sections~\ref{sec:set}--\ref{sec:forces}, the words
+of at most three labels. Those among them that are bounds for every network are at most the packing bound
+$\Stwo$ of Section~\ref{sec:boundaries}. The
+estimators that use durations or fluctuations draw on information that this note does not use, so
+neither side contains the other.
+\end{lead}
+
+\begin{table}[ht]
+\begin{wide}
+\centering\small
+\caption{Estimators from coarse-grained trajectories and their relation to this note. $\Xiw_m$ is
+the irreversibility \eqref{eq:xi} of the words of $m$ labels, and $\Xiw_2=\Sone$.}\label{tab:others}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.71cm}>{\raggedright\arraybackslash}p{2.98cm}>{\raggedright\arraybackslash}p{7.97cm}@{}}\toprule
+estimator & data & relation\\\midrule
+apparent entropy production of the coarse Markov chain \cite{Esposito2012} & words of two labels &
+equals $\Sone=\sum_bJ_bf_b\le\Sdoor$, with equality if and only if no door has a negative
+covariance\\
+two-step bound of Skinner and Dunkel \cite{Skinner2021PNAS} & words of three labels & half the sum
+of the minima for single sets, found by numerical minimization. For sets with two doors, which
+covers their applications, this minimum is the visit cost, now in closed form
+(Thm.~\ref{thm:twodoor}). The bound is then the packing $\omega\equiv\tfrac12$ and is at most
+$\Stwo$ (Thm.~\ref{thm:two})\\
+pairs of successive observed transitions \cite{Ertel2024,Harunari2024} & pairs of transitions and
+the time between them & with the times left out and for the jumps between sets, the
+Kullback--Leibler term of these estimators is $\tfrac12\Xiw_3$. It is at most half the sum of the
+visit costs (Prop.~\ref{prop:manydoors}(a)). The factor $\tfrac12$ is the count of
+Proposition~\ref{prop:words}\\
+irreversibility of blocks of $m$ symbols \cite{Roldan2010,Roldan2012} & words of $m$ labels &
+$\Xiw_m/(m-1)$ is a bound at every $m$ (Prop.~\ref{prop:words}). The difference
+$\Xiw_m-\Xiw_{m-1}$ is a bound when the labels form a Markov chain of order at most $m-1$
+\cite{Schwarz2026}, and otherwise it can exceed $\sigma$\\
+bounds from waiting-time distributions \cite{Skinner2021PRL,Martinez2019,vanderMeer2022,Harunari2022,Nitzan2023} &
+durations & not contained. They give a bound even for two sets, where the order of the labels gives none (Prop.~\ref{prop:ends})\\
+uncertainty relations and precision of ticks \cite{Barato2015thermodynamic,Gingrich2016,Pietzonka2024} &
+fluctuations of counts & not contained\\
+\bottomrule
+\end{tabular}
+\end{wide}
+\end{table}
+
+Skinner and Dunkel reduce the central set of a pair of transitions to hidden states without
+connections among them \cite{Skinner2021PNAS}. This is the reduction to relays for one set.
+Theorem~\ref{thm:relay} adds that the reduction can be carried out in all sets at once without
+changing the label sequence.
+
+A \defn{Markovian event} is an observed event that fixes the microstate \cite{vanderMeer2023}. In
+the label sequence such an event is a cut with a single term (Prop.~\ref{prop:cuts}). If every
+boundary is a single edge, every jump between sets is a Markovian event, and the labels form a
+Markov chain of order two (Sec.~\ref{sec:cuts}). The estimator of Ref.~\cite{vanderMeer2023}, with
+the durations left out, is then $\Xiw_3-\Xiw_2$.
+
+\defn{Milestoning} keeps some of the sets, the milestones, and replaces every label by the last
+milestone visited, so the visits to the other sets are discarded
+\cite{Hartich2021,Blom2024milestoning}. A word of the milestone sequence is therefore a sum of
+words of the label sequence over the itineraries through the discarded sets. This is a sum of the kind \eqref{eq:region}. Milestoning can improve an
+estimate of fixed order \cite{Blom2024milestoning}, which agrees with the ten-state example of
+Section~\ref{sec:region}. In that example, summing words recovers more than tables of depth up to
+four.

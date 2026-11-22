@@ -1,0 +1,105 @@
+% fig_coarse_graining: from the hidden network to the scattering matrix of Z (Secs. 2.2 and 2.3).
+% 1 the hidden network of fifteen microstates in four sets, one visit to Z in ink (in from X, out to Y);
+% 2 the coarse graph: each bundle of edges is one link (width = traffic, one tick per edge), i.e. one door;
+% 3 the label sequence: the labels in time, then only their order (passage XZY, jump XY, return XZX);
+% 4 the scattering matrix N^Z as shades of the blue ramp (rows: door of entry, columns: door of exit).
+% Rates, coordinates, the label stretch and the shades: 16_261114_revision_plan/samples/coarse_graining/
+% network.py -> numbers.txt (heat percent linear in n_XZY, one scale; no numbers are printed).
+% Local styles: link (a boundary of the coarse graph), tick (one edge of the bundle), tarr (order arrow),
+% fan (from a block of the time strip to its label); macros \strands, \ptitle.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+  link/.style={draw=ink2!50,line cap=round},
+  tick/.style={draw=ink2,line width=0.6pt},
+  tarr/.style={-{Stealth[length=3pt,width=2.6pt]},draw=ink2,line width=0.5pt},
+  fan/.style={draw=axisc,line width=0.45pt},
+  ]
+% panel titles: two lines on common baselines
+\newcommand\ptitle[3]{%
+  \node[plabel,anchor=base west,inner sep=0pt] at (#1,4.62) {#2};
+  \node[plabel,anchor=base west,inner sep=0pt] at (#1,4.20) {#3};}
+% ================================================================= 1  hidden network
+\ptitle{0}{A hidden network}{in four sets}
+\begin{scope}[scale=0.94]
+\draw[blob=X] plot[smooth cycle,tension=0.55] coordinates {(0.05,3.30) (0.40,4.00) (1.35,4.12) (1.88,3.55) (1.78,2.70) (1.05,2.50) (0.22,2.55)};
+\draw[blob=Y] plot[smooth cycle,tension=0.55] coordinates {(2.55,3.45) (3.05,4.12) (4.00,4.00) (4.35,3.25) (4.10,2.52) (3.25,2.50) (2.58,2.72)};
+\draw[blob=Z] plot[smooth cycle,tension=0.55] coordinates {(1.10,1.25) (1.20,1.92) (2.10,2.22) (3.10,1.98) (3.28,1.10) (2.92,0.38) (1.70,0.32)};
+\draw[blob=W] plot[smooth cycle,tension=0.55] coordinates {(-0.05,0.95) (0.32,1.52) (0.82,1.32) (0.92,0.58) (0.52,0.18) (0.05,0.38)};
+\foreach \n/\x/\y in {x1/0.40/3.55, x2/1.25/3.75, x3/0.55/2.80, x4/1.40/2.95,
+                      y1/3.05/3.75, y2/3.95/3.55, y3/2.90/2.95, y4/3.75/2.80,
+                      z1/1.45/1.62, z2/2.12/1.85, z5/2.80/1.62, z3/1.62/0.72, z4/2.75/0.80,
+                      w1/0.38/1.20, w2/0.55/0.55}
+  \coordinate (\n) at (\x,\y);
+\draw[iedge] (x1)--(x2) (x1)--(x3) (x2)--(x4) (x3)--(x4) (y1)--(y2) (y1)--(y3) (y2)--(y4) (y3)--(y4) (w1)--(w2)
+             (z1)--(z2) (z2)--(z5) (z5)--(z4) (z4)--(z3) (z3)--(z1);
+\draw[bedge] (x3)--(z1) (x4)--(z1) (x4)--(z2) (y3)--(z5) (y4)--(z5) (y4)--(z4) (w1)--(z3) (w2)--(z3) (x2)--(y1);
+% one visit to Z: in from X, three hidden jumps, out to Y
+\foreach \u/\v in {x3/x4, x4/z1, z1/z2, z2/z5, z5/z4, z4/y4, y4/y2}
+  \draw[path1,line width=1.1pt,shorten >=2.2pt,shorten <=1.6pt] (\u) -- (\v);
+\foreach \n in {x1,x2,x3,x4,y1,y2,y3,y4,z1,z2,z3,z4,z5,w1,w2} \node[ms] at (\n) {};
+\node[setlabel] at (0.95,3.28) {$X$}; \node[setlabel] at (3.40,3.28) {$Y$};
+\node[setlabel] at (2.18,1.22) {$Z$}; \node[setlabel] at (0.20,0.80) {$W$};
+\node[note,anchor=west,inner sep=0.5pt] at (1.465,2.25) {in};
+\node[note,anchor=west,inner sep=1pt] at (3.30,1.72) {out};
+\end{scope}
+% ================================================================= 2  coarse graph
+\begin{scope}[shift={(4.56,0)}]
+\ptitle{0}{Each bundle of edges}{is one boundary}
+\coordinate (X) at (0.50,3.40); \coordinate (Y) at (2.70,3.40); \coordinate (Z) at (1.60,1.62); \coordinate (W) at (0.28,1.02);
+% link width = traffic K of the boundary (0.35pt per unit of K), one tick per edge
+\draw[link,line width=2.57pt] (X) -- (Z);
+\draw[link,line width=2.50pt] (Y) -- (Z);
+\draw[link,line width=1.93pt] (W) -- (Z);
+\draw[link,line width=0.81pt] (X) -- (Y);
+\newcommand\strands[3]{% link #1 -- #2 with #3 ticks
+  \foreach \k in {1,...,#3} {
+    \path (#1) -- (#2) coordinate[pos={0.45+(\k-(#3+1)/2)*0.06}] (t);
+    \draw[tick] ($(t)!0.13cm!90:(#2)$) -- ($(t)!0.13cm!-90:(#2)$);}}
+\strands{X}{Z}{3} \strands{Y}{Z}{3} \strands{W}{Z}{2} \strands{X}{Y}{1}
+\node[chip=X,minimum size=0.56cm] at (X) {$X$}; \node[chip=Y,minimum size=0.56cm] at (Y) {$Y$};
+\node[chip=Z,minimum size=0.56cm] at (Z) {$Z$}; \node[chip=W,minimum size=0.56cm] at (W) {$W$};
+\node[lbl,anchor=east,inner sep=1pt] at (1.27,2.03) {$Z|X$};
+% key
+\draw[link,line width=2.5pt] (0.62,0.62) -- (1.12,0.62);
+\node[note,anchor=west,inner sep=1pt] at (1.22,0.62) {width: traffic};
+\draw[link,line width=0.81pt] (0.62,0.27) -- (1.12,0.27);
+\draw[tick] (0.87,0.14) -- (0.87,0.40);
+\node[note,anchor=west,inner sep=1pt] at (1.22,0.27) {tick: one edge};
+\end{scope}
+% ================================================================= 3  label sequence
+\begin{scope}[shift={(8.03,0)}]
+\ptitle{0}{The observer keeps}{the order of the labels}
+% the observed label in time (dwell times of a stretch of the simulation)
+\foreach \x/\w/\l [count=\k from 0] in {0/0.348/X, 0.348/0.374/Z, 0.722/1.355/Y, 2.077/0.473/X, 2.550/0.271/Y, 2.821/0.267/X, 3.088/0.366/Z, 3.454/0.847/X} {
+  \fill[t\l] (\x,3.30) rectangle ++(\w,0.42);
+  \draw[white,line width=0.8pt] (\x,3.30) -- ++(0,0.42);
+  \node[text=ink] at (\x+0.5*\w,3.51) {$\l$};
+  \coordinate (b\k) at (\x+0.5*\w,2.76);}
+\draw[sarr,draw=ink2,line width=0.5pt] (0,3.13) -- (4.30,3.13);
+\node[note,anchor=north east,inner sep=1pt] at (4.30,3.08) {time};
+% the label sequence: only the order is kept
+\foreach \k/\l in {0/X,1/Z,2/Y,3/X,4/Y,5/X,6/Z,7/X} {
+  \node[chip=\l,minimum size=0.40cm] (s\k) at (0.20+0.557*\k,1.82) {$\l$};
+  \draw[fan] (b\k) -- (s\k.north);}
+\foreach \k [evaluate=\k as \m using int(\k+1)] in {0,...,6}
+  \draw[tarr,shorten >=0.8pt,shorten <=0.8pt] (s\k) -- (s\m);
+\draw[bracem] (0.00,1.50) -- (1.51,1.50);
+\node[note,anchor=north] at (0.755,1.32) {passage\\ $\mathsf{XZY}$};
+\draw[bracem] (1.67,1.50) -- (2.63,1.50);
+\node[note,anchor=north] at (2.15,1.32) {jump\\ $\mathsf{XY}$};
+\draw[bracem] (2.79,1.50) -- (4.30,1.50);
+\node[note,anchor=north] at (3.545,1.32) {return\\ $\mathsf{XZX}$};
+\end{scope}
+% ================================================================= 4  scattering matrix of Z (shades only)
+\begin{scope}[shift={(13.02,0)}]
+\ptitle{-0.17}{The visits to $Z$ form}{its scattering matrix}
+\foreach \r/\rl/\pa/\pb/\pc in {0/X/75/74/36, 1/Y/28/72/38, 2/W/39/35/58} {
+  \node[numcell,fill=heat!\pa] at (1.05,2.80-0.74*\r) {};
+  \node[numcell,fill=heat!\pb] at (1.79,2.80-0.74*\r) {};
+  \node[numcell,fill=heat!\pc] at (2.53,2.80-0.74*\r) {};
+  \node[chip=\rl] at (0.42,2.80-0.74*\r) {$\rl$};
+  \node[chip=\rl] at (1.05+0.74*\r,3.44) {$\rl$};}
+\node[lbl] at (1.79,3.86) {out to};
+\node[lbl,rotate=90] at (-0.02,2.06) {in from};
+\node[note,anchor=north west,align=left,inner sep=0pt] at (0.66,0.78) {diagonal: returns\\ off-diagonal: passages};
+\end{scope}
+\end{tikzpicture}

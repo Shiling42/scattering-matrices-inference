@@ -1,0 +1,76 @@
+% fig_door: the door bound (Sec. 4.1, Definition "Demand", Theorem "Door bound").
+% Left: a neutral room Z with door gaps to the chips X, Y, W. The visits that enter from X are blue (lane=X):
+%   a thin U-turn at the door X (returns) and two passages on to Y (right wall) and W (door in the bottom wall). Below, two share bars: returns among
+%   the entries from X (blue) and the share of X among all exits (grey, qone); the deficit is the yellow area
+%   (qdemand), the demand.
+% Middle: two neutral rooms X and Y sharing one wall (ink). Demand of the X side as a blue bar, of the Y side as an
+%   orange bar, both ending at the wall; the net current as an ink arrow through the wall; the formula of D_XY.
+% Right: psi in the curve style of fig_cost (costcurve, ink 1.2pt) for one boundary of the running example, with
+%   the point at the net current alone (grey, qone) and at the door demand (ink, qcert), each with its share of the
+%   true dissipation (\NUMexOnePct, \NUMexDoorPct of numbers.tex), and the true dissipation as a dashed ink2 level.
+%   Values: net current D/K = 0.25 (psi 0.128), demand D/K = 0.442 (psi 0.420), true 0.607 per unit traffic.
+% Local styles: costcurve, tag, sharebar, plus \providecommand for the two \NUM macros (stand-alone build).
+\providecommand{\NUMexOnePct}{21}\providecommand{\NUMexDoorPct}{69}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+  costcurve/.style={draw=ink,line width=1.2pt},
+  tag/.style={font=\scriptsize\sffamily,text=ink2,inner sep=2pt},
+  sharebar/.style={line width=0pt},
+  ]
+% ================================================================= left: the demand of a door
+\node[plabel,anchor=north west,inner sep=0pt,align=left] at (0,5.5) {The demand of a door\\follows from its returns};
+% doors: X in the left wall, Y in the right wall, W in the bottom wall (as in fig_rooms, room 4)
+\draw[room] (1.1,2.2) rectangle (3.6,4.45);
+\doorv{1.1}{3.05}{3.85}
+\doorv{3.6}{3.3}{3.9} \doorh{2.88}{3.42}{2.2}
+\node[lbl] at (1.42,4.18) {$Z$};
+\node[chip=X] (X) at (0.45,3.45) {$X$};
+\node[chip=Y] (Y) at (4.35,3.6) {$Y$};
+\node[chip=W] (W) at (3.15,1.77) {$W$};
+% the stream that entered from X: few returns (thin U-turn), most pass on to Y and W
+\draw[draw=pblue,line width=1.8pt,line cap=round] (0.72,3.62) -- (1.98,3.62);
+\draw[lane=X,line width=1.1pt] (1.7,3.62) -- (1.98,3.62) -- (4.08,3.6);
+\draw[lane=X,line width=1.1pt] (1.7,3.62) -- (1.98,3.62) to[out=0,in=90] (3.15,2.62) -- (3.15,2.0);
+\draw[lane=X,line width=0.6pt,-{Stealth[length=3.6pt,width=3pt]}]
+  (0.72,3.38) -- (1.62,3.38) arc[start angle=90,end angle=-90,radius=0.1] -- (0.72,3.18);
+\node[lbl,anchor=north west,inner sep=0pt] at (1.32,3.0) {returns};
+\node[lbl,anchor=south,inner sep=2pt] at (2.55,3.66) {passages};
+% the two shares and the deficit between them
+\def\bx{2.3}\def\bs{3.0}
+\node[lbl,anchor=east,inner sep=0pt] at (\bx-0.1,1.17) {returns through $X$};
+\node[lbl,anchor=east,inner sep=0pt] at (\bx-0.1,0.52) {$X$ among all exits};
+\fill[qdemand] (\bx+0.24*\bs,1.05) rectangle (\bx+0.62*\bs,1.29);
+\fill[pblue]   (\bx,1.05) rectangle (\bx+0.24*\bs,1.29);
+\fill[qone]    (\bx,0.40) rectangle (\bx+0.62*\bs,0.64);
+\draw[ink2,line width=0.4pt,densely dotted] (\bx+0.62*\bs,0.64) -- (\bx+0.62*\bs,1.05);
+\node[lbl,anchor=west,inner sep=0pt] at (\bx+0.62*\bs+0.1,1.17) {demand};
+% ================================================================= middle: a boundary takes the larger demand
+\begin{scope}[shift={(5.8,0)}]
+\node[plabel,anchor=north west,inner sep=0pt,align=left] at (0,5.5) {A boundary takes the\\larger of two demands};
+\draw[room] (0,1.55) rectangle (4.6,4.35);
+\draw[ink,line width=1.3pt] (2.3,1.55) -- (2.3,4.35);
+\node[lbl] at (0.32,4.08) {$X$};
+\node[lbl] at (4.28,4.08) {$Y$};
+% demands of the two sides (bar lengths), net current (ink arrow through the wall)
+\fill[pblue]   (2.3-1.75,3.05) rectangle (2.3,3.35);
+\fill[porange] (2.3,3.05) rectangle (2.3+1.05,3.35);
+\node[lbl,anchor=south,inner sep=2.5pt] at (2.3-0.875,3.35) {$D_{X|Y}$};
+\node[lbl,anchor=south,inner sep=2.5pt] at (2.3+0.525,3.35) {$D_{Y|X}$};
+\draw[draw=ink,line width=1.2pt,-{Stealth[length=5pt,width=4.2pt]}] (2.3-0.4,2.2) -- (2.3+0.45,2.2);
+\node[lbl,anchor=west,inner sep=3pt] at (2.3+0.45,2.2) {$|J|$};
+\node[lbl,anchor=base] at (2.3,0.62) {$D_{XY}=\max\{D_{X|Y},\,D_{Y|X}\}\ \ge\ |J|$};
+\end{scope}
+% ================================================================= right: the cost of one boundary
+\node[plabel,anchor=north west,inner sep=0pt,align=left] at (11.15,5.5) {The cost of one boundary\\of the running example};
+\begin{axis}[report,at={(11.85cm,0.85cm)},anchor=south west,scale only axis,width=3.9cm,height=3.5cm,
+  xmin=0,xmax=0.7,ymin=0,ymax=0.8,xtick={0,0.5},ytick={0},
+  xlabel={$D/K$},ylabel={$\Psi(D,K)/K$},
+  xlabel style={inner sep=1pt},ylabel style={inner sep=1pt},clip=false]
+\addplot[costcurve,domain=0:0.59,samples=160] {x*ln((1+x)/(1-x))};
+\draw[ink2,line width=0.5pt,densely dashed] (axis cs:0,0.607) -- (axis cs:0.7,0.607);
+\node[lbl,anchor=south west,inner sep=1.5pt] at (axis cs:0.0,0.607) {true dissipation};
+\filldraw[fill=qone,draw=ink2,line width=0.5pt] (axis cs:0.25,0.128) circle[radius=2pt];
+\fill[qcert] (axis cs:0.442,0.420) circle[radius=2pt];
+\node[lbl,anchor=west,align=left,inner sep=2pt] at (axis cs:0.28,0.09) {net current only\\[-1pt]\NUMexOnePct\,\%};
+\node[lbl,anchor=west,align=left,inner sep=2pt] at (axis cs:0.47,0.37) {door demand\\[-1pt]\NUMexDoorPct\,\%};
+\end{axis}
+\end{tikzpicture}%

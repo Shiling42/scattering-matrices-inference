@@ -1,0 +1,8 @@
+{
+ "cases": 1500,
+ "equilibrium_networks": 23,
+ "below": 0,
+ "strictly_above": 340,
+ "largest_gain_over_sigma": 0.16625390092597575,
+ "above_sigma": 0
+}

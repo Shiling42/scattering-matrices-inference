@@ -1,0 +1,232 @@
+\section{A calculus for words of any length}\label{sec:calculus}
+
+\begin{lead}
+Rule~2 gives the rate of a word as a sum over hidden paths. When the paths inside each set are
+summed first, the sum becomes a product of matrices, one for each jump across a boundary
+and one for each stay in a set (Fig.~\ref{fig:calculus}).
+\end{lead}
+
+\subsection{The rate of a word is a product of matrices}\label{sec:products}
+
+For two sets $X\ne Y$ let $\Phi_{XY}=(\phi_{ij})_{i\in X,\,j\in Y}$ be the block of the fluxes of
+the jumps from $X$ to $Y$, and for a set $Z$ let
+\begin{equation}\label{eq:gamma}
+\Gam_Z=\big(\operatorname{diag}(\lambda_c)_{c\in Z}-\Phi_{ZZ}\big)^{-1}
+\end{equation}
+be the \defn{propagator} of $Z$, a matrix on the microstates of $Z$, in which $\Phi_{ZZ}$ holds the
+fluxes of the jumps inside $Z$. The number $\lambda_{c'}\Gam_Z(c,c')$ is the mean number of times
+that a visit which is at $c$ is at $c'$ before it leaves $Z$. The matrix
+$\Gam_Z\operatorname{diag}(\lambda_c)$ of these numbers is the fundamental matrix of the jump chain
+absorbed on leaving $Z$ \cite{Kemeny1976finite}. The propagator is therefore, up to the factors
+$\lambda_c$, the Green function of this chain.
+
+\begin{theorem}[Words as products]\label{thm:product}
+The matrix \eqref{eq:gamma} exists and has non-negative entries: $\Gam_Z(c,c')$ is the sum, over
+all paths from $c$ to $c'$ inside $Z$, of the product of the fluxes of the jumps of the path
+divided by the product of the visit rates of all its microstates, both ends included. For every
+word,
+\begin{equation}\label{eq:product}
+n_{\lw{Z_0Z_1\cdots Z_m}}=\bone^{\T}\,\Phi_{Z_0Z_1}\,\Gam_{Z_1}\,\Phi_{Z_1Z_2}\,\Gam_{Z_2}\cdots\Gam_{Z_{m-1}}\,\Phi_{Z_{m-1}Z_m}\,\bone ,
+\end{equation}
+where $\bone$ is a vector of ones. Time reversal replaces $\Phi_{XY}$ by $\Phi_{YX}^{\T}$ and
+$\Gam_Z$ by $\Gam_Z^{\T}$, so that the product of a word in the reversed network is the product of
+the reversed word.
+\end{theorem}
+
+Expanding the inverse gives
+$\Gam_Z=\sum_{n\ge0}\big(\operatorname{diag}(\lambda)^{-1}\Phi_{ZZ}\big)^n\operatorname{diag}(\lambda)^{-1}$.
+The $n$th term holds the paths of $n$ hidden jumps, each with the weight of Rule~1. The series
+converges because a visit ends with probability one. A microstate without edges inside its set keeps
+only the term $n=0$, which is the factor $1/\lambda_c$ of Rule~1. The statement on time reversal is
+Rule~3.
+
+A word of three labels contains a single propagator. With the fluxes $e_X=\Phi_{XZ}^{\T}\bone$
+from $X$ into the microstates of $Z$ and $o_Y=\Phi_{ZY}\bone$ out of them to $Y$,
+\begin{equation}\label{eq:table-product}
+n_{\lw{XZY}}=e_X^{\T}\,\Gam_Z\,o_Y ,
+\end{equation}
+and the entries of $\Gam_Zo_Y$ are the exit probabilities $P_{c\to Y}$ of
+\eqref{eq:table-formula}.
+
+The smallest example is a set $Z=\{c_1,c_2\}$ of two microstates in series, where $c_1$ is joined
+to the door $X$ and to $c_2$, and $c_2$ to $c_1$ and to the door $Y$. Inverting the $2\times2$
+matrix of \eqref{eq:gamma} gives the rate of the passages from $X$ to $Y$,
+\begin{equation}\label{eq:series-example}
+\gd{\vgdiag}{x,m,m,x}{w}{1,4}+\gd{\vgdiag}{x,m,m,x}{w}{1,3,2,4}+\cdots
+=\frac{\phi_{Xc_1}\,\phi_{c_1c_2}\,\phi_{c_2Y}}{\lambda_{c_1}\lambda_{c_2}-\phi_{c_1c_2}\phi_{c_2c_1}} .
+\end{equation}
+The terms on the left are the passages in which the system jumps from $c_2$ back to $c_1$ zero
+times, once, twice and so on. They form the geometric series that this inverse contains.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_calculus}
+\caption{The rate of a word is a product of matrices. Left: the word
+$\lw{XZ_1Z_2Y}$ with one hidden path in black. Every jump across a boundary contributes the block
+$\Phi$ of the fluxes of that boundary, whose other edges, like the edges inside the sets, are drawn in grey. Every stay in a set
+contributes the propagator $\Gam$ of the set, which sums the hidden paths inside it. Right: a word
+cut at a single microstate and at a set. Through a single microstate the rate is a product of what
+arrives and what leaves, and the label sequence keeps no memory across the cut. Through a set the
+rate is a sum over the microstates of the set, and their number limits the rank of any matrix of
+word rates through the cut.}
+\label{fig:calculus}
+\end{wide}
+\end{figure}
+
+\paragraph{Where the durations of visits would enter.} A stay in the microstate $c$ lasts an
+exponential time with the mean $\pi_c/\lambda_c$, where $\pi_c$ is the occupation probability. If
+$\lambda_c$ is replaced by $\lambda_c+s\,\pi_c$ in \eqref{eq:gamma}, every visit to $Z$ is weighted
+by $\ee^{-st}$, where $t$ is its duration. Equation \eqref{eq:table-product} then becomes
+$n_{\lw{XZY}}$ times the Laplace transform of the duration of the visits from $X$ to $Y$
+(Appendix~\ref{app:calculus}). The occupations enter only through this term, which vanishes at
+$s=0$, so the rates of words do not depend on them (Sec.~\ref{sec:tables}).
+
+\subsection{Where the rate of a word factorizes}\label{sec:cuts}
+
+A word can be cut into a past and a future at a set through which it passes. Let $u$ be the part of the word before $Z$ and $v$ the part after it. By \eqref{eq:product},
+\begin{equation}\label{eq:cutrule}
+n_{u\lw Zv}=a_u^{\T}\,\Gam_Z\,b_v ,\qquad\text{in pictograms}\qquad\gd{\vgcut}{x,s,x}{w}{1,3}{2}\,,
+\end{equation}
+where $a_u(c)$ is the rate at which the labels $u$ are followed by a jump into the microstate $c$
+of $Z$, and $b_v(c)$ is the flux out of $c$ into the first set of $v$ times the probability that
+the labels then continue as $v$. A matrix of such rates, with the pasts $u$ as rows and the
+futures $v$ as columns, therefore factorizes through the microstates of $Z$. These microstates are
+the only carriers of memory from the past of the label sequence to its future
+(Fig.~\ref{fig:calculus}, right). In the same way a word is cut at a jump from $X$ to $Y$,
+$n_{u\lw{XY}v}=a'^{\T}\Phi_{XY}\,b'$. We call the rank of $\Phi_{XY}$ the
+\defn{rank of the boundary} in the direction from $X$ to $Y$.
+
+\begin{proposition}[Cuts]\label{prop:cuts}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item \emph{Factorization.} If $Z$ is a single microstate, $n_{u\lw Zv}\,\nu_Z=n_{u\lw Z}\,n_{\lw Zv}$
+for all words $u$ and $v$. If the block $\Phi_{XY}$ has rank one, in particular if all jumps from
+$X$ to $Y$ start at one microstate or all arrive at one microstate, then
+$n_{u\lw{XY}v}\,n_{\lw{XY}}=n_{u\lw{XY}}\,n_{\lw{XY}v}$.
+\item \emph{Rank.} For any finite families of words $u$ and of words $v$, the matrix
+$(n_{u\lw Zv})_{u,v}$ has rank at most the number of microstates of $Z$, and the matrix
+$(n_{u\lw{XY}v})_{u,v}$ has rank at most the rank of $\Phi_{XY}$.
+\end{enumerate}
+\end{proposition}
+
+A cut has a single term if the rate of every word through it is a product of a factor of the past
+and a factor of the future, as at a single microstate or at a boundary of rank one (part~(a)). At
+such a cut the future of the label sequence is independent of its past. At any other cut the rates of the words through it measure by how much this independence fails. The door
+covariance \eqref{eq:kappa} is the simplest such measurement. Up to the factor $\nu_Z^2$ it is the
+determinant of the scattering matrix of $Z$ in which all doors other than $X$ are merged into one.
+If it does not vanish, this matrix has rank two, and $Z$ has at least two microstates in every
+compatible network.
+
+In general the rank of a matrix of word rates through a cut is a lower bound on the number of
+hidden microstates at the cut, the starting point of the realization theory of hidden Markov
+models \cite{Gilbert1959,Vidyasagar2011}. The label sequence can have memory for two reasons. A set with
+several microstates lets the exit of a visit depend on its entry, and a boundary of rank larger
+than one carries memory from one visit to the next. If every boundary has rank one in each
+direction, every word factorizes at every jump into words of three labels divided by words of
+two. The labels then form a Markov chain of order two, and the scattering matrices are the whole
+record.
+
+\subsection{Two merged sets compose like scatterers in series}\label{sec:series}
+
+Two neighbouring sets $Z_1,Z_2$ can be merged into one set $Z=Z_1\cup Z_2$. We call a set of a
+coarser partition formed in this way a \defn{region}, and the boundary between $Z_1$ and $Z_2$ its
+\defn{junction}. In the product \eqref{eq:product} the propagator of $Z$ replaces every
+alternation of $\Gam_{Z_1}$ and $\Gam_{Z_2}$. Inverting \eqref{eq:gamma} in blocks gives, for the
+part $\Gam_Z^{11}$ of $\Gam_Z$ that starts and ends in $Z_1$,
+\begin{equation}\label{eq:dyson}
+\Gam_Z^{11}=\Gam_{Z_1}+\Gam_{Z_1}\,\Phi_{Z_1Z_2}\,\Gam_{Z_2}\,\Phi_{Z_2Z_1}\,\Gam_Z^{11} ,
+\end{equation}
+which is Dyson's equation \cite{Dyson1949}. The propagator of the region is thus the propagator of
+$Z_1$, corrected by any number of excursions into $Z_2$ and back. We call one excursion across the
+junction and back a \defn{bounce}.
+
+A visit that enters the region from a door $X$ and leaves to a door $Y$ appears in the finer
+partition as the word $\lw X\lw w\lw Y$, where $\lw w$ is a word in the two labels
+$\lw{Z_1},\lw{Z_2}$. We call these words $\lw w$ the \defn{itineraries} of the visit. The rate of
+the word $\lw{XZY}$ of the region is the sum over all itineraries,
+\begin{equation}\label{eq:region}
+\begin{gathered}n_{\lw{XZY}}=\sum_{\lw w}n_{\lw X\lw w\lw Y},\\
+\gd{\vgdiag}{x,W,x}{w}{1,3}=\gd{\vgdiag}{x,s,s,x}{w}{1,4}+\gd{\vgdiag}{x,s,s,x}{w}{1,3,2,4}+\gd{\vgdiag}{x,s,s,x}{w}{1,3,2,3,2,4}+\cdots,\end{gathered}
+\end{equation}
+where the pictograms show the itineraries that enter at $Z_1$ and leave from $Z_2$. The scattering
+matrix of a region is not a function of the scattering matrices of $Z_1$ and $Z_2$, because a visit
+that comes back across the junction arrives at a microstate that depends on where it crossed
+before. If the junction has rank one in each direction, what happens after a crossing is
+independent of what happened before it. Each bounce then contributes the same factor, and the
+series is geometric.
+
+\begin{proposition}[Series law]\label{prop:series}
+Let $\Phi_{Z_1Z_2}$ and $\Phi_{Z_2Z_1}$ have rank one, let $X\ne Z_2$ be a door of $Z_1$ and
+$Y\ne Z_1$ a door of $Z_2$. Let $\rho_2=n_{\lw{Z_1Z_2Z_1}}/n_{\lw{Z_1Z_2}}$ be the probability that
+a visit to $Z_2$ that entered across the junction returns across it, and
+$\rho_1=n_{\lw{Z_2Z_1Z_2}}/n_{\lw{Z_2Z_1}}$ the same for $Z_1$. The words that enter $Z_1$ from
+$X$, stay in $Z=Z_1\cup Z_2$ and leave from $Z_2$ to $Y$ have the total rate
+\begin{equation}\label{eq:series}
+\begin{gathered}
+\sum_{k\ge0}n_{\lw{XZ_1(Z_2Z_1)^{k}Z_2Y}}=\frac{n_{\lw{XZ_1Z_2}}\;n_{\lw{Z_1Z_2Y}}}{n_{\lw{Z_1Z_2}}}\cdot\frac1{1-\rho_1\rho_2},\\[4pt]
+\gd{\vgdiag}{x,W,x}{w}{1,3}=\frac{\gd{\vgdiag}{x,s,s}{w}{1,3}\ \ \gd{\vgdiag}{s,s,x}{w}{1,3}}{\gd{\vgdiag}{s,s}{w}{1,2}}\cdot\frac1{1-\rho_1\rho_2}\,,
+\end{gathered}
+\end{equation}
+and the reversed words obey the same law with the same factor $1/(1-\rho_1\rho_2)$. If $X$ is not a
+door of $Z_2$ and $Y$ is not a door of $Z_1$, the sum is $n_{\lw{XZY}}$, and the passage forces
+satisfy
+\begin{equation}\label{eq:series-force}
+f^{Z}_{XY}=f^{Z_1}_{XZ_2}+f^{Z_2}_{Z_1Y}-f_{Z_1Z_2} .
+\end{equation}
+At equilibrium, if $Z_1$ and $Z_2$ have two doors each and $X\ne Y$,
+\begin{equation}\label{eq:series-eq}
+\frac1{n_{\lw{XZY}}}=\frac1{n_{\lw{XZ_1Z_2}}}+\frac1{n_{\lw{Z_1Z_2Y}}}-\frac1{n_{\lw{Z_1Z_2}}} .
+\end{equation}
+\end{proposition}
+
+Each bounce multiplies the rate by $\rho_1\rho_2$, as each return from $c_2$ to $c_1$ does in
+\eqref{eq:series-example}. For two scatterers in series whose phases are not preserved, with
+the transmission probabilities $T_1,T_2$ and the reflection probabilities $R_1,R_2$, the same
+geometric sum gives the rule $T=T_1T_2/(1-R_1R_2)$ for the transmission of the pair
+\cite{Datta1995}. The series law is this rule written for rates (Table~\ref{tab:scattering}). In
+\eqref{eq:series-force} the forces of the two sets add, and the force of the junction, which both
+passage forces contain, is counted once. At equilibrium the passage rate of a set with two doors is
+its conductance (Lemma~\ref{lem:conductance}), so \eqref{eq:series-eq} says that resistances in
+series add, with the junction again counted once. If only $\Phi_{Z_1Z_2}$ has rank one, the series
+is still geometric, with the ratio $n_{\lw{Z_1Z_2Z_1Z_2}}/n_{\lw{Z_1Z_2}}$ in place of
+$\rho_1\rho_2$. If the junction has a rank larger than one in both directions, the two sides of
+\eqref{eq:series-force} and of \eqref{eq:series-eq} differ, with either sign
+(Appendix~\ref{app:checks}).
+
+\begin{table}[!b]
+\begin{wide}
+\centering\small
+\caption{How the terms of this note translate into the language of scattering and transport.}\label{tab:scattering}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{7.10cm}>{\raggedright\arraybackslash}p{8.98cm}@{}}\toprule
+this note & scattering and transport\\\midrule
+set; door & scatterer; lead\\
+scattering matrix $N^Z$ & matrix of incoherent transmission and reflection probabilities, weighted by the incident rates\\
+return; passage & reflection; transmission\\
+transposition of the matrix & time reversal\\
+relay (Thm.~\ref{thm:relay}), a matrix of rank one & compound state whose decay is independent of its formation \cite{Bohr1936,Hauser1952}\\
+symmetric, completely positive matrix (Thm.~\ref{thm:eq}) & reciprocity, and in addition transmissions limited by the reflections, which reversible random walks obey and waves need not\\
+passage rate of a set at equilibrium (Lemma~\ref{lem:conductance}) & conductance, given by the transmission \cite{Landauer1957,Buttiker1986}\\
+propagator $\Gam_Z$, Eq.~\eqref{eq:gamma} & Green function of the scatterer with absorbing leads\\
+rank of a boundary (Sec.~\ref{sec:cuts}) & number of open channels of a lead\\
+merging two sets, Eqs.~\eqref{eq:dyson}, \eqref{eq:series} & Dyson equation; two scatterers in series \cite{Datta1995}\\
+words of more than three labels & terms of the multiple-scattering series of a region \cite{Foldy1945,Lax1951}; with the middle set fixed, one scattering event with its leads resolved (Sec.~\ref{sec:depth})\\
+door covariance & correlation between the lead of entry and the lead of exit of one scattering event\\
+\bottomrule
+\end{tabular}
+\end{wide}
+\end{table}
+
+\paragraph{A word is a diagram of repeated scattering.} A pictogram stands for a sum over
+everything that is not drawn, and its value is a product of flux blocks and propagators. A word of
+$m$ labels is a chain with $m-2$ propagators. Such chains, without loops or branchings, are the
+diagrams of one particle that is scattered repeatedly. The order of a term in \eqref{eq:region} is
+its number of bounces, and Dyson's equation sums all orders. Section~\ref{sec:depth} uses longer
+words in another way, to resolve how a visit to the middle set is entered and left.
+
+The terms of these sums are rates of events and therefore positive. The terms of an expansion in
+field theory are amplitudes with signs or phases. The inequalities of this note rest on this
+positivity, through convexity and the Cauchy--Schwarz inequality. The expansion does not close on
+a record of finite length, because the scattering matrix of a region needs words of every length.
+Merging sets can therefore give a positive bound where the matrices of the finer sets give none
+(Prop.~\ref{prop:ladder}).

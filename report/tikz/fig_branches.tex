@@ -1,0 +1,68 @@
+% fig_branches (App. "Rings without negative door covariance", Theorem thm:attain): two neighbouring sets
+% Z_i, Z_{i+1} of the construction, drawn as neutral rooms; each wall has one door gap that the edges of the boundary pass.
+% Ink: the driven cycle (in-port -> out-port by v_i(eps), out-port -> next in-port by u_i with traffic k_i).
+% Muted grey, double heads: the reversible branch x_i -- y_i (delta_i/2 each way), attached to the out-port by
+% a weak link of flux eps (dashed). Faded: the branches that belong to the neighbouring boundaries.
+% One panel, no title, legend in the bottom row.
+% Local styles: cyc (driven cycle), rev (reversible branch), weak (weak link), fms (faded microstate),
+% sym (symbol on an edge), port (port label).  The cycle edge between the sets carries one label:
+% its half-force u_i and its traffic k_i.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,line cap=round,line join=round,
+  cyc/.style={draw=ink0,line width=1.1pt,-{Stealth[length=5pt,width=4.2pt]}},
+  rev/.style={draw=muted,line width=0.9pt,{Stealth[length=4.4pt,width=3.6pt]}-{Stealth[length=4.4pt,width=3.6pt]}},
+  weak/.style={draw=muted,line width=0.6pt,dash pattern=on 2.2pt off 1.6pt},
+  fms/.style={ms,fill=axisc},
+  sym/.style={font=\footnotesize,text=ink,inner sep=2pt},
+  port/.style={font=\footnotesize,text=ink2,inner sep=3pt},
+  ]
+\def\H{2.85}\def\yc{0.80}\def\yb{2.05}
+\def\Lx{-1.15}\def\Rx{14.15}
+% ------------------------------------------------------------- the two sets (rooms)
+\draw[nroom] (0,0) rectangle (5.2,\H);
+\draw[nroom] (7.8,0) rectangle (13.0,\H);
+\foreach \x in {0,5.2,7.8,13.0} \doorv{\x}{\yc-0.28}{\yb+0.28}
+\node[lbl,anchor=north,inner sep=0pt] at (2.6,\H-0.14) {$Z_i$};
+\node[lbl,anchor=north,inner sep=0pt] at (10.4,\H-0.14) {$Z_{i+1}$};
+% ------------------------------------------------------------- ports
+\coordinate (I1) at (1.05,\yc); \coordinate (O1) at (4.15,\yc);
+\coordinate (I2) at (8.85,\yc); \coordinate (O2) at (11.95,\yc);
+\node[port,anchor=north] at (I1) {in-port};
+\node[port,anchor=north] at (O1) {out-port};
+\node[port,anchor=north] at (I2) {in-port};
+\node[port,anchor=north] at (O2) {out-port};
+% ------------------------------------------------------------- the faded branches of the neighbouring boundaries
+\coordinate (yp) at (1.05,\yb); \coordinate (xn) at (11.95,\yb);
+\draw[rev,draw=axisc,shorten >=2.4pt] (\Lx,\yb) -- (yp);
+\draw[weak,draw=axisc,shorten <=2.4pt,shorten >=2.4pt] (O2) -- (xn);
+\draw[rev,draw=axisc,shorten <=2.4pt] (xn) -- (\Rx,\yb);
+\node[fms] at (yp) {}; \node[fms] at (xn) {};
+\node[port,anchor=west] at (yp) {$y_{i-1}$};
+\node[port,anchor=east] at (xn) {$x_{i+1}$};
+% ------------------------------------------------------------- the reversible branch of boundary b_i
+\coordinate (x) at (4.15,\yb); \coordinate (y) at (8.85,\yb);
+\draw[weak,shorten <=2.4pt,shorten >=2.4pt] (O1) -- node[sym,right] {$\varepsilon$} (x);
+\draw[rev,shorten <=2.4pt,shorten >=2.4pt] (x) -- node[sym,above,text=ink2] {$\delta_i/2$ each way} (y);
+\node[ms] at (x) {}; \node[ms] at (y) {};
+\node[sym,anchor=east,inner sep=3pt] at (x) {$x_i$};
+\node[sym,anchor=west,inner sep=3pt] at (y) {$y_i$};
+% ------------------------------------------------------------- the driven cycle
+\draw[cyc,shorten >=2.4pt] (\Lx,\yc) -- (I1);
+\draw[cyc,shorten <=2.4pt,shorten >=2.4pt] (I1) -- node[sym,above] {$v_i(\varepsilon)$} (O1);
+\draw[cyc,shorten <=2.4pt,shorten >=2.4pt] (O1) -- node[sym,above] {$u_i$,\ \ traffic $k_i$} (I2);
+\draw[cyc,shorten <=2.4pt,shorten >=2.4pt] (I2) -- node[sym,above] {$v_{i+1}(\varepsilon)$} (O2);
+\draw[cyc,shorten <=2.4pt] (O2) -- (\Rx,\yc);
+\foreach \p in {I1,O1,I2,O2} \node[ms] at (\p) {};
+\node[sym,anchor=east,inner sep=1pt] at (\Lx-0.05,\yc) {$J$};
+\node[sym,anchor=west,inner sep=1pt] at (\Rx+0.05,\yc) {$J$};
+% ------------------------------------------------------------- the boundary
+\node[font=\footnotesize,text=ink2,inner sep=0pt] at (6.5,-0.32) {boundary $b_i$: traffic $K_i=k_i+\delta_i$};
+% ------------------------------------------------------------- legend
+\begin{scope}[shift={(1.05,-0.82)}]
+\draw[cyc] (0,0) -- (0.65,0);
+\node[font=\scriptsize,text=ink,anchor=west,inner sep=0pt] at (0.80,0) {driven cycle};
+\draw[rev] (3.6,0) -- (4.25,0);
+\node[font=\scriptsize,text=ink,anchor=west,inner sep=0pt] at (4.40,0) {reversible branch};
+\draw[weak] (7.7,0) -- (8.35,0);
+\node[font=\scriptsize,text=ink,anchor=west,inner sep=0pt] at (8.50,0) {weak link of flux $\varepsilon$};
+\end{scope}
+\end{tikzpicture}%

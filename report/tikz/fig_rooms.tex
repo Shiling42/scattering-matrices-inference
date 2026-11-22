@@ -1,0 +1,112 @@
+% fig_rooms: what a set can do to its visitors, and how its scattering matrix shows it (Sec. 3.3).
+% One row of five rooms on a strict grid (columns 3.3 cm apart), each with a heat map of its scattering
+% matrix N^Z (rows: door of entry, columns: door of exit), and two lines of words.  Group headings:
+% columns 1-2 are compatible with equilibrium, columns 3-5 are the three ways a matrix departs from it
+% (Theorem "Equilibrium" and the paragraph after it).  A thin grey rule separates the two groups.
+%   1. one relay, uniform:          N = (1 1; 1 1)                          every row the same
+%   2. a set at equilibrium:        N = (1.6 0.4; 0.4 1.6)                  symmetric, returns dominate
+%   3. net current, one relay with lambda = 3.2, p = (3/4,1/4), q = (1/4,3/4):
+%                                   N = (0.6 1.8; 0.2 0.6)                  margins differ
+%   4. passage current, doors X Y W: N = (1 1.4 0.4; 0.4 1 1.4; 1.4 0.4 1)  asymmetric, every door balanced
+%   5. lanes:                       N = (0.8 1.2; 1.2 0.8)                  symmetric, kappa_Z = -0.05 < 0
+% (numbers from 16_261114_revision_plan/samples/rooms/numbers.py).  One shared shade scale on the blue ramp:
+%   0.2-0.4 seq1, 0.6-0.8 seq2, 1 seq3, 1.2 seq4, 1.4-1.6 seq5, 1.8 seq6.  No numbers are printed.
+% Streams: blue from X, orange from Y, darkened yellow from W; line width 0.3pt + 0.65pt per unit of rate;
+% a return is a U-turn at its door; after a relay the stream is grey (gone).
+% Local styles: stream=<door>/<width> (lane with a width), wstream (the W stream), mchip (head chip),
+%   mcell (cell of a heat map), line1 / line2 (the two lines of words), head ("in", "out").
+% Column geometry (local x): room x in [0.5, 2.5], y in [2.05, 3.55]; side doors y in [2.25, 3.15];
+%   streams x in [0.05, 2.95]; matrix head chips at y = 1.25, cells 0.42 cm; words at y = -0.48 and -0.86.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+  stream/.style args={#1/#2}{lane=#1,line width=#2},
+  wstream/.style={draw=pyellow!85!black,line width=#1,-{Stealth[length=5pt,width=4.2pt]}},
+  mchip/.style={chip=#1,minimum size=0.36cm,font=\footnotesize},
+  mcell/.style={draw=white,line width=0.7pt,minimum size=0.42cm,inner sep=0pt,fill=#1},
+  head/.style={sub,text=ink2,inner sep=0pt},
+  line1/.style={lbl,anchor=base,inner sep=0pt},
+  line2/.style={sub,anchor=base,inner sep=0pt},
+  ]
+\newcommand{\room}{%
+  \draw[room=Z] (0.5,2.05) rectangle (2.5,3.55);
+  \doorv{0.5}{2.25}{3.15} \doorv{2.5}{2.25}{3.15}
+  \node[lbl] at (0.75,3.32) {$Z$};
+  \node[mchip=X] at (0.15,3.6) {$X$}; \node[mchip=Y] at (2.85,3.6) {$Y$};}
+% heat map 2x2, #1..#4 = fills (XX, XY, YX, YY)
+\newcommand{\minitwo}[4]{%
+  \node[mcell=#1] at (1.29,0.8) {}; \node[mcell=#2] at (1.71,0.8) {};
+  \node[mcell=#3] at (1.29,0.38) {}; \node[mcell=#4] at (1.71,0.38) {};
+  \node[mchip=X] at (1.29,1.25) {$X$}; \node[mchip=Y] at (1.71,1.25) {$Y$};
+  \node[mchip=X] at (0.83,0.8) {$X$}; \node[mchip=Y] at (0.83,0.38) {$Y$};}
+\newcommand{\words}[2]{%
+  \node[line1] at (1.5,-0.48) {#1};
+  \node[line2] at (1.5,-0.86) {#2};}
+% ================================================================== headings and rule
+\node[plabel,anchor=base west,inner sep=0pt] at (0.05,4.2) {Two matrices compatible with equilibrium};
+\node[plabel,anchor=base west,inner sep=0pt] at (6.65,4.2) {Three ways a matrix violates equilibrium};
+\draw[axisc,line width=0.5pt] (6.45,-1.0) -- (6.45,4.45);
+% ================================================================== 1. one relay
+\begin{scope}[shift={(0,0)}]
+\room
+\draw[stream=X/1.6pt] (0.05,2.85) -- (1.37,2.85);
+\draw[gone,line width=1.6pt] (1.37,2.55) -- (0.05,2.55);
+\draw[gone,line width=1.6pt] (1.63,2.85) -- (2.95,2.85);
+\draw[stream=Y/1.6pt] (2.95,2.55) -- (1.63,2.55);
+\node[relay,minimum size=9pt] at (1.5,2.7) {};
+\minitwo{seq3}{seq3}{seq3}{seq3}
+\node[head,anchor=east] at (0.56,0.59) {in};
+\node[head,anchor=west] at (1.98,1.25) {out};
+\words{every row the same}{forgets the door of entry}
+\end{scope}
+% ================================================================== 2. equilibrium
+\begin{scope}[shift={(3.3,0)}]
+\room
+\draw[stream=X/0.56pt] (0.05,3.0) -- (2.95,3.0);
+\draw[stream=Y/0.56pt] (2.95,2.4) -- (0.05,2.4);
+\draw[stream=X/1.34pt] (0.05,2.85) -- (1.05,2.85) arc[start angle=90,end angle=-90,radius=0.15] -- (0.05,2.55);
+\draw[stream=Y/1.34pt] (2.95,2.55) -- (1.95,2.55) arc[start angle=270,end angle=90,radius=0.15] -- (2.95,2.85);
+\node[relay] at (1.02,2.7) {}; \node[relay] at (1.98,2.7) {};
+\minitwo{seq5}{seq1}{seq1}{seq5}
+\words{symmetric, large returns}{visitors tend to go back}
+\end{scope}
+% ================================================================== 3. net current
+\begin{scope}[shift={(6.6,0)}]
+\room
+\draw[stream=X/1.86pt] (0.05,2.85) -- (1.37,2.85);
+\draw[gone,line width=0.82pt] (1.37,2.55) -- (0.05,2.55);
+\draw[gone,line width=1.86pt] (1.63,2.85) -- (2.95,2.85);
+\draw[stream=Y/0.82pt] (2.95,2.55) -- (1.63,2.55);
+\node[relay,minimum size=9pt] at (1.5,2.7) {};
+\minitwo{seq2}{seq6}{seq1}{seq2}
+\words{the margins differ}{a net current from $X$ to $Y$}
+\end{scope}
+% ================================================================== 4. passage current, three doors
+\begin{scope}[shift={(9.9,0)}]
+\draw[room=Z] (0.5,2.05) rectangle (2.5,3.55);
+\doorv{0.5}{2.25}{3.15} \doorv{2.5}{2.25}{3.15} \doorh{1.15}{1.85}{2.05}
+\node[lbl] at (0.75,3.32) {$Z$};
+\node[mchip=X] at (0.15,3.6) {$X$}; \node[mchip=Y] at (2.85,3.6) {$Y$};
+\node[mchip=W] at (2.36,1.74) {$W$};
+\draw[stream=X/1.21pt] (0.05,2.9) -- (2.95,2.9);
+\draw[stream=Y/1.21pt] (2.95,2.5) -- (2.2,2.5) to[out=180,in=90] (1.68,2.0) -- (1.68,1.68);
+\draw[wstream=1.21pt] (1.32,1.68) -- (1.32,2.0) to[out=90,in=0] (0.8,2.5) -- (0.05,2.5);
+\foreach \r/\rl in {0/X,1/Y,2/W} {
+  \node[mchip=\rl] at (0.62,0.8-0.42*\r) {$\rl$};
+  \node[mchip=\rl] at (1.08+0.42*\r,1.25) {$\rl$};
+  \foreach \c in {0,1,2} {
+    \pgfmathtruncatemacro{\k}{mod(\c-\r+3,3)}
+    \ifcase\k \def\f{seq3}\or \def\f{seq5}\or \def\f{seq1}\fi
+    \node[mcell=\f] at (1.08+0.42*\c,0.8-0.42*\r) {};}}
+\words{asymmetric, margins equal}{a circulating passage current}
+\end{scope}
+% ================================================================== 5. lanes
+\begin{scope}[shift={(13.2,0)}]
+\room
+\draw[stream=X/0.82pt] (0.05,3.06) -- (0.9,3.06) arc[start angle=90,end angle=-90,radius=0.055] -- (0.05,2.95);
+\draw[stream=Y/0.82pt] (2.95,2.34) -- (2.1,2.34) arc[start angle=270,end angle=90,radius=0.055] -- (2.95,2.45);
+\draw[stream=X/1.08pt] (0.05,2.83) -- (2.95,2.83);
+\draw[stream=Y/1.08pt] (2.95,2.57) -- (0.05,2.57);
+\node[relay] at (1.5,2.83) {}; \node[relay] at (1.5,2.57) {};
+\minitwo{seq2}{seq4}{seq4}{seq2}
+\words{symmetric, few returns}{lanes, $\kappa_Z<0$, no net current}
+\end{scope}
+\end{tikzpicture}%

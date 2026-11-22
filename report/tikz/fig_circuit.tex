@@ -1,0 +1,68 @@
+% fig_circuit: the entropy production as the Joule heat of a circuit (Sec. 5.1, Eqs. eq:joule, eq:circ, eq:amax).
+% Left:   a hidden network; microstates (ms), every edge a resistor (ink2 zigzag), the stationary currents as blue
+%         arrows beside the edges; sigma = sum_e j_e^2/l_e.
+% Middle: the two parts of the heat.  Circulation: three neutral rooms joined by resistors, the net current
+%         circulating in blue.  Routing: one room crossed by two opposite lanes (blue, orange) that cancel at
+%         every door.  Each part carries its pictogram (\vgcirc, \vgroute), unchanged.
+% Right:  a ring of five neutral sets Z1..Z5 joined by resistors, the net current J around it (blue);
+%         some winding cycle has affinity >= |J|/G.
+% Local styles: wire, res (resistor), cur (current arrow), nset (neutral set square); macros \resistor, \current.
+% Panels: x in [0,5], [5.75,10.75], [11.5,16.5]; titles on two lines (top y = 5.30); drawings centred at y = 2.45; one line at y = 0.25.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,font=\footnotesize,
+  wire/.style={draw=ink2,line width=0.6pt},
+  res/.style={draw=ink2,line width=0.6pt,decorate,decoration={zigzag,segment length=3.2pt,amplitude=1.8pt}},
+  cur/.style={draw=pblue,line width=1.0pt,-{Stealth[length=4pt,width=3.4pt]}},
+  nset/.style={rectangle,rounded corners=2pt,fill=stone,draw=ink2,line width=0.6pt,minimum size=0.5cm,
+    inner sep=0pt,font=\footnotesize,text=ink},
+  ttl/.style={plabel,anchor=north west,align=left,inner sep=0pt},
+  bot/.style={lbl,anchor=base,inner sep=0pt},
+  ]
+% a resistor between two points: straight leads, zigzag in the middle
+\def\resistor#1#2{\draw[wire] (#1) -- ($(#1)!0.30!(#2)$); \draw[res] ($(#1)!0.30!(#2)$) -- ($(#1)!0.70!(#2)$); \draw[wire] ($(#1)!0.70!(#2)$) -- (#2);}
+% a current arrow beside the edge #1 -> #2, on its left side
+\def\current#1#2{\draw[cur] ($(#1)!0.34!(#2)!0.21cm!90:(#2)$) -- ($(#1)!0.66!(#2)!0.21cm!90:(#2)$);}
+% ================================================================= left: every edge is a resistor
+\node[ttl] at (0,5.30) {Every edge of the network\\is a resistor};
+\begin{scope}
+  \coordinate (B) at (2.50,4.00);
+  \coordinate (A) at (0.80,2.75);
+  \coordinate (C) at (4.20,2.75);
+  \coordinate (E) at (1.45,0.95);
+  \coordinate (D) at (3.55,0.95);
+  \resistor{A}{B}\resistor{B}{C}\resistor{C}{D}\resistor{D}{E}\resistor{E}{A}\resistor{E}{B}
+  \current{A}{B}\current{B}{C}\current{C}{D}\current{D}{E}\current{E}{A}\current{B}{E}
+  \foreach \p in {A,B,C,D,E} \node[ms,minimum size=5.4pt] at (\p) {};
+  \node[text=ink,inner sep=0pt] at ($(A)!0.5!(B)!0.52cm!90:(B)$) {$j_e$};
+  \node[text=ink,inner sep=0pt] at ($(B)!0.5!(C)!0.36cm!-90:(C)$) {$\ell_e$};
+\end{scope}
+\node[bot] at (2.50,0.25) {$\sigma=\sum_e j_e^2/\ell_e$};
+% ================================================================= middle: circulation and routing
+\node[ttl] at (5.75,5.30) {The heat splits into\\circulation and routing};
+% circulation: three rooms in a ring, the net current circulates
+\begin{scope}[shift={(7.05,2.25)}]
+  \foreach \k/\a in {1/90,2/210,3/330} \coordinate (S\k) at (\a:1.12);
+  \resistor{S1}{S2}\resistor{S2}{S3}\resistor{S3}{S1}
+  \current{S1}{S3}\current{S3}{S2}\current{S2}{S1}
+  \foreach \k in {1,2,3} \node[nset] at (S\k) {};
+\end{scope}
+\node[bot] at (7.05,0.25) {circulation\ \ $\vgcirc[2.6]$};
+% routing: one room crossed by two opposite lanes that cancel at both doors
+\begin{scope}[shift={(9.70,2.50)}]
+  \draw[room] (-0.62,-0.80) rectangle (0.62,0.80);
+  \doorv{-0.62}{-0.38}{0.38} \doorv{0.62}{-0.38}{0.38}
+  \draw[lane=X] (-0.98,0.14) -- (1.00,0.14);
+  \draw[lane=Y] (0.98,-0.14) -- (-1.00,-0.14);
+\end{scope}
+\node[bot] at (9.70,0.25) {routing\ \ $\vgroute[1.6]$};
+% ================================================================= right: a ring of sets
+\node[ttl] at (11.5,5.30) {On a ring of sets the\\circulation part is $J^2/G$};
+\begin{scope}[shift={(14.0,2.45)}]
+  \def\Rr{1.40}
+  \foreach \k in {0,...,4} \coordinate (R\k) at (90-72*\k:\Rr);
+  \foreach \k [evaluate=\k as \n using {int(mod(\k+1,5))}] in {0,...,4} {\resistor{R\k}{R\n}}
+  \foreach \k/\l in {0/Z_1,1/Z_2,2/Z_3,3/Z_4,4/Z_5} \node[nset,minimum size=0.56cm] at (R\k) {$\l$};
+  \draw[cur,line width=1.2pt,-{Stealth[length=5pt,width=4.2pt]}] (110:0.58) arc[start angle=110,end angle=-190,radius=0.58];
+  \node[text=ink,inner sep=0pt] at (0,0) {$J$};
+\end{scope}
+\node[bot] at (14.0,0.25) {some cycle has affinity $\ge|J|/G$};
+\end{tikzpicture}%

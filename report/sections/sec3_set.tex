@@ -1,0 +1,288 @@
+\section{The least dissipation of a single set}\label{sec:set}
+
+\subsection{A set is equivalent to a mixture of memoryless microstates}\label{sec:relays}
+
+Consider first a set that is a single microstate $c$. By the Markov property the next jump from $c$
+does not depend on how $c$ was entered, so the door of exit is independent of the door of entry
+(Sec.~\ref{sec:pictograms}). Let $\lambda$ be the visit rate of $c$, $p(X)$ the probability that a
+visit enters from the door $X$ and $q(Y)$ the probability that it leaves to the door $Y$. The
+scattering matrix then has rank one, $n_{\lw{XcY}}=\lambda\,p(X)\,q(Y)$. Every row is the same exit
+distribution $q$, scaled by the rate $\lambda\,p(X)$ of the entries through its door.
+
+If every door of $c$ is a single edge, this edge carries the flux $\lambda p(X)$ into $c$ and the
+flux $\lambda q(X)$ out of it. By \eqref{eq:sigma} the edges of $c$ then dissipate
+$\lambda\,\mis(p,q)$, where the \defn{Jeffreys divergence} of two probability distributions on the
+doors \cite{Jeffreys1946} is
+\begin{equation}\label{eq:mismatch}
+\mis(p,q)=\sum_X\big[p(X)-q(X)\big]\ln\frac{p(X)}{q(X)} ,
+\end{equation}
+the symmetrized Kullback--Leibler divergence. It vanishes if and only if $p=q$, when the microstate
+is left as it is entered. A door with several edges costs at least as much as one edge with their
+total fluxes (Lemma~\ref{lem:merging}). Therefore $\lambda\,\mis(p,q)$ is the least dissipation of
+the edges of a microstate with these visits.
+
+A set of several microstates can remember the door of entry, because visits from different doors
+land at different microstates. The internal jumps then carry a visitor on from where it landed, so
+the exit depends on the door of entry (Fig.~\ref{fig:anatomy}).
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_door_anatomy}
+\caption{The observer does not learn where the entries through a door land. Left: the set $Z$ of Fig.~\ref{fig:coarse} drawn as
+a room. The edges of one door land at different microstates, and the width of a strand is the share
+of the entries through that door that land at its end. The bars give, for each door of entry, the
+probabilities of the doors of exit. These rows differ, because the internal jumps carry a visitor
+on from where it landed: the set remembers the door of entry. Right: a single microstate $c$ with
+the same jump rates to and from the neighbouring sets. All its edges lead to other sets, which
+makes it a relay. Every entry lands at $c$, so every door of entry has the same exit distribution,
+and the scattering matrix has rank one.}
+\label{fig:anatomy}
+\end{wide}
+\end{figure}
+
+\begin{theorem}[Relays]\label{thm:relay}
+For every network and every set $Z$ there is a network in which no two microstates of $Z$ are
+joined by an edge, whose label sequence has the same probability law, and whose entropy production
+is not larger. Applied to the sets one after another, the construction gives a network without
+any edge inside a set.
+\end{theorem}
+
+A microstate all of whose edges lead to other sets is a \defn{relay}, $\gt{\vgrelay}$, a hidden
+state without mutual connections in the sense of Skinner and Dunkel \cite{Skinner2021PNAS}. After
+the reduction a set consists of relays only, $\gt{\vgmix}$. Each relay $c$ has a visit rate $\lambda_c$, an entry distribution $p_c$ and
+an exit distribution $q_c$ over the doors. Every visit to the set is a visit to one relay, so the
+scattering matrix of the set is a \defn{mixture} of matrices of rank one,
+\begin{equation}\label{eq:mixture}
+N^Z=\sum_c\lambda_c\,p_c\,q_c^{\T},\qquad\text{that is,}\qquad n_{\lw{XZY}}=\sum_c\lambda_c\,p_c(X)\,q_c(Y) .
+\end{equation}
+In matrix terms a mixture is a non-negative factorization of the scattering matrix into terms of
+rank one \cite{Cohen1993}. The observer does not know the relays, only the matrix that their mixture
+must reproduce.
+
+\subsection{The visit cost is the dissipation of the cheapest mixture}\label{sec:vcost}
+
+A set can be replaced by a mixture of relays with the same scattering matrix
+(Theorem~\ref{thm:relay}), and the cost of a relay is known. The scattering matrix therefore bounds
+the dissipation of the edges at the set by the cost of its cheapest mixture.
+
+\begin{theorem}[Visit cost]\label{thm:vcost}
+Let $\sigma_Z$ be the entropy production of all edges with at least one end in $Z$. In every
+network
+\begin{equation}\label{eq:vcost}
+\sigma_Z\ \ge\ \vcost(N^Z):=\inf\Big\{\sum_c\lambda_c\,\mis(p_c,q_c)\ :\ \sum_c\lambda_c\,p_c\,q_c^{\T}=N^Z\Big\},
+\end{equation}
+where the infimum runs over the finite mixtures of relays with the scattering matrix $N^Z$. Conversely, for
+every such mixture of finite cost there is a network in which a set has the scattering matrix $N^Z$ and
+$\sigma_Z=\sum_c\lambda_c\mis(p_c,q_c)$.
+\end{theorem}
+
+The reduction to relays does not raise $\sigma_Z$. After it each relay dissipates at least
+$\lambda_c\,\mis(p_c,q_c)$ on its edges, which gives the bound. Since the converse realizes every mixture of finite cost
+by a network, the \defn{visit cost} $\vcost(N^Z)$ is the largest lower bound on $\sigma_Z$ that
+follows from the scattering matrix of $Z$ alone. In the language of convex analysis the visit cost
+is the convex roof of the cost $\lambda\,\mis(p,q)$ of a single relay \cite{Uhlmann2010}. Skinner
+and Dunkel computed this minimum for one set by numerical optimization \cite{Skinner2021PNAS}, and
+for a set with two doors it has a closed form.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_state_diagram}
+\caption{Every scattering matrix of a set with two doors is a point in a plane with two regimes.
+Left: the axes are the net current and twice the geometric mean of the two returns, both per
+passage traffic. The colour is the visit cost per passage traffic, and the thin lines are lines of
+constant demand per passage traffic. Matrices of rank one, among them every single microstate, lie on the unit circle,
+where $\kappa_Z=0$. Inside the circle the set is in the regime of lanes, and outside in the regime
+of pockets. The cost vanishes only on the segment of zero current above the circle, where the
+matrix is compatible with equilibrium (Theorem~\ref{thm:eq}). The squares are $n=1,2,3$ identical
+microstates in series with the fluxes $2$ forward and $1$ backward on every edge. The circles are a
+set of the running example and a set of two microstates at equilibrium. Right: a set of each regime,
+two opposite lanes inside the circle and microstates in series outside it.}
+\label{fig:statediagram}
+\end{wide}
+\end{figure}
+
+\begin{keyresult}{Result 1}
+\begin{theorem}[Two doors]\label{thm:twodoor}
+Let $Z$ have two doors $X$ and $Y$, let $J$ be the net current through it and $K^Z$ its
+passage traffic. Then
+\begin{equation}\label{eq:twodoor}
+\begin{gathered}
+\vcost(N^Z)=\cost\big(D_Z,K^Z\big),\\
+D_Z^2=\max\big\{J^2,\ (K^Z)^2-4\,n_{\lw{XZX}}\,n_{\lw{YZY}}\big\}=J^2+4\,\nu_Z^2\,(-\kappa_Z)_+ ,
+\end{gathered}
+\end{equation}
+where $\kappa_Z$ is the door covariance and $(u)_+=\max\{u,0\}$. We call $D_Z$ the \defn{demand}
+of the set. In pictograms,
+\begin{equation}\label{eq:twodoor-glyph}
+\begin{gathered}
+\gd{\vgheatset}\ \ge\ \cost\Big(D_Z,\ \gd{\vgcross}\Big),\\[2pt]
+D_Z^2=\max\Big\{\big(\gd{\vgpassage}-\gd{\vgback}\big)^2,\ \ \gd{\vgcross}^{\;2}-4\;\gd{\vgreturn}\;\gd{\vgreturnR}\Big\} .
+\end{gathered}
+\end{equation}
+\end{theorem}
+\end{keyresult}
+
+\needspace{2\baselineskip}% keeps the first line of this paragraph from standing alone at the foot of a page
+The cheapest mixture thus dissipates as much as one edge with the traffic $K^Z$ and the current
+$D_Z$. Whether this demand exceeds the net current depends on the returns. For a relay
+the product of the two passage rates equals the product of the two return rates
+(Sec.~\ref{sec:pictograms}), so the returns of a matrix limit how reversible its passages can be.
+If the returns suffice, the passages need only carry the net current. If they do not, part of the
+passages must run as two opposite currents. The two regimes (Fig.~\ref{fig:statediagram}) are named
+after the cheapest mixture, and the true network inside the set can differ (Appendix~\ref{app:set}).
+
+In the regime of \emph{lanes}, $\kappa_Z<0$, the passages exceed what the returns allow at
+equilibrium, \mbox{$\gt{\vgreturn}\,\gt{\vgreturnR}<\gt{\vgpassage}\,\gt{\vgback}$}. The cheapest
+mixture then consists of two relays with opposite passage currents, $\gt{\vglanes}$, as in the
+running example (Fig.~\ref{fig:mixture}). Together they dissipate as much as one edge with the traffic
+$K^Z$ and the current $D_Z>\abs J$, so the cost is positive even if $J=0$. It equals the cost of the current $D_Z$
+on the two boundaries, $\cost(D_Z,K^Z)=\cost(D_Z,K_{XZ})+\cost(D_Z,K_{ZY})$.
+
+In the regime of \emph{pockets}, $\kappa_Z\ge0$, the demand is $D_Z=\abs J$. The cost is then
+$\cost(\abs J,K^Z)=\abs{J\,f^Z}$, so without a net current this regime costs nothing. Relays that
+send visitors back to their door, $\gt{\vgpocket}$, produce more returns than a set whose exit is
+independent of its entry. These
+returns reduce the passages that are available to carry the current. The passage force is
+therefore at least the sum of the forces of the two doors, $\abs{f^Z}\ge\abs{f_{XZ}}+\abs{f_{ZY}}$,
+with equality at $\kappa_Z=0$.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_mixture}
+\caption{The cheapest mixture for one set of the running example. Left: the scattering
+matrix of one position, with the previous position $X$ and the next position $Y$ as doors. It has
+more passages than its returns allow at equilibrium, $\kappa_Z<0$. Middle: the true network
+inside the set and the cheapest mixture of relays with the same matrix. The true network has an
+exchange edge between the two lanes. The mixture consists of two relays with opposite passage
+currents and has no such edge. Right: the cost of the mixture is the visit cost of the matrix, a
+lower bound on the entropy production of the edges at the set. It is \NUMexDoorPct\% of the true
+value. The exchange mixes the visitors of the two lanes, so the true lanes must carry larger
+opposite currents than the two relays of the mixture to produce the same matrix.}
+\label{fig:mixture}
+\end{wide}
+\end{figure}
+
+\subsection{Which scattering matrices are compatible with equilibrium}\label{sec:equilibrium}
+
+At equilibrium every flux equals its reverse, and this remains so after the reduction to relays.
+Every relay is then left through each door as often as it is entered through it, which restricts
+the scattering matrices that a set at equilibrium can have.
+
+\begin{keyresult}{Result 2}
+\begin{theorem}[Equilibrium]\label{thm:eq}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item A record is compatible with a network at equilibrium if and only if all net currents vanish
+and every scattering matrix is symmetric and \defn{completely positive} in the sense of matrix theory
+\cite{Berman2003}, that is, of the form $N^Z=\sum_c\lambda_c\,p_c\,p_c^{\T}$ with $\lambda_c>0$ and
+probability vectors $p_c$.
+\item $\vcost(N^Z)=0$ if and only if $N^Z$ is symmetric and completely positive. A record that is
+not compatible with equilibrium has $\Sstar>0$.
+\item A symmetric completely positive scattering matrix satisfies $n_{\lw{XZY}}^2\le n_{\lw{XZX}}\,n_{\lw{YZY}}$
+for every pair of doors, and all its door covariances are non-negative. For two doors, symmetry and
+this inequality are also sufficient:
+\begin{equation}\label{eq:eq-glyph}
+\gd{\vgpassage}=\gd{\vgback}\qquad\text{and}\qquad\gd{\vgpassage}\;\gd{\vgback}\ \le\ \gd{\vgreturn}\;\gd{\vgreturnR} .
+\end{equation}
+For at most four doors a scattering matrix is completely positive if and only
+if it is symmetric and positive semidefinite \cite{Maxfield1962,Berman2003}; for five or more doors
+this is necessary and not sufficient (Prop.~\ref{prop:frustrated}).
+\end{enumerate}
+\end{theorem}
+\end{keyresult}
+
+A relay costs nothing if and only if it is left as it is entered, $p_c=q_c$. A matrix of zero cost
+is therefore a mixture of the symmetric matrices $\lambda_cp_cp_c^{\T}$, which is complete
+positivity. A matrix can violate equilibrium in three ways (Fig.~\ref{fig:rooms}). First, its
+margins can differ. More visits then enter than leave through some door, which is a net current
+through the set. Second, the matrix can be asymmetric, so that some passage is more frequent than
+its reverse. This is a passage current, and with three or more doors it can circulate among the
+doors while every door is balanced.
+
+In the third way the visits cross the set more often than any mixture of relays at equilibrium
+allows, although the matrix can be symmetric. For two doors this means $\kappa_Z<0$, the regime of
+lanes. For five or more doors it can happen while every door covariance is positive
+(Prop.~\ref{prop:frustrated}). This violation is symmetric under time reversal of the label sequence,
+so no statistic that compares a word with its reverse detects it. The inequality of (c) is the
+first of a family that holds for words of every length (Theorem~\ref{thm:depth}).
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_rooms}
+\caption{Five sets and their scattering matrices. A stream has the colour
+of its door of entry and a width that follows its rate. A line through the room is a passage, a
+U-turn at a door is a return, and dots are relays. Behind a relay that is entered through both
+doors the stream is grey, because the relay does not remember the door. Each
+matrix is drawn with darker shades for larger rates, the door of entry as row. Left: a single
+relay and a set at equilibrium, whose matrices are compatible with equilibrium. Right: the three
+ways in which a matrix can violate equilibrium (Theorem~\ref{thm:eq}). They are a net current, a
+passage current that circulates among three doors, and lanes, whose matrix is symmetric although
+the set is driven.}
+\label{fig:rooms}
+\end{wide}
+\end{figure}
+
+\subsection{Bounds on the visit cost for more than two doors}\label{sec:manydoors}
+
+For three or more doors no closed form of the visit cost is known, only the following lower bounds.
+
+\begin{proposition}[Any number of doors]\label{prop:manydoors}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For every scattering matrix,
+\begin{equation}\label{eq:pairwise}
+\begin{aligned}
+\vcost(N^Z)\ &\ge\ \sum_{\text{pairs of doors }\{X,Y\}}\cost\big(D^Z_{XY},K^Z_{XY}\big),\\
+\big(D^Z_{XY}\big)^2&=\max\big\{(J^Z_{XY})^2,\ (K^Z_{XY})^2-4\,n_{\lw{XZX}}\,n_{\lw{YZY}}\big\}.
+\end{aligned}
+\end{equation}
+\item Let $H$ be a symmetric matrix on the doors of $Z$ with $\abs{H_{XY}}\le1$ and
+$u^{\T}Hu\ge0$ for every vector $u$ with non-negative entries. Then
+\begin{equation}\label{eq:feature}
+\vcost(N^Z)\ \ge\ -4\sum_{X,Y}H_{XY}\,n_{\lw{XZY}} .
+\end{equation}
+In particular, for every function $g$ on the doors with values in an interval of length one,
+\begin{equation}\label{eq:featurecov}
+\vcost(N^Z)\ \ge\ -16\,\nu_Z\operatorname{Cov}\big(g(\text{entry}),g(\text{exit})\big),
+\end{equation}
+the covariance taken over the visits to $Z$; the indicator of one door $X$ gives
+$\vcost(N^Z)\ge16\,\nu_Z\,(-\kappa_{Z|X})_+$.
+\item If several doors of $Z$ are merged into one, so that the corresponding rows and columns of
+the matrix are added, the visit cost does not increase.
+\end{enumerate}
+\end{proposition}
+
+Part (a) treats every pair of doors as in Theorem~\ref{thm:twodoor}. It compares the passages
+between two doors with the returns at these two doors. Part (b) uses all doors jointly. A matrix
+$H$ with $u^{\T}Hu\ge0$ for all non-negative $u$ is called copositive. A matrix $H$ that is
+copositive without being positive semidefinite can detect dissipation that the pairwise bound
+misses, as in the following example. Part (c)
+allows any set to be treated as a set with two doors, by dividing its doors into two groups.
+
+\begin{proposition}[Five frustrated doors]\label{prop:frustrated}
+Let the five doors of $Z$ lie on a ring, and let every visit return through its door of entry at
+the rate $1$, leave through each of the two adjacent doors at the rate $a>0$, and never leave
+through a door that is not adjacent, so that $\nu_Z=5(1+2a)$. All net currents and all passage
+currents vanish, the door covariances $\kappa_{Z|X}=1/\nu_Z-1/25$ are positive for $a<2$, and the
+pairwise bound \eqref{eq:pairwise} vanishes for $a\le1$. For $a\le(\sqrt5-1)/2$ the matrix is
+positive semidefinite, and the bound \eqref{eq:feature} is then not positive for any
+admissible $H$ that is positive semidefinite. Nevertheless, for $a>\tfrac12$,
+\begin{equation}\label{eq:frustrated}
+\vcost(N^Z)=5\,\cost\big(\sqrt{4a^2-1},\,2a\big)>0 ,
+\end{equation}
+and the Horn matrix, $H_{XY}=-1$ for adjacent doors and $+1$ otherwise, which is copositive
+without being positive semidefinite \cite{Hall1963,Berman2003}, gives $\vcost(N^Z)\ge20\,(2a-1)$
+in \eqref{eq:feature}.
+\end{proposition}
+
+For $\tfrac12<a\le1$ every pair of adjacent doors, taken alone, is compatible with equilibrium,
+because its passages $a$ do not exceed the returns $1$ at its two ends. But each door
+must divide its returns between its two pairs. An equal division leaves each pair the returns
+$\tfrac12\cdot\tfrac12<a^2$, and a pair with these returns needs lanes. This conflict between
+the pairs is a frustration, and five doors is the smallest number at which it can occur, by
+Theorem~\ref{thm:eq}(c).
+Appendix~\ref{app:checks} gives a network with this matrix at $a=\NUMfrustC$ in which the door
+bound, the apparent entropy production and the packing bound of Section~\ref{sec:boundaries} all
+vanish, although the matrix is incompatible with equilibrium.

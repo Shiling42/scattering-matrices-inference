@@ -1,0 +1,232 @@
+\section{A shared boundary is counted once}\label{sec:boundaries}
+
+\begin{lead}
+After the reduction of Theorem~\ref{thm:relay} every edge joins two sets, so all dissipation occurs
+on the boundaries. A boundary $\{X,Y\}$ is one bundle of edges, and each edge has one pair of
+fluxes. The scattering matrices of $X$ and of $Y$ both constrain this pair, and the visit costs of
+$X$ and of $Y$ both contain the cost of these edges. The sum of the visit costs of all sets
+therefore counts every boundary twice and is not a bound. Each boundary is counted once, at the
+larger of the demands of its two sets.
+\end{lead}
+
+\subsection{The door bound takes the larger demand at every boundary}\label{sec:doorbound}
+
+After the reduction to relays, the scattering matrix of a set bounds from below the dissipation of
+the edges at each of its doors.
+The bound is the cost of a single edge that has the traffic of the door and carries a current
+called the demand of the door.
+
+\begin{definition}[Demand]\label{def:demand}
+The \defn{door demand} of a set $Z$ at its door $X$ is
+\begin{equation}\label{eq:demand}
+\begin{aligned}
+D_{Z|X}^2&=\max\big\{J_{XZ}^2,\ K_{XZ}^2-4\,\nu_Z\,n_{\lw{XZX}}\big\}=J_{XZ}^2+4\,\nu_Z^2\,(-\kappa_{Z|X})_+ ,\\[3pt]
+\gd{\vgdemand}^{\;2}&=\max\Big\{\gd{\vgcurrent}^{\;2},\ \ \gd{\vgtraffic}^{\;2}-4\;\gd{\vgvisit}\;\gd{\vgreturn}\Big\} .
+\end{aligned}
+\end{equation}
+The \defn{demand of a boundary}, drawn $\gt{\vgbdemand}$, is the larger of the demands of its two
+sides, $D_{XY}=\max\{D_{X|Y},D_{Y|X}\}$.
+\end{definition}
+
+An edge with the traffic $\tau$ whose two fluxes have the geometric mean $g$ carries the current
+$\sqrt{\tau^2-4g^2}$. The edges at a door can therefore be close to reversible only if their
+geometric means are large. The returns limit these geometric means. After the reduction to relays,
+a relay $c$ of $Z$ exchanges the fluxes $\lambda_cp_c(X)$ and $\lambda_cq_c(X)$ with $X$ and
+returns visits to $X$ at the rate $\lambda_cp_c(X)q_c(X)$. By the Cauchy--Schwarz inequality the
+geometric means of the edges at the door then add up to at most $\sqrt{\nu_Z\,n_{\lw{XZX}}}$
+(Lemma~\ref{lem:overlap}). The edges of the boundary therefore dissipate at least as much as one
+edge with the traffic $K_{XZ}$ and the current $\sqrt{K_{XZ}^2-4\nu_Zn_{\lw{XZX}}}$. They also dissipate at least
+as much as one edge with the net current $J_{XZ}$, and the door demand is the larger of these two
+currents. Since $K_{XZ}^2-J_{XZ}^2=4\,n_{\lw{XZ}}n_{\lw{ZX}}$, the current limited by the returns
+is the larger one if and only if $\nu_Zn_{\lw{XZX}}<n_{\lw{XZ}}n_{\lw{ZX}}$. This means that
+the door returns fewer visits than a single microstate with the same jump rates would. If $Z$ has two
+doors, both have the demand $D_Z$ of Theorem~\ref{thm:twodoor}.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_door}
+\caption{How the door bound is built from the demands of the doors. Left: of the visits
+that enter $Z$ through the door $X$, some return through $X$ and the others pass on. The share that
+returns is compared with the share of $X$ among all exits of $Z$. The fewer visits return, the
+larger the demand of the door. The edges of the door dissipate at least as much as one edge that has
+the traffic of the door and carries the demand. Middle: a boundary is shared
+by two sets and takes the larger of their two demands, which is at least the net current. Right:
+the edge cost per unit traffic for one boundary of the running example with three sets, at its net
+current and at its demand. The two values are \NUMexOnePct\% and \NUMexDoorPct\% of the true
+dissipation of the edges of the boundary (dashed).}
+\label{fig:door}
+\end{wide}
+\end{figure}
+
+\begin{keyresult}{Result 3}
+\begin{theorem}[Door bound]\label{thm:door}
+For every network and every partition,
+\begin{equation}\label{eq:door}
+\begin{gathered}
+\sigma\ \ge\ \Sdoor=\sum_{\text{boundaries }\{X,Y\}}\cost\big(D_{XY},K_{XY}\big),\\
+\gd{\vgheat}\ \ge\sum_{\text{boundaries}}\cost\Big(\gd{\vgbdemand},\ \gd{\vgbtraffic}\Big),
+\end{gathered}
+\end{equation}
+and $\Sdoor\ge\Sone$, with equality if and only if no door has a negative covariance.
+\end{theorem}
+\end{keyresult}
+
+The bound has the form of the microscopic entropy production \eqref{eq:sigma}, with boundaries in
+place of edges and demands in place of currents. Its term $\cost(D_{XY},K_{XY})$ is the
+\defn{door cost} of the boundary. The bound uses only the margins and the diagonals of the
+scattering matrices. For the running example with three sets the door bound is \NUMexDoorPct\% of
+$\sigma$, where the apparent entropy production is \NUMexOnePct\% (Fig.~\ref{fig:door}).
+
+\subsection{The least entropy production compatible with the record}\label{sec:sstar}
+
+The least entropy production compatible with the record depends on how the traffic of a boundary
+is distributed over biases. Fix a boundary $\{X,Y\}$, orient it from $X$ to $Y$, and take a
+network without edges inside sets. A relay $c$ of $X$ then touches the boundary through its
+\defn{contact}, the bundle of its edges to microstates of $Y$. The contact has a traffic and a
+bias,
+\begin{equation}\label{eq:contact}
+m_c=\lambda_c\big[p_c(Y)+q_c(Y)\big],\qquad\theta_c=\frac{q_c(Y)-p_c(Y)}{q_c(Y)+p_c(Y)} ,
+\end{equation}
+the total traffic of the bundle and its total current per unit traffic.
+
+The \defn{contact distribution} $\varrho_{X|Y}=\sum_cm_c\,\delta_{\theta_c}$ of $X$ on the
+boundary places the traffic of every contact at its bias. Its total mass is $K_{XY}$ and its mean
+bias is $J_{XY}/K_{XY}$, and both are fixed by the jump rates between the sets. How widely it
+spreads around this mean depends on the hidden network inside $X$. One relay has one bias, and two
+opposite lanes have two biases of opposite sign. The set $Y$ has its own contact distribution
+$\varrho_{Y|X}$ on the same boundary, with the biases $[p_{c'}(X)-q_{c'}(X)]/[p_{c'}(X)+q_{c'}(X)]$
+of its relays $c'$, counted in the same orientation.
+
+The biases of the edges of the boundary have the distribution
+$\zeta=\sum_e\tau_e\,\delta_{\theta_e}$. By \eqref{eq:sigma} the edges dissipate $\sum_e\tau_e\psi(\theta_e)=\int\psi\,\dd\zeta$. Every
+contact is a bundle of edges, so its bias is the mean of the biases of its edges, weighted by their
+traffics. The distribution $\zeta$ of the edges therefore arises from the contact distribution of
+$X$ when every point mass is split into point masses with the same mean. A distribution obtained in this way is
+a \defn{mean-preserving spread}. The same edges are also bundled at the relays of $Y$, so $\zeta$
+is a mean-preserving spread of the contact distribution of $Y$ as well (Fig.~\ref{fig:contacts}).
+
+A spread raises the integral of every convex function. This defines the convex order, $\mu\cx\zeta$
+if $\int\varphi\,\dd\mu\le\int\varphi\,\dd\zeta$ for every convex $\varphi$. Among the common
+spreads of two distributions with the same mass and mean there is a least one in this order,
+written $\varrho_{X|Y}\vee\varrho_{Y|X}$ and called their least common spread. Its potential is the
+larger of the two potentials $U_\mu(t)=\int\abs{s-t}\,\dd\mu(s)$ at every $t$
+(Appendix~\ref{app:exact}). Since $\psi$ is convex, the boundary dissipates at least
+$\int\psi\,\dd(\varrho_{X|Y}\vee\varrho_{Y|X})$, and edges with this distribution of biases exist.
+
+\begin{theorem}[Least entropy production compatible with the record]\label{thm:sstar}
+For the record of any partition,
+\begin{equation}\label{eq:sstar}
+\Sstar=\inf\ \sum_{\text{boundaries }\{X,Y\}}\ \int\psi\ \dd\big(\varrho_{X|Y}\vee\varrho_{Y|X}\big),
+\end{equation}
+where the infimum runs over the choices, for every set, of a finite mixture of relays with the
+scattering matrix of that set; the mixtures determine all contact distributions. The infimum is
+approached by connected networks.
+\end{theorem}
+
+The minimization over the mixtures couples the sets. It selects for each set, among the
+mixtures compatible with its scattering matrix, the one whose contacts give the least total
+entropy production.
+The infimum is attained on a path of sets (Theorem~\ref{thm:exact}(a)). On the ring of three sets
+of Remark~\ref{rem:notattained}, whose scattering matrices force every edge to have the same
+magnitude of bias, it is not attained by any connected network. The networks that approach it become disconnected in the
+limit and split into two rings. The door bound replaces each contact distribution by one number
+per door, the door demand, and the wider of two distributions by the larger of two demands.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_contacts}
+\caption{The contact distributions of two sets on their common boundary. Left: two
+relays of $X$ and two relays of $Y$ are joined by the four edges of the boundary, and the width of
+an edge is its traffic. Right: the traffics of the contacts of $X$, of the contacts of $Y$ and of
+the edges, placed at their biases. The triangles mark the common mean bias. The edges must be a
+mean-preserving spread of both contact distributions, and the cheapest choice is here the wider of
+the two, that of $X$. The bars compare the costs. The least dissipation of the boundary is the cost of the
+contacts of $X$ alone, which is less than the sum of the two costs (dashed) and more than the
+apparent entropy production of the boundary (grey). The contacts of $X$ have the biases $0.8$ and $-0.4$, those of $Y$ the biases $0.5$ and
+$-0.1$, and all four have the same traffic.}
+\label{fig:contacts}
+\end{wide}
+\end{figure}
+
+\subsection{A packing adds visit costs without double counting}\label{sec:packing}
+
+The visit costs contain two contributions that the door demands miss. The first comes from a set
+with $\kappa_Z>0$ that carries a current. Its visit cost $\cost(\abs J,K^Z)$ exceeds the cost of
+the current on its two boundaries. The second comes from a passage current among three or more
+doors. To add these contributions without counting a boundary twice, every set $Z$ is given a
+weight $\omega_Z\ge0$, the fraction of each of its boundaries that is counted with the visit cost
+of the set. The two sets of a boundary together never receive more than the whole boundary, so
+$\omega_X+\omega_Y\le1$ for neighbours. Such
+weights are a \defn{packing}, in graph theory a fractional vertex packing of the coarse graph
+\cite{Nemhauser1975}.
+
+\begin{theorem}[Packing bound]\label{thm:two}
+For every set let $\vcost^-_Z\le\vcost(N^Z)$ be a lower bound on its visit cost. For every network
+and every packing $\omega$,
+\begin{equation}\label{eq:packing}
+\sigma\ \ge\ \sum_{\text{boundaries }\{X,Y\}}(1-\omega_X-\omega_Y)\,\cost\big(D_{XY},K_{XY}\big)+\sum_{\text{sets }Z}\omega_Z\,\vcost^-_Z .
+\end{equation}
+The largest right-hand side, the \defn{packing bound} $\Stwo$, is the value of a linear program
+with one variable $s_b$ per boundary,
+\begin{equation}\label{eq:two}
+\begin{split}\Stwo=\min\Big\{&\sum_bs_b\ :\ s_b\ge\cost(D_b,K_b)\ \text{for every boundary},\\
+&\sum_{b\ni Z}s_b\ge\vcost^-_Z\ \text{for every set}\Big\},\end{split}
+\end{equation}
+where $b\ni Z$ runs over the boundaries of $Z$. Consequently $\Sdoor\le\Stwo\le\Sstar$.
+\end{theorem}
+
+The variable $s_b$ is the dissipation assigned to the boundary $b$. It is at least the door cost
+$\cost(D_b,K_b)$ of the boundary. The variables of the boundaries of a set add up to at least the
+lower bound on the visit cost of the set. Every boundary
+enters the total once.
+
+The packing $\omega=0$ gives the door bound. The packing
+$\omega\equiv\tfrac12$ gives half the sum of the visit costs, the combination used by Skinner and
+Dunkel \cite{Skinner2021PNAS}. A packing with all weight on one set $Z$ gives the visit cost of
+$Z$ plus the door costs of the boundaries that do not touch it. In the numerical evaluations of this note
+$\vcost^-_Z$ is the visit cost itself when the set has two doors (Theorem~\ref{thm:twodoor}). For
+more doors it is the larger of the pairwise bound \eqref{eq:pairwise} and the bound
+\eqref{eq:feature} with $H=gg^{\T}$, where $g$ is an eigenvector of the least eigenvalue of the
+symmetric part of the scattering matrix, scaled to $\max_X\abs{g_X}=1$.
+
+\subsection{When the door bound is tight}\label{sec:tight}
+
+The door bound can lie below $\Sstar$, because it keeps one number of each contact
+distribution. If every set has at most two doors, the cases in which the two are equal are known.
+
+\begin{theorem}[Paths and rings]\label{thm:exact}
+Let every set have at most two doors, so that the coarse graph is a path or a ring of sets, and
+let $\Stwo$ be computed with the visit costs of Theorem~\ref{thm:twodoor}.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item If the coarse graph is a path, $\Sdoor=\Stwo=\Sstar$ for every record, and $\Sstar$ is
+attained by a connected network.
+\item If it is a ring, $\Sdoor=\Sstar$ if and only if at every set $Z$, with boundaries $Z-$ and
+$Z+$,
+\begin{equation}\label{eq:criterion}
+\abs{f^Z}\ \le\ 2\artanh\frac{D_{Z-}}{K_{Z-}}+2\artanh\frac{D_{Z+}}{K_{Z+}} :
+\end{equation}
+the passage force of the set does not exceed the forces that its two boundaries would have if they
+carried their demands. The condition holds at every set with $\kappa_Z<0$.
+\end{enumerate}
+\end{theorem}
+
+Part (a) covers one-dimensional observables. Binning a distance or a reaction coordinate gives a
+path of sets if the label never skips a bin. Every boundary of a path separates the sets into two
+sides, so in the stationary state all net currents between sets vanish. The apparent entropy
+production is then zero whatever drives the system. The door bound is all that can be inferred
+from the scattering matrices. The network that attains $\Sstar$ is explicit. Every set
+with negative door covariance consists of two opposite lanes ($\kappa_Z<0$). Every boundary
+carries two families of edges with opposite biases, of the size set by the larger of the two
+demands (Appendix~\ref{app:path}).
+
+In the running example every set has $\kappa_Z<0$, so the criterion holds and the
+\NUMexDoorPct\% of Fig.~\ref{fig:door} is all that can be inferred from the scattering matrices. On
+a ring with a net current and without negative door covariance the criterion fails as soon as one
+set has a positive excess passage force $h_Z$, a passage force larger than the sum of the forces of
+its two boundaries (Sec.~\ref{sec:forces}). For these rings Theorem~\ref{thm:attain} gives the
+least compatible entropy production. When sets with and without negative door covariance are
+neighbours, neither $\Sdoor$ nor $\Stwo$ has to equal $\Sstar$. In a numerical survey of random
+records with two doors per set, the packing bound fell short of $\Sstar$ by at most about one per
+cent \cite{Report11}.

@@ -1,0 +1,206 @@
+\section{Lower bounds on the affinity of a cycle}\label{sec:forces}
+
+\begin{lead}
+A weak force on a fast cycle and a strong force on a slow one can dissipate equally, so the
+entropy production does not tell how strongly the cycles are driven. Bounds on the affinities of the
+cycles use a second way of writing the entropy production, as the Joule heat of an electrical
+circuit \cite{Yoshimura2023,Vroylandt2018}.
+\end{lead}
+
+\subsection{The entropy production is the Joule heat of a circuit}\label{sec:circuit}
+
+The \defn{logarithmic mean} of two positive numbers is $\Lm(x,y)=(x-y)/(\ln x-\ln y)$, with
+$\Lm(x,x)=x$. The current $j_e=\phi_{ij}-\phi_{ji}$ of an edge, divided by its force
+$f_e=\ln(\phi_{ij}/\phi_{ji})$, is the logarithmic mean of its two fluxes. We give every
+edge the \defn{conductance} $\ell_e=\Lm(\phi_{ij},\phi_{ji})$, drawn $\gt{\vgecond}$. The current
+and the force of the edge then obey Ohm's law, $j_e=\ell_ef_e$, and the entropy production
+\begin{equation}\label{eq:joule}
+\sigma=\sum_ej_ef_e=\sum_e\frac{j_e^2}{\ell_e}
+\end{equation}
+is the Joule heat of the stationary currents (Fig.~\ref{fig:circuit}).
+
+A \defn{current pattern} assigns a number $i_e$ to every oriented edge, and its Joule heat is
+$\sum_ei_e^2/\ell_e$. The pattern is \defn{conserved} if at every microstate the incoming and the
+outgoing currents balance. Its net current across a boundary is the sum of $i_e$ over the edges of
+the boundary, each counted in the orientation of the boundary. The stationary currents $j_e$ are
+a conserved pattern with the net currents $J_b$.
+
+\begin{theorem}[Circulation and routing]\label{thm:circ}
+Let $\scirc$ be the least Joule heat among the conserved current patterns that have the observed
+net current $J_b$ across every boundary. Then
+\begin{equation}\label{eq:circ}
+\sigma=\scirc+\sroute,\qquad\text{in pictograms}\qquad\gd{\vgheat}=\gd{\vgcirc}+\gd{\vgroute},
+\end{equation}
+where $\sroute\ge0$ is the Joule heat of the difference between the stationary currents and the
+pattern that attains $\scirc$; this difference is conserved and has zero net current across every
+boundary. The circulation part $\scirc$ does not decrease when the partition is refined, equals
+$\sigma$ if every set is a single microstate, vanishes if the coarse graph has no cycle, and
+satisfies $\scirc\ge\Sone$.
+\end{theorem}
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_circuit}
+\caption{The entropy production as the Joule heat of a circuit. Left: every edge is a
+resistor whose conductance is the logarithmic mean of its two fluxes, and the entropy production is
+the Joule heat of the stationary currents. Middle: the circulation part is the least Joule heat of
+the net currents between the sets, and the routing part is the Joule heat of currents that cancel across
+every boundary, such as two opposite lanes through one set. Right: on a ring of sets the
+circulation part is $J^2/G$, with $G$ the conductance of the ring, and some cycle that winds around
+the ring has an affinity of at least $\abs J/G$.}
+\label{fig:circuit}
+\end{wide}
+\end{figure}
+
+The circulation part is the least Joule heat that the net currents between the sets require in
+the true network. The routing part is the Joule heat of currents that cancel across every boundary,
+such as two opposite lanes. The two heats add because the Joule heat is a squared norm, with the
+inner product $\sum_ei_ei'_e/\ell_e$ of two current patterns. The pattern of least heat at given
+net currents is orthogonal to every conserved pattern without net currents, and the difference
+between the stationary currents and this pattern is such a pattern.
+
+Neither part is observable, because the conductances belong to the microscopic edges. The apparent
+entropy production is a lower bound on the circulation part alone. The amount that the door demands
+add to it is not a lower bound on the routing part. If the only conserved pattern without net
+currents across the boundaries is zero, then $\sroute=0$. Such a network can still have negative
+door covariances, and then $\Sdoor-\Sone$ exceeds $\sroute$.
+
+Suppose that electromotive forces are placed on the boundaries. The power that they dissipate in
+the circuit bounds the affinity of a cycle.
+
+\begin{theorem}[Force of a current pattern]\label{thm:force}
+Assign a number $d_b$ to every boundary, with a chosen orientation, let $d_e=\pm d_b$ on the edges
+of the boundary according to their direction, and $d_e=0$ on the edges inside sets. Define
+\begin{equation}\label{eq:G}
+G(d)=\min_u\sum_{e=(i\to j)}\ell_e\,\big(d_e-u_j+u_i\big)^2,\qquad J(d)=\sum_bd_bJ_b ,
+\end{equation}
+where the minimum runs over the functions $u$ on the microstates. Then $J(d)^2\le G(d)\,\sigma$. If
+$J(d)>0$, some simple cycle $c$ of the network has $w_c(d)=\sum_{e\in c}d_e>0$ and an affinity
+\begin{equation}\label{eq:cycleforce}
+A_c\ \ge\ w_c(d)\,\frac{J(d)}{G(d)} .
+\end{equation}
+\end{theorem}
+
+$G(d)$ is the power dissipated in the circuit when the forces $d$ are applied and the potential $u$
+settles where this power is least. A force of the form $u_j-u_i$ does no work on a conserved
+current, so the forces $d$ do the work $J(d)$ on the stationary currents. On a ring of sets,
+oriented in the direction of the net current $J>0$, take $d=1$ on one boundary and $d=0$ on the
+others. Then $w_c(d)$ is the \defn{winding number} $w_c$ of the cycle, the net number of times it
+goes around the ring.
+
+The value of $G(d)$ is the same for every choice of the
+boundary, and we call it the conductance $G$ of the ring. Its inverse $1/G$ is the least Joule heat
+of a conserved pattern with unit current around the ring, so that $\scirc=J^2/G$
+(Appendix~\ref{app:circuit}). A current $J$ through the resistance $1/G$ needs the voltage $J/G$,
+and by the theorem some cycle that winds around the ring has at least this affinity per winding,
+\begin{equation}\label{eq:amax}
+\Amax\ \ge\ \frac JG,\qquad\Amax=\max\Big\{\frac{A_c}{w_c}\ :\ c\ \text{a simple cycle with}\ w_c\ge1\Big\},
+\end{equation}
+where $\Amax$ is the largest affinity per winding. Since $A_c\ge A_c/w_c$ for such a cycle with
+positive affinity, the largest affinity of a simple cycle that winds around the ring obeys the same
+bound.
+
+\subsection{The ring force bounds the affinity on a ring of sets}\label{sec:ringforce}
+
+An upper bound on $G$ in terms of the record turns \eqref{eq:amax} into an observable bound. For
+a ring oriented along its net current $J>0$, the forces \eqref{eq:boundary} of the boundaries and
+the passage forces \eqref{eq:passage} of the sets are positive,
+\begin{equation}\label{eq:ringforces}
+f_b=2\artanh\frac J{K_b},\qquad f^Z=2\artanh\frac J{K^Z},
+\end{equation}
+and the \defn{excess passage force} of a set $Z$ with boundaries $Z-$ and $Z+$ is
+\begin{equation}\label{eq:hidden}
+h_Z=f^Z-f_{Z-}-f_{Z+}=\gd{\vgpforce}-\gd{\vgdforce}-\gd{\vgdforceR} ,
+\end{equation}
+the passage force of the set minus the forces of its two boundaries. For a
+microstate it vanishes, because forces add in series (Sec.~\ref{sec:pictograms}). For a set with
+$J\ne0$ it is non-negative if and only if $\kappa_Z\ge0$ (Appendix~\ref{app:set}).
+
+\begin{keyresult}{Result 4}
+\begin{proposition}[Ring force]\label{prop:ring}
+For a ring of $n\ge3$ sets with $J>0$,
+\begin{equation}\label{eq:fring}
+\Amax\ \ge\ \frac JG\ \ge\ \Fring:=\sum_{\text{boundaries }b}f_b+\max_{\omega}\sum_{\text{sets }Z}\omega_Z\,h_Z ,
+\end{equation}
+where the maximum runs over the packings $\omega$, and $\sigma\ge\scirc\ge J\,\Fring$. Explicitly,
+\begin{equation}\label{eq:fring-vertex}
+\Fring=\max\Big\{\tfrac12\sum_Zf^Z,\ \ \max_S\Big[\sum_{Z\in S}f^Z+\!\!\sum_{b\text{ not touching }S}\!\!f_b\Big]\Big\},
+\end{equation}
+where $S$ runs over the collections of pairwise non-adjacent sets, including the empty one.
+\end{proposition}
+\end{keyresult}
+
+The ring is a circuit in series, so its resistance $1/G$ is at least the sum of the resistances
+of its pieces. A boundary conducts no better than one edge with its two fluxes,
+$\gt{\vgbcond}=\Lm(n_{\lw{XY}},n_{\lw{YX}})$ (Lemma~\ref{lem:logmean}). A set with two doors
+conducts no better than one edge with its two passage rates,
+$\gt{\vgpcond}=\Lm(n_{\lw{XZY}},n_{\lw{YZX}})$ (Lemma~\ref{lem:conductance}). The current $J$
+through these conductances requires the forces $f_b$ and $f^Z$.
+
+The pieces overlap, because the passages of a set run through its two boundaries. The stretch of
+the ring around a set can therefore be counted either as its two boundaries, with the force
+$f_{Z-}+f_{Z+}$, or as the set, with the force $f^Z=f_{Z-}+f_{Z+}+h_Z$. Two neighbours cannot both
+be counted in place of the boundary that they share, so the weights $\omega_Z$ given to the sets
+form a packing. The same double counting is excluded by the packing of Theorem~\ref{thm:two}.
+
+The entries of \eqref{eq:fring-vertex} are the extreme packings. The empty collection gives
+$\sum_bf_b$, the affinity of the Markov chain on the sets, which is what an observer infers who
+takes the sets for microstates. A single set $Z$ gives its passage force plus the forces of the
+boundaries that do not touch it. A weight on a set raises the bound only if $h_Z>0$, so a set with a
+negative door covariance is given no weight. In the running example every excess passage force is
+negative. The bound is then the affinity of the Markov chain on the sets,
+$\Fring=\sum_bf_b=3\ln\tfrac53$, well below the affinity $3\ln4$ of the outer lane.
+
+\begin{theorem}[Rings without negative door covariance]\label{thm:attain}
+Let the coarse graph be a ring of $n\ge3$ sets with $J>0$ and without negative door covariance, and
+consider all networks compatible with the record.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item The least entropy production is $\Sstar=\Stwo=J\,\Fring$.
+\item The infimum of $\Amax$ is $\Fring$.
+\item One family of networks approaches both infima: a single driven cycle that passes once through
+every set, with reversible branches attached to it (Fig.~\ref{fig:branches} in
+Appendix~\ref{app:attain}).
+\end{enumerate}
+\end{theorem}
+
+In this family the reversible branches add traffic to a boundary without adding current, so the
+edge of the cycle across a boundary $b$ has the force $f_b+2t_b$ with $t_b\ge0$. If the passage
+force of a set exceeds the forces of the two cycle edges at its doors, the difference is the force
+of an edge of the cycle inside the set. The numbers $t_b$ are chosen by a linear program whose dual is
+the packing in \eqref{eq:fring}.
+
+\subsection{Coarse graphs that are not rings}\label{sec:nonring}
+
+Theorem~\ref{thm:force} holds for every coarse graph. What is missing is an upper bound on $G(d)$
+in terms of the record. On a ring this bound came from a circuit in series in which every set with
+two doors is one resistor. A set with three or more doors is not dominated by a circuit of
+logarithmic means of its passage rates, so the argument does not carry over.
+Proposition~\ref{prop:general} in Appendix~\ref{app:conductance} replaces the logarithmic mean of a
+set by a variational bound $Q_Z$ on the Joule heat of the currents through the set. It combines
+sets and boundaries through a packing $\omega$, as Proposition~\ref{prop:ring} does on a ring.
+
+The simplest case of this proposition, $\omega=0$, needs only the jump rates between the sets. Let
+$\Lm_b=\Lm(n_{\lw{XY}},n_{\lw{YX}})$ be the conductance of a boundary $b=\{X,Y\}$ taken as one
+edge. If $J_b\ne0$ and $b$ is oriented along its net current, some simple cycle $c$ crosses $b$ a
+net number $w_c\ge1$ of times and has
+\[
+\frac{A_c}{w_c}\ \ge\ \abs{J_b}\Big(\frac1{\Lm_b}+R_b\Big),
+\]
+where $R_b$ is the resistance between the two sets of $b$ in the circuit that has the sets as
+nodes and the conductance $\Lm_{b'}$ on every other boundary $b'$ (Eq.~\eqref{eq:onestep-force}).
+The current that crosses $b$ must close through the rest of the coarse graph, so the boundary and
+the rest act as two resistances in series, $1/\Lm_b$ and $R_b$. This bound is the counterpart, for
+any coarse graph, of the affinity of the Markov chain on the sets.
+
+The scattering matrices enter through $Q_Z$ when $\omega\ne0$. Whether the bound is tight has not
+been studied. The only evidence is numerical. For single sets with three or more doors taken from random networks, $Q_Z$ recovers a
+median of \NUMforceTightPct\% of the least heat in the network that produced the record
+(Appendix~\ref{app:checks}).
+
+The force bounds of this section require a net current. On a path of sets there is none, and the
+bounds vanish although $\Sdoor$ can be positive. The least entropy production and the least
+cycle affinity are in general attained by different networks. An example with three sets has two
+networks with the same record, and the one with the smaller entropy production has the more
+strongly driven cycle \cite{Draft1102}. Theorem~\ref{thm:attain} identifies a regime in which one
+family of networks approaches both.

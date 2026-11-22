@@ -1,0 +1,52 @@
+% fig_cost: one edge and its cost (Sec. 2.1, Eq. eq:edge, Definition "Edge cost", Lemma "Merging").
+% Left: an edge i-j (microstates ms) with its two fluxes as ink2 jumps whose widths follow the rates, and the four
+%   quantities derived from them, each with its pictogram (doorglyphs, own colours) and its formula.
+% Right: psi(theta) = 2 theta artanh(theta) in ink 1.2pt (same curve style as fig_door), the quadratic approximation
+%   2 theta^2 thin dashed muted; a chord in ink2 joins two edges of equal traffic with biases 0.2 and 0.8; the point on
+%   the chord (open, ink2) is the two edges kept apart, the point on the curve (filled ink) the single merged edge.
+% Local styles: costcurve (the curve), qapprox (quadratic approximation), tag (small label in ink2),
+%   rowname / rowform (the two text columns of the list).
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+  costcurve/.style={draw=ink,line width=1.2pt},
+  qapprox/.style={draw=muted,line width=0.5pt,densely dashed},
+  tag/.style={font=\scriptsize\sffamily,text=ink2,inner sep=2pt},
+  rowname/.style={lbl,anchor=base west,inner sep=0pt},
+  rowform/.style={lbl,anchor=base west,inner sep=0pt},
+  flux/.style={draw=ink2,-{Stealth[length=5pt,width=4.2pt]}},
+  ]
+% ================================================================= left: one edge and four quantities
+\node[plabel,anchor=north west,inner sep=0pt,align=left] at (0,5.5) {An edge and four quantities\\derived from its fluxes};
+\node[ms,minimum size=6.5pt] (i) at (0.8,3.95) {};
+\node[ms,minimum size=6.5pt] (j) at (4.6,3.95) {};
+\node[lbl,anchor=east,inner sep=3pt] at (i.west) {$i$};
+\node[lbl,anchor=west,inner sep=3pt] at (j.east) {$j$};
+\draw[flux,line width=1.6pt] (1.05,4.07) -- node[above,lbl,inner sep=2.5pt] {$\phi_{ij}$} (4.35,4.07);
+\draw[flux,line width=0.6pt] (4.35,3.83) -- node[below,lbl,inner sep=2.5pt] {$\phi_{ji}$} (1.05,3.83);
+\foreach \y/\g/\name/\form in {
+    2.75/\vgetraffic[1.9]/traffic/{$\tau=\phi_{ij}+\phi_{ji}$},
+    1.95/\vgecurrent[1.9]/current/{$j=\phi_{ij}-\phi_{ji}$},
+    1.15/\vgeforce[1.9]/force/{$f=\ln(\phi_{ij}/\phi_{ji})$},
+    0.35/\vgeheat[1.9]/entropy production/{$jf=\tau\,\psi(\theta)$}} {
+  \node[anchor=west,inner sep=0pt] at (0,\y+0.08) {\g};
+  \node[rowname] at (0.95,\y) {\name};
+  \node[rowform] at (3.5,\y) {\form};
+}
+% ================================================================= right: merging two edges
+\node[plabel,anchor=north west,inner sep=0pt,align=left] at (7.45,5.5) {Merging two edges\\lowers the cost};
+\begin{axis}[report,at={(8.2cm,0.85cm)},anchor=south west,scale only axis,width=7.4cm,height=3.45cm,
+  xmin=0,xmax=1,ymin=0,ymax=2.2,xtick={0,0.2,0.8,1},ytick={0,1},
+  xlabel={bias $\theta$},ylabel={$\psi(\theta)$},
+  xlabel style={inner sep=1pt},ylabel style={inner sep=1pt},clip=false]
+\addplot[qapprox,domain=0:1,samples=60] {2*x*x};
+\node[lbl,text=muted,anchor=north east,inner sep=1pt] at (axis cs:1.0,1.66) {$2\theta^2$};
+\addplot[costcurve,domain=0:0.858,samples=200] {x*ln((1+x)/(1-x))};
+\draw[ink2,line width=0.6pt] (axis cs:0.2,0.0811) -- (axis cs:0.8,1.7578);
+\fill[ink2] (axis cs:0.2,0.0811) circle[radius=1.7pt] (axis cs:0.8,1.7578) circle[radius=1.7pt];
+\draw[ink2,line width=0.5pt,-{Stealth[length=3.6pt,width=3pt]},shorten <=2.6pt,shorten >=2.6pt]
+  (axis cs:0.5,0.9194) -- (axis cs:0.5,0.5493);
+\filldraw[fill=white,draw=ink2,line width=0.7pt] (axis cs:0.5,0.9194) circle[radius=1.9pt];
+\fill[ink] (axis cs:0.5,0.5493) circle[radius=1.9pt];
+\node[lbl,anchor=east,inner sep=2pt] at (axis cs:0.47,1.0) {two edges kept apart};
+\node[lbl,anchor=west,inner sep=2pt] at (axis cs:0.53,0.46) {merged into one};
+\end{axis}
+\end{tikzpicture}%

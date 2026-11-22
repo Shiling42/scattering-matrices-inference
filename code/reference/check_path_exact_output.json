@@ -1,0 +1,12 @@
+{
+ "records": 400,
+ "with_negative_covariance": 169,
+ "connected_without_regularisation": 400,
+ "max_record_error": 7.282269210395958e-12,
+ "max_abs_excess_eps0": 1.5745761972590082e-13,
+ "max_excess_eps3": 2.3096317985771852e-07,
+ "max_excess_eps6": 2.358398513597486e-13,
+ "min_excess": -1.5745761972590082e-13,
+ "max_two_minus_door": 0.0,
+ "max_share": 0.633811137746739
+}

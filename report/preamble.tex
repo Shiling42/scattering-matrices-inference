@@ -1,0 +1,210 @@
+% Preamble of the synthesis note -- design A, "Reading column".
+% A centred reading column of 13.4 cm (about 70 characters), 11 pt XCharter with 15.5 pt leading; figures, wide tables
+% and Table 1 on a wide measure of 16.6 cm.  Structure in navy; the five main results in boxes with a solid navy band.
+\usepackage{amsmath,amssymb,mathtools,amsthm}
+\providecommand\fontsfile{fonts}\input{\fontsfile}% fonts.tex; the alternative build sets \fontsfile to fonts_alt
+\usepackage{bm}
+\usepackage[final,protrusion=true,expansion=true,tracking=true]{microtype}
+\linespread{1.10}
+% ----------------------------------------------------------------- page: centred column, wide measure for figures
+\newlength\wideout \setlength\wideout{1.6cm}          % how far wide material reaches into each margin
+\usepackage[a4paper,textwidth=13.4cm,hcentering,top=2.7cm,textheight=24.1cm,headheight=14pt,headsep=0.75cm,footskip=1.2cm]{geometry}
+\usepackage{graphicx,xcolor,booktabs,enumitem,caption,array,tabularx,colortbl,multirow,longtable}
+\usepackage{changepage,etoolbox,calc,needspace}
+\usepackage{placeins}
+\usepackage{float}
+\renewcommand{\topfraction}{0.88}\renewcommand{\bottomfraction}{0.6}\renewcommand{\textfraction}{0.1}\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}\setcounter{totalnumber}{4}
+% float pages start at the top of the text block
+\makeatletter\setlength\@fptop{0pt}\setlength\@fpsep{14pt plus 4pt}\setlength\@fpbot{0pt plus 1fil}\makeatother
+\input{figstyle}
+\usepackage{doorglyphs}
+\usepackage[skins,breakable]{tcolorbox}
+\usepackage{titlesec,titletoc,fancyhdr}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linktoc=all]{hyperref}
+% ----------------------------------------------------------------- neutrals and tints (added; figure colours untouched)
+\definecolor{inkgray}{HTML}{4A4A4A}
+\definecolor{softnavy}{HTML}{5A6E96}     % navy at 70 %, for numbers of subsections and running heads
+\definecolor{keytint}{HTML}{E4ECF6}      % body of a main-result box
+\definecolor{rulegrey}{HTML}{B9C0CC}
+\hypersetup{linkcolor=navy,citecolor=cgreen!70!black,urlcolor=cblue,bookmarksnumbered=true,
+  pdftitle={Scattering matrices of coarse-grained sets},pdfauthor={Mingqian Bian and Shiling Liang}}
+\color{ink}
+
+% ----------------------------------------------------------------- wide material
+% \begin{wide} ... \end{wide}: the material is set on the wide measure, centred on the page.
+\newenvironment{wide}{\begin{adjustwidth}{-\wideout}{-\wideout}%
+  \LTleft=-\dimexpr\wideout\relax plus 1fill\relax\LTright=-\dimexpr\wideout\relax plus 1fill\relax}{\end{adjustwidth}}
+
+% ----------------------------------------------------------------- headings
+% section: a navy rule across the wide measure; the numeral hangs in the left margin, the title starts at the column
+\newcommand\secnumfont{\sffamily\fontseries{sb}\fontsize{30}{30}\selectfont}
+\newcommand\sectitlefont{\sffamily\fontseries{sb}\fontsize{20}{24}\selectfont}
+\titleformat{\section}[block]{\needspace{7\baselineskip}\color{navy}}
+  {}{0pt}{\sechead}
+\titleformat{name=\section,numberless}[block]{\needspace{7\baselineskip}\color{navy}}{}{0pt}{\secheadnn}
+\newcommand\secrule{\noindent\makebox[\linewidth][c]{\color{navy}\rule{\dimexpr\linewidth+2\wideout\relax}{1.6pt}}\par\nobreak\vspace{12pt}}
+\makeatletter\newcommand\sechead[1]{\sectop@record{\thesection\quad #1}\secrule
+  \noindent\llap{\makebox[\wideout][l]{\secnumfont\thesection}}%
+  \parbox[b]{\linewidth}{\raggedright\sectitlefont #1}}
+\newcommand\secheadnn[1]{\sectop@record{#1}\secrule\noindent\parbox[b]{\linewidth}{\raggedright\sectitlefont #1}}\makeatother
+\titlespacing*{\section}{0pt}{30pt plus 6pt minus 4pt}{16pt plus 2pt}
+% subsection: number hangs in the margin in a lighter navy
+\titleformat{\subsection}[block]{\needspace{4\baselineskip}\sffamily\fontseries{sb}\fontsize{13.5}{17}\selectfont\color{navy}}
+  {\llap{\makebox[\wideout][l]{\color{softnavy}\thesubsection}}}{0pt}{\raggedright}
+\titlespacing*{\subsection}{0pt}{20pt plus 4pt minus 2pt}{7pt plus 1pt}
+\titleformat{\paragraph}[runin]{\needspace{3\baselineskip}\sffamily\fontseries{sb}\selectfont\color{navy}}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{10pt plus 2pt minus 1pt}{0.6em}
+% running heads
+\pagestyle{fancy}\fancyhf{}
+\fancyhfoffset[L,R]{0pt}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+% the right head names the section that is current at the top of the page.  Every section heading records in the
+% .aux file its page, its head text and whether it opens at the head of the page; marks are not used, because the
+% output routine of longtable loses them.
+\makeatletter
+\newcommand\sectop@record[1]{\protected@write\@auxout{}{\string\secstart{\thepage}{#1}{\ifdim\pagetotal<2\baselineskip 1\else 0\fi}}}
+\newcommand\secstart[3]{%
+  \ifcsname sec@on@#1\endcsname\else\global\@namedef{sec@on@#1}{#2}\fi
+  \ifnum#3=1 \global\@namedef{sec@from@#1}{#2}%
+  \else\@tempcnta#1\relax\advance\@tempcnta\@ne\global\@namedef{sec@from@\the\@tempcnta}{#2}\fi}
+\providecommand\sectoppage[1]{}% (an older .aux format)
+\newcount\head@cnt
+\newcommand\head@search{%
+  \ifnum\head@cnt>0
+    \ifcsname sec@from@\the\head@cnt\endcsname\let\head@next\relax
+    \else\advance\head@cnt\m@ne\let\head@next\head@search\fi
+  \else\let\head@next\relax\fi
+  \head@next}
+\newcommand\currenthead{\head@cnt=\c@page\relax\head@search
+  \ifnum\head@cnt>0 \csname sec@from@\the\head@cnt\endcsname
+  \else\ifcsname sec@on@\the\c@page\endcsname\csname sec@on@\the\c@page\endcsname\fi\fi}
+\makeatother
+\fancyhead[L]{\sffamily\footnotesize\color{softnavy}Scattering matrices of coarse-grained sets}
+\fancyhead[R]{\sffamily\footnotesize\color{softnavy}\currenthead}
+\fancyfoot[C]{\sffamily\small\color{softnavy}\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\sffamily\small\color{softnavy}\thepage}}
+% table of contents (depth 1): sections in sans, numbers hang like in the text
+\titlecontents{section}[1.6em]{\addvspace{2pt}\sffamily\small}
+  {\contentslabel[\color{navy}\fontseries{sb}\selectfont\thecontentslabel]{1.6em}}{\hspace*{-1.6em}}
+  {\titlerule*[0.6pc]{\color{rulegrey}.}\color{softnavy}\contentspage}
+
+% ----------------------------------------------------------------- captions
+\DeclareCaptionFont{navy}{\color{navy}}
+\captionsetup{font={small,sf},labelfont={sf,bf,navy},labelsep=quad,justification=justified,
+  singlelinecheck=false,width=\textwidth,skip=8pt}
+\captionsetup[table]{position=top,skip=6pt}
+\setlength\LTcapwidth{\textwidth}
+\setlength\LTpost{2pt}% space after a longtable: about that after a float table
+\newcommand\captitle[1]{{\fontseries{sb}\selectfont\color{navy}#1}}
+
+% ----------------------------------------------------------------- lead paragraph and defined terms
+\newenvironment{lead}{\par\fontsize{12}{17.5}\selectfont}{\par}
+\newcommand\defn[1]{{\bfseries\color{navy}#1}}
+
+% ----------------------------------------------------------------- statements
+% all statements upright; head in sans semibold navy; a thin rule on the left marks the extent of the statement
+\newtheoremstyle{stmt}{0pt}{0pt}{\normalfont}{0pt}{\sffamily\fontseries{sb}\selectfont\color{navy}}{.}{0.5em}{}
+\theoremstyle{stmt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newif\ifinkeyresult
+\makeatletter
+\def\thmhead@plain#1#2#3{%
+  \ifinkeyresult
+    \protected@write\@auxout{}{\string\krname{\kr@current}{#3}}%
+    \thmname{#1}\thmnumber{\@ifnotempty{#1}{ }\@upn{#2}}%
+  \else
+    \thmname{#1}\thmnumber{\@ifnotempty{#1}{ }\@upn{#2}}%
+    \thmnote{ {\fontseries{m}\selectfont(#3)}}%
+  \fi}
+\let\thmhead\thmhead@plain
+\newcommand\krname[2]{\global\@namedef{kr@name@#1}{#2}}
+\newcommand\kr@title[1]{\def\kr@current{#1}%
+  {\fontseries{sb}\selectfont\textls[60]{\MakeUppercase{#1}}}%
+  \ifcsname kr@name@#1\endcsname\hspace{0.9em}{\color{white!70!navy}|}\hspace{0.9em}%
+    {\fontseries{sb}\selectfont\csname kr@name@#1\endcsname}\fi}
+\makeatother
+\tcbset{
+  stmt/.style={blanker,breakable,left=11pt,before skip=11pt plus 3pt minus 1pt,after skip=11pt plus 3pt minus 1pt,
+    borderline west={1.1pt}{0pt}{navy}},
+  stmtlight/.style={stmt,borderline west={1.1pt}{0pt}{rulegrey}},
+}
+% the rule box wraps a statement, except inside a main-result box (which then stays breakable)
+\newcommand\stmtbegin[1]{\begin{tcolorbox}[#1]}
+\newcommand\stmtend{\end{tcolorbox}}
+\newcommand\stmtwrap[2]{%
+  \AddToHook{env/#1/before}{\ifinkeyresult\else\expandafter\stmtbegin\expandafter{#2}\fi}%
+  \AddToHook{env/#1/after}{\ifinkeyresult\else\expandafter\stmtend\fi}}
+\stmtwrap{theorem}{stmt}
+\stmtwrap{proposition}{stmt}
+\stmtwrap{lemma}{stmtlight}
+\stmtwrap{definition}{stmtlight}
+\stmtwrap{remark}{stmtlight}
+% a main result: a box on a slightly wider measure, with a solid navy band ("RESULT 1 | Two doors") and a tinted body
+\newlength\krgrow \setlength\krgrow{10pt}
+\makeatletter
+\newtcolorbox{keyresult}[1]{enhanced,sharp corners,% unbreakable: a result is never splitboxrule=0pt,
+  colback=keytint,colframe=navy,colbacktitle=navy,coltitle=white,
+  grow to left by=\krgrow,grow to right by=\krgrow,left=\krgrow,right=\krgrow,top=6pt,bottom=7pt,
+  toptitle=4.5pt,bottomtitle=4.5pt,lefttitle=\krgrow,
+  fonttitle=\sffamily\normalsize,title={\kr@title{#1}},
+  borderline south={1.4pt}{0pt}{navy},
+  before skip=16pt plus 4pt,after skip=14pt plus 4pt,
+  before upper={\inkeyresulttrue\def\kr@current{#1}}}
+\makeatother
+% proofs
+\makeatletter
+\renewenvironment{proof}[1][\proofname]{\par\pushQED{\qed}\normalfont\topsep6\p@\@plus6\p@\relax
+  \trivlist\item[\hskip\labelsep{\sffamily\fontseries{sb}\selectfont\color{softnavy}#1.}]\ignorespaces}
+  {\popQED\endtrivlist\@endpefalse}
+\makeatother
+\renewcommand\qedsymbol{\textcolor{softnavy}{\rule{0.5em}{0.5em}}}
+
+% ----------------------------------------------------------------- notation; every symbol is defined in Section 2
+\newcommand{\bone}{\mathbf{1}}
+\newcommand{\ee}{\mathrm{e}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\R}{\mathbb{R}}
+\DeclarePairedDelimiter{\abs}{\lvert}{\rvert}
+\newcommand{\cost}{\Psi}                           % edge cost  Psi(D,K) = 2 D artanh(D/K)
+\newcommand{\mis}{\Delta}                          % mismatch of two distributions (symmetrized Kullback-Leibler)
+\newcommand{\vcost}{\mathcal{E}}                   % visit cost of a table
+\newcommand{\Sone}{\Sigma_{1}}
+\newcommand{\Sdoor}{\Sigma_{\mathrm{door}}}
+\newcommand{\Stwo}{\Sigma_{2}}
+\newcommand{\Sms}{\Sigma_{\mathrm{ms}}}
+\newcommand{\Sstar}{\Sigma_{*}}
+\newcommand{\scirc}{\sigma_{\mathrm{circ}}}
+\newcommand{\sroute}{\sigma_{\mathrm{route}}}
+\newcommand{\Lm}{\Lambda}                          % logarithmic mean
+\newcommand{\Pp}{\mathcal{P}}                      % a partition
+\newcommand{\lw}[1]{\mathsf{#1}}                   % a word of labels
+\newcommand{\Kp}{K_{\mathrm p}}                    % passage traffic of a set with two doors
+\newcommand{\Aeff}{\mathcal{A}_{\mathrm{eff}}}
+\newcommand{\Fring}{F_{\mathrm{ring}}}
+\newcommand{\Amax}{A_{\max}}
+\newcommand{\cx}{\preceq_{\mathrm{cx}}}            % convex order
+\newcommand{\Gam}{\Gamma}                         % propagator of a set
+\newcommand{\Xiw}{\Xi}                            % irreversibility of the words of m labels
+\newcommand{\rv}[1]{\bar{#1}}                     % a reversed word
+\newcommand{\T}{\mathsf{T}}                       % transpose
+% pictograms in running text, in displays and in tables
+\newcommand{\gt}[1]{#1[1.25]}
+\newcommand{\gd}[1]{#1[1.55]}
+\graphicspath{{figs/}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt plus 2pt minus 1pt}
+\setlist{itemsep=3pt,topsep=5pt}
+\allowdisplaybreaks
+\setcounter{tocdepth}{1}
+\setlength\emergencystretch{3em}
+\clubpenalty=8000 \widowpenalty=8000
+% bibliography: one size smaller, compact
+\setlength{\bibsep}{2pt plus 1pt minus 0.5pt}
+\renewcommand{\bibfont}{\small\interlinepenalty=10000 }

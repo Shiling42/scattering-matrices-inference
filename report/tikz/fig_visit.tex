@@ -1,0 +1,116 @@
+% Fig. 1 (fig_visit), figure language 2.1 (figstyle2.tex).  Natural size about 465 x 134 pt, included unscaled.
+% Left: one visit to the neutral room Z, entering through the door of X (blue blob) and leaving through the door
+%   of Y (orange blob); W (yellow) is the third neighbour; two strands behind every door; the realised path is ink.
+% Middle: the scattering matrix of Z as word names on the blue ramp (returns seq1, passages seq3), rows = door of
+%   entry, columns = door of exit; the framed pair XZY/YZX and the double arrow mark time reversal = transpose.
+% Right: the three departures from equilibrium, each in a small neutral room with what the matrix shows (ink) and
+%   what it means (ink2): net current, passage current (arcs from X, Y, W; W in pyellow!85!black), lanes.
+% Local styles (not in figstyle2): vcell (matrix cell), hop (hidden jump of the realised path), sw (swatch),
+% darr (double arrow), circ=<colour> (arc of the passage current); macro \sroom (small room).
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+  vcell/.style={symcell,minimum width=0.84cm,minimum height=0.84cm},
+  hop/.style={draw=ink0,line width=0.9pt,-{Stealth[length=3.8pt,width=3.2pt]},shorten >=0.5pt,shorten <=0.5pt},
+  sw/.style={draw=none,minimum size=0.20cm,inner sep=0pt},
+  darr/.style={{Stealth[length=3.8pt,width=3.2pt]}-{Stealth[length=3.8pt,width=3.2pt]}},
+  circ/.style={draw=#1,line width=1.2pt,-{Stealth[length=3.8pt,width=3.2pt]}},
+  ]
+% ================================================================= 1  a visit
+\node[plabel,anchor=base west,inner sep=0pt] at (0,4.98) {One visit to the set $Z$};
+% neighbours: small blobs in their identity colours, two microstates each
+\draw[blob=X] plot[smooth cycle,tension=0.8] coordinates {(0.10,3.02) (0.22,3.52) (0.60,3.62) (0.84,3.30) (0.82,2.70) (0.50,2.42) (0.18,2.58)};
+\draw[blob=Y] plot[smooth cycle,tension=0.8] coordinates {(5.20,3.02) (5.08,3.52) (4.70,3.62) (4.46,3.30) (4.48,2.70) (4.80,2.42) (5.12,2.58)};
+\draw[blob=W] plot[smooth cycle,tension=0.8] coordinates {(2.13,1.18) (2.30,1.54) (2.85,1.60) (3.19,1.32) (3.07,0.90) (2.57,0.78) (2.21,0.90)};
+\node[setlabel,text=ink] at (0.26,3.88) {$X$};
+\node[setlabel,text=ink] at (5.04,3.88) {$Y$};
+\node[setlabel,text=ink] at (3.43,1.12) {$W$};
+% the room Z with three doors; the jambs carry the colours of the neighbours behind them
+\draw[room] (1.45,1.95) rectangle (3.85,4.05);
+\doorv{1.45}{2.62}{3.34}
+\doorv{3.85}{2.62}{3.34}
+\doorh{2.29}{3.01}{1.95}
+\node[setlabel,text=ink] at (1.70,3.80) {$Z$};
+% microstates
+\coordinate (x1) at (0.52,3.16); \coordinate (x2) at (0.50,2.80);
+\coordinate (y1) at (4.78,3.16); \coordinate (y2) at (4.80,2.80);
+\coordinate (w1) at (2.47,1.20); \coordinate (w2) at (2.83,1.18);
+\coordinate (a) at (1.89,3.14); \coordinate (g) at (1.89,2.80);
+\coordinate (b) at (2.29,3.70); \coordinate (c) at (3.01,3.72);
+\coordinate (d) at (2.63,3.12);
+\coordinate (e) at (3.41,3.14); \coordinate (h) at (3.41,2.80);
+\coordinate (f) at (2.47,2.40); \coordinate (f2) at (2.83,2.40);
+\draw[iedge] (x1)--(x2) (y1)--(y2) (w1)--(w2);
+\draw[iedge] (a)--(b) (a)--(d) (a)--(g) (g)--(d) (g)--(f) (b)--(d) (b)--(c) (c)--(e) (d)--(e) (d)--(f2)
+             (e)--(h) (h)--(f2) (f)--(f2);
+% the bundle of edges behind each door: two strands
+\draw[bedge] (x1)--(a) (x2)--(g) (e)--(y1) (h)--(y2) (f)--(w1) (f2)--(w2);
+% one realised visit X -> Z -> Y: in through the door of X, hidden jumps, out through the door of Y
+\foreach \p in {x1,x2,y1,y2,w1,w2,a,g,b,c,d,e,h,f,f2} \node[ms] (\p n) at (\p) {};
+\draw[path1,shorten >=0.5pt] (x1n) -- (an);
+\draw[hop] (an) -- (bn);
+\draw[hop] (bn) -- (cn);
+\draw[hop] (cn) -- (dn);
+\draw[hop] (dn) -- (en);
+\draw[path1,shorten >=0.5pt] (en) -- (y1n);
+\foreach \p in {x1,y1,a,b,c,d,e} \node[ms] at (\p) {};
+\node[font=\scriptsize,text=ink2,anchor=south,inner sep=1.5pt] at (1.10,3.18) {in};
+\node[font=\scriptsize,text=ink2,anchor=south,inner sep=1.5pt] at (4.165,3.18) {out};
+\node[font=\footnotesize,text=ink,anchor=south,inner sep=0pt] at (2.65,4.25) {word $\mathsf{XZY}$};
+% ================================================================= 2  scattering matrix
+\node[plabel,anchor=base west,inner sep=0pt] at (5.96,4.98) {The scattering matrix of $Z$};
+\begin{scope}[shift={(6.88,1.42)}]
+  \foreach \r/\rl in {0/X,1/Y,2/W} {
+    \foreach \c/\cl in {0/X,1/Y,2/W} {
+      \ifnum\r=\c
+        \node[vcell,fill=seq1] (c\r\c) at (0.42+0.84*\c,2.10-0.84*\r) {$\mathsf{\rl Z\cl}$};
+      \else
+        \node[vcell,fill=seq3] (c\r\c) at (0.42+0.84*\c,2.10-0.84*\r) {$\mathsf{\rl Z\cl}$};
+      \fi}}
+  \foreach \c/\cl in {0/X,1/Y,2/W} \node[chip=\cl] at (0.42+0.84*\c,2.84) {$\cl$};
+  \foreach \r/\rl in {0/X,1/Y,2/W} \node[chip=\rl] at (-0.36,2.10-0.84*\r) {$\rl$};
+  \node[lbl,inner sep=0pt] at (1.26,3.26) {out to};
+  \node[lbl,inner sep=0pt,rotate=90] at (-0.82,1.26) {in from};
+  \draw[ink0,line width=0.7pt] ([shift={(0.9pt,0.9pt)}]c01.south west) rectangle ([shift={(-0.9pt,-0.9pt)}]c01.north east);
+  \draw[ink0,line width=0.7pt] ([shift={(0.9pt,0.9pt)}]c10.south west) rectangle ([shift={(-0.9pt,-0.9pt)}]c10.north east);
+  \draw[darr,ink0,line width=0.6pt] (1.06,1.92) -- (0.62,1.44);
+  % legend of the two shades
+  \node[sw,fill=seq3] at (2.73,2.10) {};
+  \node[note,text=ink2,anchor=west,inner sep=0pt] at (2.88,2.10) {passages};
+  \node[sw,fill=seq1] at (2.73,0.42) {};
+  \node[note,text=ink2,anchor=west,inner sep=0pt] at (2.88,0.42) {returns};
+  \draw[darr,ink0,line width=0.6pt] (-0.20,-0.46) -- (0.32,-0.46);
+  \node[note,text=ink,anchor=west,inner sep=0pt] at (0.42,-0.46) {time reversal $=$ transpose};
+\end{scope}
+% ================================================================= 3  three departures from equilibrium
+\node[plabel,anchor=base west,inner sep=0pt] at (11.40,4.98) {Three violations of equilibrium};
+% a small room of Z centred at the origin; doors of X (left) and Y (right) with half-gap #1;
+% #2 = 1 adds the door of W (bottom)
+\def\sroom#1#2{%
+  \draw[room,rounded corners=4pt] (-0.62,-0.42) rectangle (0.62,0.42);
+  \doorv{-0.62}{-#1}{#1}\doorv{0.62}{-#1}{#1}%
+  \ifnum#2=1 \doorh{-0.17}{0.17}{-0.42}\fi}
+% --- net current
+\begin{scope}[shift={(12.34,3.98)}]
+  \sroom{0.18}{0}
+  \draw[draw=ink0,line width=1.6pt,-{Stealth[length=5.5pt,width=4.6pt]}] (-0.92,0) -- (0.94,0);
+  \node[lbl,anchor=west,inner sep=0pt] at (1.14,0.17) {margins differ};
+  \node[font=\footnotesize,text=ink2,anchor=west,inner sep=0pt] at (1.14,-0.19) {net current};
+\end{scope}
+% --- passage current: the passages X->Y, Y->W, W->X outnumber their reverses; each arc starts at its door of entry
+\begin{scope}[shift={(12.34,2.78)}]
+  \sroom{0.18}{1}
+  \draw[circ=idX] (0,-0.03) ++(166:0.29) arc[start angle=166,end angle=14,radius=0.29];
+  \draw[circ=idY] (0,-0.03) ++(-12:0.29) arc[start angle=-12,end angle=-74,radius=0.29];
+  \draw[circ=pyellow!85!black] (0,-0.03) ++(-106:0.29) arc[start angle=-106,end angle=-168,radius=0.29];
+  \node[lbl,anchor=west,inner sep=0pt] at (1.14,0.17) {matrix not symmetric};
+  \node[font=\footnotesize,text=ink2,anchor=west,inner sep=0pt] at (1.14,-0.19) {passage current};
+\end{scope}
+% --- lanes: a lane from X, a lane from Y, few returns
+\begin{scope}[shift={(12.34,1.58)}]
+  \sroom{0.32}{0}
+  \draw[lane=X] (-0.92,0.20) -- (0.94,0.20);
+  \draw[lane=Y] (0.92,-0.20) -- (-0.94,-0.20);
+  \draw[uturn=X] (-0.92,0.06) -- (-0.30,0.06) arc[start angle=90,end angle=-90,radius=0.055] -- (-0.90,-0.05);
+  \node[lbl,anchor=west,inner sep=0pt] at (1.14,0.17) {too few returns};
+  \node[font=\footnotesize,text=ink2,anchor=west,inner sep=0pt] at (1.14,-0.19) {two opposite lanes};
+\end{scope}
+\end{tikzpicture}%

@@ -1,0 +1,142 @@
+\section{Numerical checks of the statements}\label{app:checks}
+\renewcommand{\thetheorem}{B.\arabic{theorem}}\setcounter{theorem}{0}
+
+The checks solve linear equations on explicit networks, and no trajectory is simulated. The random
+networks are drawn with the seed 20261113. The records and the bounds are computed with the modules
+of \cite{Report11}, which are in \texttt{code/r11/}. The rates of words of any length are computed independently, from Rules~1
+and~2. Table~\ref{tab:checks} lists the scripts of the folder \texttt{code/} with what each of them
+tests. The checks are evidence for the statements, and they also test the constructions used in the
+proofs. The scripts in \texttt{code/figures/} compute the networks and the matrices that are drawn
+in Figs.~\ref{fig:coarse}, \ref{fig:anatomy}, \ref{fig:statediagram} and~\ref{fig:rooms}.
+
+\begin{wide}
+{\small
+\renewcommand{\arraystretch}{1.22}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{3.75cm}>{\raggedright\arraybackslash}p{5.95cm}>{\raggedright\arraybackslash}p{5.95cm}@{}}
+\caption{Numerical checks. ``Record reproduced'' means that all rates of words of two labels and
+all scattering matrices of a constructed network agree with the prescribed ones. All identities
+hold to rounding error.}\label{tab:checks}\\
+\toprule
+script & test & outcome\\\midrule
+\endfirsthead
+\toprule
+script & test & outcome\\\midrule
+\endhead
+\bottomrule
+\endfoot
+\texttt{check\_\allowbreak pictograms.py}, part~1 & The three rules and their consequences
+(Table~\ref{tab:rules}). Word rates from Rules~1 and~2 are compared with the records. Closing,
+factorization, additivity of forces, gluing and Eq.~\eqref{eq:series-example} are tested. &
+\NUMpicNets{} random networks, \NUMpicWords{} words of three labels and \NUMpicMicroWords{}
+microscopic words. In \NUMpicMerges{} merged pairs of sets the series of bounces is summed term by
+term. All identities hold.\\
+\texttt{check\_\allowbreak pictograms.py}, part~2 & Identities and inequalities written with
+pictograms. They are the margins, the two forms of the door covariance and of the demands, and
+$\Sone\le\Sdoor\le\Stwo\le\sigma$ with the case of equality. The two regimes of
+Theorem~\ref{thm:twodoor}, the sign of the excess passage force and the two ends are also tested. &
+\NUMidNets{} random networks with \NUMidSets{} sets, \NUMidTwoDoor{} of them with two doors.
+\NUMidMixtures{} random mixtures of relays never cost less than \eqref{eq:twodoor}. No
+violation.\\
+\texttt{check\_\allowbreak pictograms.py}, part~3 & The numbers of the running example and of
+Figs.~\ref{fig:cost}, \ref{fig:example}, \ref{fig:mixture}, \ref{fig:door} and
+\ref{fig:contacts}. & They are recomputed, those of the running example from the six-state network,
+and agree with the text and the figures.\\
+\texttt{check\_\allowbreak pictograms.py}, part~4 & Lemma~\ref{lem:range}. The sufficiency in
+Theorem~\ref{thm:exact}(b), with the network of the proof. The example of
+Proposition~\ref{prop:ladder}(b). &
+\NUMrangeChecks{} cases of the lemma. For \NUMcritCases{} ring records that satisfy
+\eqref{eq:criterion}, the record is reproduced and the entropy production equals $\Sdoor$.
+Connected networks come within $\NUMcritGap$ of it, relative to the total flux. The matrices of the
+example are confirmed, and $\Sdoor$ of its coarse partition is \NUMnonmonoPct\% of $\sigma$.\\
+\texttt{check\_\allowbreak pictograms.py}, part~4 & Remark~\ref{rem:notattained}, with the networks
+of Lemma~\ref{lem:gluing}(b) for its record. & At $\varepsilon=0$ the network has the record and
+the entropy production $18\ln4=\Sdoor$, but it is not connected. For $\varepsilon>0$ it is
+connected, and its excess is proportional to $\varepsilon$. The excess falls to
+$\NUMnotattExcess$ of $\Sdoor$ at $\varepsilon=\NUMnotattEps$.\\
+\texttt{check\_\allowbreak pictograms.py}, part~5 & Proposition~\ref{prop:manydoors}(b) and
+Proposition~\ref{prop:frustrated}. The bounds \eqref{eq:feature} and \eqref{eq:featurecov} are compared with explicit
+mixtures. The frustrated matrix is tested with the network that realizes it. & \NUMfeatMix{}
+random mixtures of relays with three to six doors. The bound \eqref{eq:feature} with the least
+eigenvector of the symmetric part and the bound \eqref{eq:featurecov} with the indicator of a door
+never exceed the cost of the mixture. The Horn matrix is non-negative on \NUMhornTests{} random
+non-negative vectors. The network of Proposition~\ref{prop:frustrated} at $a=\NUMfrustC$
+reproduces the matrix. It has $\sigma=\NUMfrustSigma=5\cost(\sqrt{4a^2-1},2a)$, the least
+eigenvalue \NUMfrustMinEig{} and $\Sone=\Sdoor=\Stwo=0$. With the Horn matrix the bound
+\eqref{eq:feature} gives \NUMfrustLower.\\
+\texttt{check\_\allowbreak words.py}, parts~1--4 & Section~\ref{sec:calculus}. The product
+\eqref{eq:product} is compared with Rules~1 and~2. The two forms of closing, reversal, Dyson's
+equation \eqref{eq:dyson}, Proposition~\ref{prop:cuts} and Proposition~\ref{prop:series} are
+tested. & \NUMwNets{} random networks and \NUMwWords{} words of two to six labels. All identities
+hold. Factorization holds at a single microstate and at a boundary of rank one. No matrix of word
+rates through a cut exceeds the rank bound. For a junction of one edge the series law, the force
+identity \eqref{eq:series-force} and the resistance identity \eqref{eq:series-eq} hold. If one
+block has rank one and the other rank two, the series is geometric with the ratio
+$n_{\lw{Z_1Z_2Z_1Z_2}}/n_{\lw{Z_1Z_2}}$. For a junction of two separate edges the two sides of both
+identities differ, with either sign.\\
+\texttt{check\_\allowbreak words.py}, parts~5--6 & Theorem~\ref{thm:depth}. The reduction to
+relays keeps the rates of all words. The tables of depth one to three have the mixture form. Their
+symmetry and positivity at equilibrium are tested, and so is the bound \eqref{eq:depthbound} with
+\eqref{eq:depthpair} and with \eqref{eq:feature}. & \NUMwDepthNets{} random networks. No violation.
+The bound with \eqref{eq:depthpair} has a median of about \NUMwDepthMedOne\% of $\sigma$ at each of
+the depths one, two and three. Equality holds when every set is a single microstate.\\
+\texttt{check\_\allowbreak words.py}, part~7 & Proposition~\ref{prop:words} and the example of
+Fig.~\ref{fig:count}. & \NUMwXiNets{} random networks, with words of two to six labels. The
+inequality $\Xiw_m\le(m-1)\sigma$ holds without exception. A difference $\Xiw_m-\Xiw_{m-1}$ exceeds
+$\sigma$ in \NUMwPlugCount{} of them. The values of the example are confirmed, and so is the
+identity for $\Xiw_3-\Xiw_2$ on rings of sets.\\
+\texttt{check\_\allowbreak words.py}, parts~8--10 & The numbers of Fig.~\ref{fig:tenstate} and of
+the running example in Section~\ref{sec:doors}. Lemma~\ref{lem:conductance} at equilibrium. The
+propagator with the Laplace variable $s$ (Sec.~\ref{sec:products}). & All are confirmed. In the ten-state example
+all words of up to seven labels have the rate of their reverse. The table of depth two of $Z_1$
+has the least eigenvalue $\NUMwTenMinEig$. At equilibrium the conductance of a set with two doors
+equals its passage rate. The propagator with the Laplace variable agrees with the Laplace
+transform of the duration computed from the generator. The mean duration of a visit is $\pi(Z)/\nu_Z$.\\
+\texttt{check\_lp\_\allowbreak dominates.py} & Theorem~\ref{thm:two}. The linear program is
+compared with the door bound. It is also compared with the best packing that uses the boundary
+terms of the apparent entropy production in place of the door costs. & \NUMlpCases{} random
+networks with three to seven sets. The linear program is never smaller. It is strictly larger in
+\NUMlpStrict, by at most \NUMlpGainPct\% of $\sigma$.\\
+\texttt{check\_path\_\allowbreak exact.py} & Theorem~\ref{thm:exact}(a), with the network of the
+proof built from the record alone. & \NUMpathCases{} path records with three to seven sets,
+\NUMpathNeg{} of them with $\Sdoor>0$. The network is connected and reproduces the record. Its
+entropy production equals $\Sdoor$.\\
+\texttt{check\_ring\_\allowbreak branches.py}, part~1 & The two forms of $\Fring$ in
+Proposition~\ref{prop:ring}. & \NUMringIdCases{} random rings with three to nine sets and both
+signs of the excess passage forces. The two forms are equal.\\
+\texttt{check\_ring\_\allowbreak branches.py}, part~2 & Theorem~\ref{thm:attain}, with the driven
+cycle with reversible branches. & \NUMringCases{} ring records with three to seven sets. The record
+is reproduced, and the network has one cycle. It has $\sigma=JA(\varepsilon)$ and
+$A(\varepsilon)\ge\Fring$, and $A(\varepsilon)/\Fring-1\le\NUMringGap$ at
+$\varepsilon=10^{-6}$.\\
+\texttt{check\_force\_\allowbreak general.py} & Proposition~\ref{prop:general}(i) and (ii). The
+chain $\sigma\ge\scirc\ge\max_\omega Q_\omega(J)\ge\Sone$ and Eq.~\eqref{eq:onestep-force}. &
+\NUMforceNets{} random networks with three to five sets. They give \NUMforceSets{} set tests,
+\NUMforceMulti{} of them with three or more doors, and \NUMforceTests{} network tests. No
+violation. The cycle statement is confirmed by enumeration on \NUMforceCycles{} boundaries of small
+networks.\\
+\end{longtable}}
+\end{wide}
+
+Two of the tests are sensitive to rounding errors. One network of the sample of
+Proposition~\ref{prop:general} has cycles but no cycle that winds around the coarse graph. All its
+net currents are therefore rounding errors, and in this test current patterns smaller than
+$10^{-9}$ of the total flux are treated as zero. The networks of Theorem~\ref{thm:attain} have
+fluxes that differ by many orders of magnitude when $\varepsilon$ is small. Their records are
+therefore computed directly from the constructed fluxes in multiple-precision arithmetic.
+
+The supremum in \eqref{eq:HZ} is searched numerically, and any value found is a valid bound. The
+bound is compared with a reference value, the true least heat of a set. This is the minimum of
+$\sum_ei_e^2/\ell_e$ over the patterns that are conserved at the microstates of the set and carry
+the observed net currents through its doors. It is computed with the microscopic conductances of
+the network that produced the record. For sets with three or more doors, $Q_Z$ recovers a median of
+\NUMforceTightPct\% of it. The value obtained when $\Theta_Z$ is replaced by its second-order
+expansion in $\gamma$, a circuit with the conductance $\tfrac12K^Z_{XY}$ between each pair of
+doors, recovers \NUMforceQuadPct\%. For whole networks, the largest $Q_\omega(J)$ over the packings tried has a
+median of \NUMforceTwoPct\% of the circulation part, against \NUMforceOnePct\% for the apparent
+entropy production.
+
+\paragraph{Reading by AI referees.} The note was read by AI referees. One of them re-derived the
+statements of Sections~\ref{sec:calculus} and~\ref{sec:depth} and tested them with its own code. It
+found no false statement and two missing hypotheses in Proposition~\ref{prop:series}, which are now
+stated. Other referees read the compiled note without access to anything else, read the prose
+sentence by sentence, and reviewed the layout and the figures.

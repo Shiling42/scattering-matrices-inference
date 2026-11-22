@@ -1,0 +1,76 @@
+% fig_plane (Sec. 6): the plane of records. Horizontal: resolution of the partition (2 sets ... single
+% microstates); vertical: length L of the record (L = 2, L = 3, ..., the whole label sequence). Each node is the
+% record of length L of a partition and carries S*^(L); the corner values 0 and sigma are the results of
+% Prop. "The two ends". One panel, no title.
+% Local styles: rec (node of the plane), up (ink, solid: cannot decrease), dn (grey, dashed: can decrease),
+% merge (blue: merging sets turns long fine words into short coarse words), dots.
+% The row L = 3 (scattering matrices) sits on a pale blue band.
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,
+  rec/.style={circle,draw=ink2,fill=white,line width=0.6pt,minimum size=0.50cm,inner sep=0pt,font=\footnotesize,text=ink},
+  up/.style={draw=ink0,line width=0.8pt,-{Stealth[length=4.4pt,width=3.6pt]}},
+  dn/.style={draw=muted,line width=0.8pt,dash pattern=on 2.4pt off 1.8pt,-{Stealth[length=4.4pt,width=3.6pt]}},
+  merge/.style={draw=pblue,line width=0.8pt,-{Stealth[length=5pt,width=4.2pt]}},
+  dots/.style={font=\footnotesize,text=muted,inner sep=0pt},
+  ]
+\def\vdotsat#1#2{\foreach \dy in {-0.11,0,0.11} \fill[muted] (#1,#2+\dy) circle[radius=0.55pt];}
+% column positions (real columns and ellipsis columns)
+\def\xa{0}\def\xb{2.15}\def\xc{4.55}\def\xd{6.95}\def\xe{8.85}\def\xf{10.75}
+% row positions
+\def\ya{1.00}\def\yb{2.45}\def\yc{3.75}\def\yd{5.0}
+\begin{scope}[shift={(4.55,0)}]
+% ------------------------------------------------------------- band: the row of the scattering matrices
+\fill[seq1!45,rounded corners=5pt] (\xa-0.45,\yb-0.36) rectangle (\xf+0.45,\yb+0.36);
+% ------------------------------------------------------------- nodes
+\foreach \y/\r in {\ya/a,\yb/b,\yd/d} {
+  \node[rec] (\r1) at (\xa,\y) {$0$};
+  \node[rec] (\r2) at (\xb,\y) {};
+  \node[dots] (\r3) at (\xc,\y) {$\cdots$};
+  \node[rec] (\r4) at (\xd,\y) {};
+  \node[dots] (\r5) at (\xe,\y) {$\cdots$};
+  \node[rec] (\r6) at (\xf,\y) {$\sigma$};}
+\foreach \x in {\xa,\xb,\xd,\xf} \vdotsat{\x}{\yc}
+% ------------------------------------------------------------- upward: a longer record cannot decrease the value
+\foreach \c/\x in {1/\xa,2/\xb,4/\xd,6/\xf} {
+  \draw[up] (a\c) -- (b\c);
+  \draw[up] (b\c) -- (\x,\yc-0.24);
+  \draw[up] (\x,\yc+0.24) -- (d\c);}
+% ------------------------------------------------------------- refinement along L = 2 and along the whole sequence
+\foreach \r in {a,d} {
+  \draw[up] (\r1) -- (\r2);
+  \draw[up] (\r2) -- ([xshift=-2pt]\r3.west);
+  \draw[up] ([xshift=2pt]\r3.east) -- (\r4);
+  \draw[up] (\r4) -- ([xshift=-2pt]\r5.west);
+  \draw[up] ([xshift=2pt]\r5.east) -- (\r6);}
+% ------------------------------------------------------------- refinement along L = 3: the value can drop
+\draw[dn] (b1) -- (b2);
+\draw[dn] (b2) -- ([xshift=-2pt]b3.west);
+\draw[dn] ([xshift=2pt]b3.east) -- (b4);
+\draw[dn] (b4) -- ([xshift=-2pt]b5.west);
+\draw[dn] ([xshift=2pt]b5.east) -- (b6);
+\node[font=\scriptsize,text=ink2,anchor=south,inner sep=0pt] at ({0.5*(\xd+\xe)},\yb+0.44) {can decrease};
+\node[font=\scriptsize,text=ink2,align=center,anchor=north,inner sep=0pt] at (\xc,\yb-0.48)
+  {maximum over all coarsenings:\\[-1pt]cannot decrease};
+% ------------------------------------------------------------- merging: long fine words become short coarse words
+\draw[merge,shorten >=1.5pt,shorten <=1.5pt] (d4) -- (b2);
+\node[font=\scriptsize,text=ink2,align=left,anchor=south west,inner sep=0pt] at (\xb+0.32,\yc+0.34)
+  {merging sets turns long\\[-1pt]words into short ones};
+% ------------------------------------------------------------- column labels and resolution axis
+\foreach \x/\t in {\xa/2 sets,\xb/3 sets,\xc/$\cdots$,\xd/$n$ sets,\xe/$\cdots$,\xf/{single\\[-1pt]microstates}}
+  \node[lbl,anchor=base,align=center,inner sep=0pt] at (\x,0.20) {\t};
+\draw[axisc,line width=0.6pt,-{Stealth[length=4.4pt,width=3.6pt]}] (\xa-0.45,-0.18) -- (\xf+0.55,-0.18);
+\node[lbl,anchor=north,inner sep=2pt] at ({0.5*(\xa+\xf)},-0.22) {resolution of the partition};
+\end{scope}
+% ------------------------------------------------------------- row labels and length axis
+\node[lbl,anchor=east,align=right,inner sep=0pt] at (3.95,\ya) {words of two labels\\[-1pt]($L=2$)};
+\node[lbl,anchor=east,align=right,inner sep=0pt] at (3.95,\yb)
+  {words of three labels,\\[-1pt]the scattering matrices\\[-1pt]($L=3$)};
+\node[lbl,anchor=east,align=right,inner sep=0pt] at (3.95,\yd) {the whole\\[-1pt]label sequence};
+\vdotsat{3.05}{\yc}
+\draw[axisc,line width=0.6pt,-{Stealth[length=4.4pt,width=3.6pt]}] (0.42,\ya-0.3) -- (0.42,\yd+0.35);
+\node[lbl,rotate=90,anchor=south,inner sep=2pt] at (0.38,{0.5*(\ya+\yd)}) {length $L$ of the record};
+% ------------------------------------------------------------- key
+\draw[up] (0.80,0.30) -- (1.30,0.30);
+\node[font=\scriptsize,text=ink,anchor=west,inner sep=0pt] at (1.43,0.30) {cannot decrease};
+\draw[dn] (0.80,-0.05) -- (1.30,-0.05);
+\node[font=\scriptsize,text=ink,anchor=west,inner sep=0pt] at (1.43,-0.05) {can decrease};
+\end{tikzpicture}%

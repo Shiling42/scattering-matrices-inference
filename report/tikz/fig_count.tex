@@ -1,0 +1,68 @@
+% fig_count: the irreversibility of words (Sec. 8.3, Proposition "Irreversibility of words").
+% Left: the label sequence A B C A B A C B A as chips; four successive words of m = 3 labels (brackets); the
+%   highlighted jump A -> B (ink arrow, pale band) lies in the two ink brackets, the other two are muted.
+% Middle: one cycle of six microstates drawn as chips A B C A B C clockwise from the top: it winds twice around
+%   the three sets.  Thin edges carry the fluxes 2 | 1, thick edges 5 | 4 (clockwise | anticlockwise; numbers in
+%   the caption); ink mid-edge heads give the sense of the net current; a key names the two widths.
+% Right: Xi_m/(m-1) (ink, solid, filled marks; a lower bound) and Xi_m - Xi_{m-1} (orange, dashed, open marks;
+%   exceeds sigma at odd m), in units of sigma, against m = 2..9.
+% Local styles: lchip (chip with a bold letter), wbr (bracket of a word), fedge (edge with an ink mid-edge head).
+\begin{tikzpicture}[x=1cm,y=1cm,line cap=round,line join=round,font=\footnotesize,
+  lchip/.style={chip=#1,font=\small\sffamily},
+  wbr/.style={line width=0.7pt,line cap=butt},
+  fedge/.style={draw=muted,postaction={decorate},decoration={markings,
+     mark=at position 0.56 with {\arrow[ink0]{Stealth[length=5pt,width=4.6pt]}}}},
+  ttl/.style={plabel,anchor=north west,inner sep=0pt,align=left},
+  ]
+\def\tTop{4.78}% top of the panel titles
+% ================================================================= left: words overlap
+\node[ttl] at (0,\tTop) {Every jump lies in $m-1$\\successive words};
+\def\dx{0.555}\def\ys{0.80}\def\gap{0.26}
+\foreach \l/\s [count=\k] in {A/X,B/Y,C/Z,A/X,B/Y,A/X,C/Z,B/Y,A/X}
+  {\pgfmathsetmacro\xk{0.21+\dx*(\k-1)+(\k>4)*\gap}
+   \node[lchip=\s] (s\k) at (\xk,\ys) {\l};}
+% the highlighted jump, with a pale band up through the words that contain it
+\begin{scope}[on background layer]
+  \fill[gridc!70] ([xshift=1.2pt]s4.east |- 0,\ys-0.21) rectangle ([xshift=-1.2pt]s5.west |- 0,2.72);
+\end{scope}
+\draw[ink0,line width=1.1pt,-{Stealth[length=4.4pt,width=4pt]}] ([xshift=1.4pt]s4.east) -- ([xshift=-1.4pt]s5.west);
+% four successive words of three labels; the middle two contain the jump
+\foreach \a/\b/\y/\c in {2/4/1.40/muted,3/5/1.98/ink0,4/6/2.56/ink0,5/7/3.14/muted}
+  \draw[wbr,\c] ([xshift=1pt]s\a.west |- 0,\y-0.12) -- ([xshift=1pt]s\a.west |- 0,\y)
+     -- ([xshift=-1pt]s\b.east |- 0,\y) -- ([xshift=-1pt]s\b.east |- 0,\y-0.12);
+\node[font=\scriptsize,text=ink2,anchor=base west,inner sep=0pt] at (0,3.08) {words of $m=3$ labels};
+% ================================================================= middle: the example
+\def\xm{8.05}\def\ym{2.02}\def\R{1.32}
+\node[ttl] at (5.75,\tTop) {A cycle that winds twice\\around three sets};
+\foreach \k/\l/\s [evaluate=\k as \a using 90-60*\k+60] in {1/A/X,2/B/Y,3/C/Z,4/A/X,5/B/Y,6/C/Z}
+  \coordinate (h\k) at ($(\xm,\ym)+(\a:\R)$);
+\foreach \k/\n in {1/2,2/3,3/4,4/5,5/6,6/1}
+  {\ifodd\k \path[fedge,line width=0.6pt] (h\k) -- (h\n); \else \path[fedge,line width=2.0pt] (h\k) -- (h\n);\fi}
+\foreach \k/\l/\s in {1/A/X,2/B/Y,3/C/Z,4/A/X,5/B/Y,6/C/Z}
+  \node[lchip=\s] at (h\k) {\l};
+% key of the two widths
+\def\yk{0.12}
+\draw[muted,line width=2.0pt,line cap=butt] (6.55,\yk) -- ++(0.40,0);
+\node[font=\scriptsize,text=ink2,anchor=west,inner sep=0pt] at (7.03,\yk) {larger flux};
+\draw[muted,line width=0.6pt,line cap=butt] (8.35,\yk) -- ++(0.40,0);
+\node[font=\scriptsize,text=ink2,anchor=west,inner sep=0pt] at (8.83,\yk) {smaller flux};
+% ================================================================= right: the two estimates
+\node[ttl] at (11.15,\tTop) {Only $\Xi_m/(m-1)$\\never exceeds $\sigma$};
+\begin{axis}[report,at={(11.55cm,0.62cm)},anchor=south west,scale only axis,width=4.55cm,height=2.40cm,
+  xmin=1.6,xmax=9.4,ymin=0.62,ymax=1.36,
+  xtick={2,...,9},xticklabels={2,,,5,,,,9},
+  ytick={1},yticklabels={$\sigma$},
+  every y tick label/.append style={font=\scriptsize,text=ink},
+  xlabel={word length $m$},xlabel style={inner sep=1pt,yshift=2pt},
+  legend style={at={(0.0,1.04)},anchor=south west,row sep=-1pt,inner sep=0pt,font=\scriptsize},
+  legend image post style={xscale=0.8},
+  ]
+\draw[ink2,line width=0.4pt] (axis cs:1.6,1) -- (axis cs:9.4,1);
+\addplot[ink0,line width=0.9pt,mark=*,mark size=1.5pt] coordinates
+  {(2,0.7344) (3,1.0) (4,0.9436) (5,1.0) (6,0.9776) (7,1.0) (8,0.9891) (9,1.0)};
+\addplot[porange,line width=0.9pt,densely dashed,mark=square*,mark size=1.4pt,
+  mark options={solid,fill=white,line width=0.7pt}] coordinates
+  {(3,1.2656) (4,0.8308) (5,1.1692) (6,0.8878) (7,1.1122) (8,0.9238) (9,1.0762)};
+\legend{{$\Xi_m/(m-1)$: a lower bound on $\sigma$},{$\Xi_m-\Xi_{m-1}$: can exceed $\sigma$}}
+\end{axis}
+\end{tikzpicture}%

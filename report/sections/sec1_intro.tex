@@ -1,0 +1,69 @@
+\section{Dissipation inferred from the order of visits}\label{sec:intro}
+
+\begin{lead}
+A system out of equilibrium dissipates, and forces drive currents through it. Thermodynamic
+inference asks how much of this dissipation, and of these forces, can be inferred from a partial
+observation of the dynamics \cite{Seifert2019,Seifert2026}. For a Markov jump process the standard
+partial observation is a coarse-graining. The microstates are grouped into sets, and an observer
+reads only the label of the set that the system occupies. Many hidden networks reproduce the
+statistics of these labels, and each of them is compatible with the observation. What can be
+inferred from a statistic is therefore a lower bound: the least entropy production among all
+networks that reproduce it, and the least value of their largest cycle affinity
+\cite{Skinner2021PNAS}.
+\end{lead}
+
+The known bounds differ in the statistics that they use. The jump rates between the sets give
+the apparent entropy production of the coarse Markov chain \cite{Esposito2012}. It is an explicit
+bound, and it vanishes when the net currents between the sets vanish. The rates of pairs of
+successive jumps give the bounds of Skinner and Dunkel \cite{Skinner2021PNAS}, which are stronger
+and were evaluated by numerical optimization. Waiting-time distributions
+\cite{Skinner2021PRL,vanderMeer2022,Harunari2022} and the fluctuations of counted currents
+\cite{Barato2015thermodynamic,Gingrich2016} use other information, the durations of the visits and
+the variances of counts (Sec.~\ref{sec:others}). This note uses neither. It treats the order in
+which the sets are visited, which is what remains when all durations are discarded. The order of
+the labels and the entropy production are both functions of the stationary fluxes alone, whereas
+the durations also depend on the occupation of the microstates (Sec.~\ref{sec:tables}).
+
+The order of the labels can be treated as scattering data. A visit to a set $Z$ comes from a
+neighbouring set $X$, moves among the hidden microstates of $Z$, and leaves to a neighbouring set
+$Y$. The observer records only the word $\lw{XZY}$. Seen from $Z$, each neighbouring set is a
+\defn{door}. The rates of the words $\lw{XZY}$, for all pairs of doors, form a matrix with the
+door of entry as row and the door of exit as column (Fig.~\ref{fig:visit}). We call it the
+\defn{scattering matrix} of the set. A row of this matrix, divided by the rate of the entries
+through its door, is the probability distribution of the door of exit. Its entries are the
+reflection and transmission probabilities of a classical scatterer. The diagonal of the matrix
+holds the \defn{returns} through the door of entry, and its other entries are the \defn{passages}
+to another door. Time reversal transposes the matrix.
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_visit}
+\caption{The visits to a set form its scattering matrix. Left: a visit to $Z$ enters through the
+door $X$ and leaves through the door $Y$, which is the word $\lw{XZY}$. Behind every door lies a
+bundle of edges, and the hidden path between entry and exit is not recorded. Middle: the scattering matrix
+holds the rate of every such word, with the door of entry as row and the door of exit as column.
+Returns lie on the diagonal and passages off it, and time reversal transposes the matrix. Right:
+the three ways in which a scattering matrix can differ from that of a set at equilibrium
+(Sec.~\ref{sec:equilibrium}). Each of them implies dissipation.}
+\label{fig:visit}
+\end{wide}
+\end{figure}
+
+A single microstate has no memory. Its next jump does not depend on how it was entered, so every
+visitor leaves with the same probabilities, whatever the door of entry. A set of several
+microstates can remember the door, because visitors from different doors land at different
+microstates. The jumps inside a set can be removed without changing the label sequence. The
+scattering matrix of the set is then a mixture of memoryless ones (Sec.~\ref{sec:relays}). The
+cheapest such mixture gives the least dissipation compatible with the matrix. A set at equilibrium has a symmetric matrix whose returns are frequent enough for its
+passages (Sec.~\ref{sec:equilibrium}).
+
+Neighbouring sets share a boundary, the bundle of edges between them. The scattering matrices of
+both sets constrain these edges, and adding the two bounds would count the same edges twice.
+Each boundary is therefore counted once, in the bounds on the entropy production and in the bound
+on the force that drives a current around a ring of sets (Secs.~\ref{sec:boundaries}
+and~\ref{sec:forces}). Words of more than three labels describe scatterers composed in series
+(Sec.~\ref{sec:calculus}) and finer descriptions of one visit (Sec.~\ref{sec:depth}). Table~\ref{tab:scheme} collects these results in
+pictograms, and together they are called the scheme below.
+
+\input{sections/panel_results}

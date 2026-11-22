@@ -1,0 +1,43 @@
+1. Random 2x2 matrices (log-normal entries, 200000 matrices)
+   inside the circle: 99953, outside: 100047
+   max |two forms of D_Z^2| / K^2                        = 1.1e-15
+   max |nu^2 kappa/K^2 - (x^2+y^2-1)/4|                   = 1.8e-12
+   max |D_Z/K^Z - (sqrt(1-y^2) inside, |x| outside)|      = 7.2e-15
+   lanes: max |Psi(D,K^Z) - Psi(D,K_XZ) - Psi(D,K_ZY)|/K = 5.0e-11
+   violations: inside with kappa>=0: 0, inside with D<=|J|: 0, outside with kappa<0: 0, outside with D!=|J|: 0
+   rank-one matrices (one microstate): max |x^2+y^2-1|, |kappa| = 7.8e-16
+   matrices on the circle: max |kappa_Z| = 2.9e-17  (circle = rank one, both directions)
+   zero-cost grid points: 201, all on x = 0, y >= 1: True
+
+2. Visit cost by direct minimisation over mixtures of two relays (note 13, Eq. (vcost)), 12 random matrices
+   pockets x=-0.460 y=0.948  closed form 1.311498  minimum 1.311498
+   pockets x=+0.121 y=3.686  closed form 0.050139  minimum 0.050139
+   pockets x=-0.139 y=4.235  closed form 0.024308  minimum 0.024308
+   lanes   x=+0.566 y=0.265  closed form 23.499561  minimum 23.499561  relay passage currents -1.2116, +4.6484; (J-D)/2=-1.2116, (J+D)/2=+4.6484
+   lanes   x=+0.404 y=0.284  closed form 21.101902  minimum 21.101902  relay passage currents -1.5798, +3.8843; (J-D)/2=-1.5798, (J+D)/2=+3.8843
+   lanes   x=+0.350 y=0.571  closed form 7.575892  minimum 7.575892  relay passage currents -0.9364, +2.3276; (J-D)/2=-0.9364, (J+D)/2=+2.3276
+   lanes   x=+0.337 y=0.383  closed form 13.329312  minimum 13.329312  relay passage currents -1.3111, +2.8191; (J-D)/2=-1.3111, (J+D)/2=+2.8191
+   pockets x=+0.823 y=0.751  closed form 2.917628  minimum 2.917628
+   pockets x=+0.142 y=1.001  closed form 0.051940  minimum 0.051940
+   lanes   x=+0.743 y=0.223  closed form 22.945591  minimum 22.945591  relay passage currents -0.6267, +4.6389; (J-D)/2=-0.6267, (J+D)/2=+4.6389
+   pockets x=+0.097 y=1.023  closed form 0.036857  minimum 0.036857
+   pockets x=+0.271 y=5.467  closed form 0.109281  minimum 0.109281
+   max |closed form - minimum| / K^Z = 1.6e-13
+
+3. Points marked in the diagram (matrices from visits.record of note 13's code, Eq. (table-formula))
+   1 microstate(s) in series, ratio 2 N^Z = [[0.6667, 1.3333], [0.3333, 0.6667]]
+                                      x = 0.6000, y = 0.8000, x^2+y^2 = 1.0000, kappa_Z = +0.0000, D_Z/K^Z = 0.6000, E/K^Z = 0.8318
+   2 microstate(s) in series, ratio 2 N^Z = [[0.8571, 1.1429], [0.1429, 0.8571]]
+                                      x = 0.7778, y = 1.3333, x^2+y^2 = 2.3827, kappa_Z = +0.0635, D_Z/K^Z = 0.7778, E/K^Z = 1.6173
+   3 microstate(s) in series, ratio 2 N^Z = [[0.9333, 1.0667], [0.0667, 0.9333]]
+                                      x = 0.8824, y = 1.6471, x^2+y^2 = 3.4913, kappa_Z = +0.0889, D_Z/K^Z = 0.8824, E/K^Z = 2.4464
+   running example P2: doors per set [1, 1]
+   running example P3: doors per set [2, 2, 2]
+   running example P4: doors per set [3, 3, 3, 3]
+   running example P6: doors per set [3, 3, 3, 3, 3, 3]
+   running example, P3 (each position) N^Z = [[1.6087, 3.3913], [1.3913, 1.6087]]
+                                      x = 0.4182, y = 0.6727, x^2+y^2 = 0.6274, kappa_Z = -0.0333, D_Z/K^Z = 0.7399, E/K^Z = 1.4061
+   equilibrium: 2 states, inner flux 2 N^Z = [[0.6000, 0.4000], [0.4000, 0.6000]]
+                                      x = -0.0000, y = 1.5000, x^2+y^2 = 2.2500, kappa_Z = +0.0500, D_Z/K^Z = 0.0000, E/K^Z = 0.0000
+
+Relation to note 12: k = K^Z, r_A = n_XZX, r_B = n_YZY, D (note 12) = D_Z (note 13), local cost E = visit cost E(N^Z); identical formulas, checked above.

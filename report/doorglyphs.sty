@@ -1,0 +1,351 @@
+% doorglyphs.sty -- a pictogram language for the words of a coarse-grained Markov chain.
+%
+% Version 5.1 of 14 November 2026.  Written for the note "Scattering matrices of coarse-grained sets"; it grew
+% out of visitglyphs.sty v1.1 of the report "Thermodynamic inference from visits" (12 November 2026) and keeps
+% the names of its glyphs.  Every glyph is produced by one generator from an alphabet of nodes, a word and a
+% mark, so that new pictograms are composed and not drawn by hand.  The manual is doorglyphs-manual.pdf.
+% 5.0: a region shows the sets it is made of (node W), a cut (\vgcut), a set with any number of doors (\vghub).
+% 5.1: the five pictograms that are drawn by hand next to a free end (\vgheatset, \vgkappa, \vgpocket,
+%      \vgrelay, \vgroute) follow the layout of the generator; they had kept the coordinates of an older
+%      layout.  No other pictogram changed, and no pictogram changed its size.
+%
+% ALPHABET
+%   nodes   s  set (square)                      S  the same, filled:   its visit rate
+%           m  microstate (dot)                  M  the same, enlarged: its visit rate
+%           W  a set made of two merged sets (wide square)
+%           x  a free end: the neighbouring set on that side, not drawn.  An arrow that enters a square
+%              from the left comes through the door on the left; no further symbol is needed for a door.
+%   word    a path through consecutive nodes, drawn as one arrow; it stands for the rate of the ordered
+%           event.  Colour: blue = jump between two adjacent nodes, purple = the word returns to where it
+%           started, vermilion = it passes on.
+%   marks   w  the word itself (arrow with one head)
+%           t  traffic        = word + reversed word          (arrow with two heads)
+%           c  net current    = word - reversed word          (arrow with a double shaft, navy)
+%           f  force          = ln(word / reversed word)      (battery)
+%           r  conductance    = net current / force           (resistor)
+%           h  irreversibility = net current x force          (the word drawn as a grey wavy line;
+%                                                              on an edge: its entropy production)
+%           d  demand                                          (orange bar; defined for a door or a boundary)
+%
+% GENERATOR
+%   \vgdiag[scale]{nodes}{mark}{path}     e.g.  \vgdiag{x,s,x}{w}{1,3}       passage through a set
+%                                               \vgdiag{x,s}{w}{1,2,1}       return (path = start, turns, end)
+%                                               \vgdiag{x,s,s,x}{w}{1,3,2,4} a word with one bounce
+%                                               \vgdiag{m,m}{f}{1,2}         force of an edge
+%                                               \vgdiag{x,m,m,x}{c}{1,4}     net current through two microstates
+%   \vgcanvas[scale]{nodes}{TikZ code}    free drawing on the same canvas; \vgW{mark}{path} adds a word.
+%   \vgcut[scale]{nodes}{mark}{path}{pos} the same word with a cut: a dashed line through node pos, or between
+%                                         two nodes if pos is a half-integer (2.5 = between nodes 2 and 3).
+%   \vghub[scale]{d}{a}{b}{mark}          a set with d doors and the word that enters through door a and
+%                                         leaves through door b (a = b: a return); marks w, t, c.
+%                                         Doors 1, 2, 3, 4 = left, right, top, bottom; d >= 5: evenly spaced.
+%   Layout (unit: em): nodes from left to right at height 0.4; gaps between borders 0.5 (0.75 between two
+%   microstates, 0.67 next to a free end).  Hence  x,s : free end at 0, square from 0.67 to 1.27;
+%   x,s,x : 0, square 0.67..1.27, 1.94;   s,s : squares 0..0.6 and 1.1..1.7;   m,m : dots at 0.09 and 1.02.
+%   Every glyph takes an optional scale; the default is \vgscale (set it with \renewcommand).
+%
+% NAMED GLYPHS
+%   edge            \vgedge \vgetraffic \vgecurrent \vgeforce \vgecond (= \vgG) \vgeheat
+%   boundary        \vgbtraffic \vgbcurrent \vgbforce \vgbcond \vgbheat \vgbdemand (= \vgshared)
+%   door of a set   \vgin \vgout \vgtraffic \vgcurrent \vgdforce \vgdemand        (door on the left)
+%                   \vginR \vgoutR \vgtrafficR \vgcurrentR \vgdforceR \vgdemandR  (door on the right)
+%   visits          \vgset \vgvisit \vgreturn \vgreturnR \vgpassage \vgback \vgcross \vgpcurrent \vgpforce \vgpcond
+%                   \vgkappa (the part of the return that does not factorize) \vgheatset (edges that touch the set)
+%   inside a set    \vgrelay (= \vgstate) \vgmix \vgpocket \vglanes
+%   whole network   \vgheat \vgcirc \vgroute
+%   coarse graphs   \vgtwosets \vgpath \vgring \vgsingles
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{doorglyphs}[2026/11/14 v5.1 a pictogram language for words of a coarse-grained Markov chain]
+\RequirePackage{tikz}
+\RequirePackage{graphicx}
+\usetikzlibrary{arrows.meta,calc,decorations.pathmorphing}
+
+\providecolor{gDirect}{HTML}{0072B2}
+\providecolor{gCross}{HTML}{D55E00}
+\providecolor{gReturn}{HTML}{CC79A7}
+\providecolor{gCirc}{HTML}{14213D}
+\providecolor{gDemand}{HTML}{E69F00}
+\providecolor{gHeat}{HTML}{5B6270}
+\providecolor{gFaint}{HTML}{C3C8D0}
+\providecolor{gFrame}{HTML}{7A8290}
+
+\newcommand\vgscale{1.3}
+
+\tikzset{
+  vglyph/.style={x=1em,y=1em,line cap=round,line join=round,>={Stealth[length=0.24em,width=0.24em]}},
+  vg faint/.style={draw=gFaint,line width=0.05em},
+  vg frame/.style={draw=gFrame,line width=0.055em},
+  vg net/.style={draw=gCirc,line width=0.05em,double=white,double distance=0.075em,line cap=butt,
+    -{Implies[length=0.17em,width=0.34em]}},
+}
+\makeatletter
+\newcommand\vg@box[2]{\ensuremath{\vcenter{\hbox{\scalebox{#1}{#2}}}}}
+\newcount\vg@n \newcount\vg@m \newcount\vg@j \newcount\vg@jj
+
+% ================================================================ nodes
+% for every node type: half-width (hw), microstate or not (mi), free end or not (fe), and how far the end
+% of a word stays from the border of the node (en; negative = the arrow ends inside the node)
+\@namedef{vg@hw@x}{0}\@namedef{vg@hw@s}{0.3}\@namedef{vg@hw@S}{0.3}\@namedef{vg@hw@W}{0.85}
+\@namedef{vg@hw@m}{0.09}\@namedef{vg@hw@M}{0.135}
+\@namedef{vg@mi@x}{0}\@namedef{vg@mi@s}{0}\@namedef{vg@mi@S}{0}\@namedef{vg@mi@W}{0}\@namedef{vg@mi@m}{1}\@namedef{vg@mi@M}{1}
+\@namedef{vg@fe@x}{1}\@namedef{vg@fe@s}{0}\@namedef{vg@fe@S}{0}\@namedef{vg@fe@W}{0}\@namedef{vg@fe@m}{0}\@namedef{vg@fe@M}{0}
+\@namedef{vg@en@x}{0}\@namedef{vg@en@s}{-0.11}\@namedef{vg@en@S}{-0.11}\@namedef{vg@en@W}{-0.11}
+\@namedef{vg@en@m}{0.03}\@namedef{vg@en@M}{0.03}
+\@namedef{vg@node@x}#1{}
+\@namedef{vg@node@s}#1{\draw[vg frame,fill=white,rounded corners=0.08em] (#1-0.3,0.1) rectangle (#1+0.3,0.7);}
+\@namedef{vg@node@S}#1{\draw[vg frame,draw=gCirc,fill=gCirc,rounded corners=0.08em] (#1-0.3,0.1) rectangle (#1+0.3,0.7);}
+\@namedef{vg@node@W}#1{\draw[vg frame,fill=white,rounded corners=0.08em] (#1-0.85,0.1) rectangle (#1+0.85,0.7);
+  \draw[vg faint,rounded corners=0.05em] (#1-0.72,0.19) rectangle (#1-0.1,0.61) (#1+0.1,0.19) rectangle (#1+0.72,0.61);}
+\@namedef{vg@node@m}#1{\fill[gCirc] (#1,0.4) circle[radius=0.09];}
+\@namedef{vg@node@M}#1{\fill[gCirc] (#1,0.4) circle[radius=0.135];}
+% layout: node k gets its centre \vg@x@k, its half-width \vg@w@k and its type \vg@t@k
+\newcommand\vg@layout[1]{%
+  \global\vg@n=0 \gdef\vg@xlast{0}\gdef\vg@wlast{0}\gdef\vg@mlast{0}\gdef\vg@flast{0}%
+  \foreach \vg@t in {#1}{%
+    \global\advance\vg@n by 1
+    \edef\vg@ww{\csname vg@hw@\vg@t\endcsname}\edef\vg@mm{\csname vg@mi@\vg@t\endcsname}%
+    \edef\vg@ff{\csname vg@fe@\vg@t\endcsname}%
+    \ifnum\vg@n=1 \pgfmathsetmacro\vg@xx{\vg@ww}%
+    \else \pgfmathsetmacro\vg@xx{\vg@xlast+\vg@wlast+0.5+0.25*\vg@mlast*\vg@mm+0.17*max(\vg@flast,\vg@ff)+\vg@ww}\fi
+    \expandafter\xdef\csname vg@x@\the\vg@n\endcsname{\vg@xx}%
+    \expandafter\xdef\csname vg@w@\the\vg@n\endcsname{\vg@ww}%
+    \expandafter\xdef\csname vg@t@\the\vg@n\endcsname{\vg@t}%
+    \xdef\vg@xlast{\vg@xx}\xdef\vg@wlast{\vg@ww}\xdef\vg@mlast{\vg@mm}\xdef\vg@flast{\vg@ff}}}
+\newcommand\vg@drawnodes{%
+  \vg@j=1
+  \loop\ifnum\vg@j<\vg@n
+    \vg@jj=\vg@j \advance\vg@jj by 1
+    \edef\vg@fa{\@nameuse{vg@fe@\@nameuse{vg@t@\the\vg@j}}}\edef\vg@fb{\@nameuse{vg@fe@\@nameuse{vg@t@\the\vg@jj}}}%
+    \ifnum\numexpr\vg@fa+\vg@fb\relax=0
+      \draw[vg faint] (\@nameuse{vg@x@\the\vg@j}+\@nameuse{vg@w@\the\vg@j},0.4) -- (\@nameuse{vg@x@\the\vg@jj}-\@nameuse{vg@w@\the\vg@jj},0.4);
+    \fi
+    \advance\vg@j by 1
+  \repeat
+  \vg@j=0
+  \loop\ifnum\vg@j<\vg@n
+    \advance\vg@j by 1
+    \edef\vg@tt{\@nameuse{vg@t@\the\vg@j}}\edef\vg@xx{\@nameuse{vg@x@\the\vg@j}}%
+    \@nameuse{vg@node@\vg@tt}{\vg@xx}%
+  \repeat}
+
+% ================================================================ words
+% a path is given by its first node, the nodes at which it turns round, and its last node
+\newcommand\vg@readpath[1]{%
+  \global\vg@m=0
+  \foreach \vg@p in {#1}{\global\advance\vg@m by 1 \expandafter\xdef\csname vg@p@\the\vg@m\endcsname{\vg@p}}}
+\newcommand\vg@buildpath{%
+  \pgfmathtruncatemacro\vg@L{\the\vg@m-1}%
+  \pgfmathsetmacro\vg@dl{min(0.2,0.44/max(\vg@L-1,1))}%
+  \pgfmathsetmacro\vg@lw{ifthenelse(\vg@L>3,0.045,ifthenelse(\vg@L>2,0.06,0.09))}%
+  \pgfmathsetmacro\vg@rad{\vg@dl/2}%
+  \pgfmathsetmacro\vg@y{0.4+\vg@dl*(\vg@L-1)/2}%
+  \edef\vg@pa{\@nameuse{vg@p@1}}\edef\vg@pb{\@nameuse{vg@p@2}}%
+  \pgfmathsetmacro\vg@d{ifthenelse(\vg@pb>\vg@pa,1,-1)}%
+  \pgfmathsetmacro\vg@xsb{\@nameuse{vg@x@\vg@pa}+\vg@d*\@nameuse{vg@w@\vg@pa}}%
+  \pgfmathsetmacro\vg@xs{\vg@xsb+\vg@d*\@nameuse{vg@en@\@nameuse{vg@t@\vg@pa}}}%
+  \xdef\vg@path{(\vg@xs,\vg@y)}%
+  \vg@j=2
+  \loop\ifnum\vg@j<\vg@m
+    \edef\vg@pq{\@nameuse{vg@p@\the\vg@j}}%
+    \vg@jj=\vg@j \advance\vg@jj by -1
+    \edef\vg@pprev{\@nameuse{vg@p@\the\vg@jj}}%
+    \pgfmathsetmacro\vg@d{ifthenelse(\vg@pq>\vg@pprev,1,-1)}%
+    \pgfmathsetmacro\vg@ea{ifthenelse(\vg@d>0,-90,270)}%
+    \xdef\vg@path{\vg@path -- (\@nameuse{vg@x@\vg@pq},\vg@y) arc[start angle=90,end angle=\vg@ea,radius=\vg@rad]}%
+    \pgfmathsetmacro\vg@y{\vg@y-\vg@dl}%
+    \advance\vg@j by 1
+  \repeat
+  \edef\vg@pq{\@nameuse{vg@p@\the\vg@m}}%
+  \vg@jj=\vg@m \advance\vg@jj by -1
+  \edef\vg@pprev{\@nameuse{vg@p@\the\vg@jj}}%
+  \pgfmathsetmacro\vg@d{ifthenelse(\vg@pq>\vg@pprev,1,-1)}%
+  \pgfmathsetmacro\vg@xeb{\@nameuse{vg@x@\vg@pq}-\vg@d*\@nameuse{vg@w@\vg@pq}}%
+  \pgfmathsetmacro\vg@xe{\vg@xeb-\vg@d*\@nameuse{vg@en@\@nameuse{vg@t@\vg@pq}}}%
+  \xdef\vg@path{\vg@path -- (\vg@xe,\vg@y)}%
+  % left end, right end and middle of a straight word (used by the marks f, r, h, d)
+  \pgfmathsetmacro\vg@xl{min(\vg@xsb,\vg@xeb)}\pgfmathsetmacro\vg@xr{max(\vg@xsb,\vg@xeb)}%
+  \pgfmathsetmacro\vg@xm{(\vg@xsb+\vg@xeb)/2}%
+  % position of a battery or a resistor: the centre of the word, unless a microstate sits there;
+  % then the middle of the first gap of the word
+  \xdef\vg@xbl{\vg@xl}\xdef\vg@xbr{\vg@xr}%
+  \vg@j=0
+  \loop\ifnum\vg@j<\vg@n
+    \advance\vg@j by 1
+    \pgfmathtruncatemacro\vg@hit{ifthenelse(\@nameuse{vg@mi@\@nameuse{vg@t@\the\vg@j}}==1 && abs(\@nameuse{vg@x@\the\vg@j}-\vg@xm)<0.2,1,0)}%
+    \ifnum\vg@hit=1
+      \pgfmathsetmacro\vg@tmp{\@nameuse{vg@x@\the\vg@j}-\@nameuse{vg@w@\the\vg@j}}%
+      \xdef\vg@xbr{\vg@tmp}%
+    \fi
+  \repeat
+  % colour of the word
+  \pgfmathtruncatemacro\vg@isjump{ifthenelse(\the\vg@m==2 && abs(\vg@pa-\vg@pb)==1,1,0)}%
+  \pgfmathtruncatemacro\vg@isret{ifthenelse(\vg@pa==\vg@pq,1,0)}%
+  \ifnum\vg@isjump=1 \def\vg@col{gDirect}\else\ifnum\vg@isret=1 \def\vg@col{gReturn}\else\def\vg@col{gCross}\fi\fi}
+\newcommand\vg@wavy[2]{% a wavy line at height 0.4 from x = #1 to x = #2, with a whole number of periods
+  \pgfmathsetmacro\vg@wl{#2-(#1)}%
+  \pgfmathsetmacro\vg@wn{max(1,round(\vg@wl/0.3))}%
+  \draw[gHeat,line width=0.08em,line cap=round] plot[domain=0:1,samples=41,smooth,variable=\vg@u]
+    ({#1+\vg@wl*\vg@u},{0.4+0.11*sin(360*\vg@wn*\vg@u)});}
+\newcommand\vg@battery[4]{% x-left, x-right, y, colour of the leads
+  \pgfmathsetmacro\vg@bm{(#1+#2)/2}
+  \draw[#4,line width=0.06em] (#1,#3) -- (\vg@bm-0.055,#3) (\vg@bm+0.055,#3) -- (#2,#3);
+  \draw[gCirc,line width=0.06em,line cap=butt] (\vg@bm-0.055,#3-0.19) -- (\vg@bm-0.055,#3+0.19);
+  \draw[gCirc,line width=0.12em,line cap=butt] (\vg@bm+0.055,#3-0.1) -- (\vg@bm+0.055,#3+0.1);}
+\newcommand\vg@resistor[4]{% x-left, x-right, y, colour of the leads
+  \pgfmathsetmacro\vg@bm{(#1+#2)/2}
+  \draw[#4,line width=0.06em] (#1,#3) -- (\vg@bm-0.18,#3) (\vg@bm+0.18,#3) -- (#2,#3);
+  \draw[gCirc,line width=0.045em,line cap=butt,line join=miter]
+    (\vg@bm-0.18,#3) -- ++(0.03,0.11) -- ++(0.06,-0.22) -- ++(0.06,0.22) -- ++(0.06,-0.22) -- ++(0.06,0.22) -- ++(0.06,-0.22) -- ++(0.03,0.11);}
+% the marks
+\@namedef{vg@mark@w}{\edef\vg@do{\noexpand\draw[\vg@col,line width=\vg@lw em,->] \vg@path;}\vg@do}
+\@namedef{vg@mark@t}{\edef\vg@do{\noexpand\draw[\vg@col,line width=\vg@lw em,<->] \vg@path;}\vg@do}
+\@namedef{vg@mark@c}{\edef\vg@do{\noexpand\draw[vg net] \vg@path;}\vg@do}
+\@namedef{vg@mark@f}{\draw[\vg@col,line width=0.06em] (\vg@xbr,0.4) -- (\vg@xr,0.4);\vg@battery{\vg@xbl}{\vg@xbr}{0.4}{\vg@col}}
+\@namedef{vg@mark@r}{\draw[\vg@col,line width=0.06em] (\vg@xbr,0.4) -- (\vg@xr,0.4);\vg@resistor{\vg@xbl}{\vg@xbr}{0.4}{\vg@col}}
+\@namedef{vg@mark@h}{\vg@wavy{\vg@xl}{\vg@xr}}
+\@namedef{vg@mark@d}{\draw[gDemand,line width=0.2em,line cap=butt] (\vg@xl,0.4) -- (\vg@xr,0.4);}
+% one word on the current canvas: \vgW{mark}{path}
+\newcommand\vg@redrawmicro{%
+  \vg@j=0
+  \loop\ifnum\vg@j<\vg@n
+    \advance\vg@j by 1
+    \edef\vg@tt{\@nameuse{vg@t@\the\vg@j}}%
+    \ifnum\@nameuse{vg@mi@\vg@tt}=1 \@nameuse{vg@node@\vg@tt}{\@nameuse{vg@x@\the\vg@j}}\fi
+  \repeat}
+\newcommand\vgW[2]{\vg@readpath{#2}\vg@buildpath\@nameuse{vg@mark@#1}\vg@redrawmicro}
+
+% ================================================================ generator
+\newcommand\vgcanvas[3][\vgscale]{\vg@box{#1}{\tikz[vglyph]{\vg@layout{#2}%
+  \pgfmathsetmacro\vg@right{\@nameuse{vg@x@\the\vg@n}+\@nameuse{vg@w@\the\vg@n}+0.03}%
+  \useasboundingbox (-0.03,0.02) rectangle (\vg@right,0.78);
+  \vg@drawnodes #3}}}
+\newcommand\vgdiag[4][\vgscale]{\vgcanvas[#1]{#2}{\vgW{#3}{#4}}}
+
+% ================================================================ a cut through a word
+\newcommand\vgcut[5][\vgscale]{\vgcanvas[#1]{#2}{\vgW{#3}{#4}%
+  \pgfmathtruncatemacro\vg@ka{floor(#5)}\pgfmathtruncatemacro\vg@kb{ceil(#5)}%
+  \pgfmathsetmacro\vg@xc{(\@nameuse{vg@x@\vg@ka}+\@nameuse{vg@x@\vg@kb})/2}%
+  \draw[gCirc,line width=0.05em,dash pattern=on 0.09em off 0.07em,line cap=butt] (\vg@xc,0.0) -- (\vg@xc,0.8);}}
+% ================================================================ a set with any number of doors
+% angle of door #1 among #2 doors
+\newcommand\vg@hubangle[2]{%
+  \ifnum#2<5
+    \ifcase#1\or\def\vg@ang{180}\or\def\vg@ang{0}\or\def\vg@ang{90}\or\def\vg@ang{270}\fi
+  \else
+    \pgfmathsetmacro\vg@ang{90-360*(#1-1)/#2}%
+  \fi}
+\newcommand\vghub[5][\vgscale]{\vg@box{#1}{\tikz[vglyph]{%
+  \ifnum#2=3 \useasboundingbox (-0.8,-0.38) rectangle (0.8,0.8);\else\useasboundingbox (-0.8,-0.8) rectangle (0.8,0.8);\fi
+  \foreach \vg@i in {1,...,#2}{\vg@hubangle{\vg@i}{#2}\draw[vg faint] (\vg@ang:0.3) -- (\vg@ang:0.76);}
+  \draw[vg frame,fill=white,rounded corners=0.08em] (-0.3,-0.3) rectangle (0.3,0.3);
+  \def\vg@hm{#5}\def\vg@hw{w}\def\vg@ht{t}\def\vg@hc{c}%
+  \ifnum#3=#4
+    \vg@hubangle{#3}{#2}%
+    \begin{scope}[rotate=\vg@ang]
+      \ifx\vg@hm\vg@ht
+        \draw[gReturn,line width=0.08em,<->] (0.76,0.09) -- (0.02,0.09) arc[start angle=90,end angle=270,radius=0.09] -- (0.76,-0.09);
+      \else
+        \draw[gReturn,line width=0.08em,->] (0.76,0.09) -- (0.02,0.09) arc[start angle=90,end angle=270,radius=0.09] -- (0.76,-0.09);
+      \fi
+    \end{scope}
+  \else
+    \vg@hubangle{#3}{#2}\edef\vg@anga{\vg@ang}\vg@hubangle{#4}{#2}\edef\vg@angb{\vg@ang}%
+    \ifx\vg@hm\vg@hc
+      \draw[vg net,rounded corners=0.14em] (\vg@anga:0.76) -- (0,0) -- (\vg@angb:0.74);
+    \else\ifx\vg@hm\vg@ht
+      \draw[gCross,line width=0.08em,<->,rounded corners=0.14em] (\vg@anga:0.74) -- (0,0) -- (\vg@angb:0.74);
+    \else
+      \draw[gCross,line width=0.08em,->,rounded corners=0.14em] (\vg@anga:0.76) -- (0,0) -- (\vg@angb:0.74);
+    \fi\fi
+  \fi}}}
+% ================================================================ named glyphs: an edge of the hidden network
+\newcommand\vgedge[1][\vgscale]{\vgcanvas[#1]{m,m}{%
+  \draw[gDirect,line width=0.1em,->] (0.2,0.5) -- (0.91,0.5);
+  \draw[gDirect,line width=0.05em,->] (0.91,0.3) -- (0.2,0.3);}}
+\newcommand\vgetraffic[1][\vgscale]{\vgdiag[#1]{m,m}{t}{1,2}}
+\newcommand\vgecurrent[1][\vgscale]{\vgdiag[#1]{m,m}{c}{1,2}}
+\newcommand\vgeforce[1][\vgscale]{\vgdiag[#1]{m,m}{f}{1,2}}
+\newcommand\vgecond[1][\vgscale]{\vgdiag[#1]{m,m}{r}{1,2}}
+\newcommand\vgG{\vgecond}
+\newcommand\vgeheat[1][\vgscale]{\vgdiag[#1]{m,m}{h}{1,2}}
+% ---------------------------------------------------------------- a boundary between two sets
+\newcommand\vgbtraffic[1][\vgscale]{\vgdiag[#1]{s,s}{t}{1,2}}
+\newcommand\vgbcurrent[1][\vgscale]{\vgdiag[#1]{s,s}{c}{1,2}}
+\newcommand\vgbforce[1][\vgscale]{\vgdiag[#1]{s,s}{f}{1,2}}
+\newcommand\vgbcond[1][\vgscale]{\vgdiag[#1]{s,s}{r}{1,2}}
+\newcommand\vgbheat[1][\vgscale]{\vgdiag[#1]{s,s}{h}{1,2}}
+\newcommand\vgbdemand[1][\vgscale]{\vgdiag[#1]{s,s}{d}{1,2}}
+\newcommand\vgshared{\vgbdemand}
+% ---------------------------------------------------------------- a door of a set (left; right with R)
+\newcommand\vgset[1][\vgscale]{\vgcanvas[#1]{s}{}}
+\newcommand\vgin[1][\vgscale]{\vgdiag[#1]{x,s}{w}{1,2}}
+\newcommand\vgout[1][\vgscale]{\vgdiag[#1]{x,s}{w}{2,1}}
+\newcommand\vgtraffic[1][\vgscale]{\vgdiag[#1]{x,s}{t}{1,2}}
+\newcommand\vgcurrent[1][\vgscale]{\vgdiag[#1]{x,s}{c}{1,2}}
+\newcommand\vgdforce[1][\vgscale]{\vgdiag[#1]{x,s}{f}{1,2}}
+\newcommand\vgdemand[1][\vgscale]{\vgdiag[#1]{x,s}{d}{1,2}}
+\newcommand\vginR[1][\vgscale]{\vgdiag[#1]{s,x}{w}{2,1}}
+\newcommand\vgoutR[1][\vgscale]{\vgdiag[#1]{s,x}{w}{1,2}}
+\newcommand\vgtrafficR[1][\vgscale]{\vgdiag[#1]{s,x}{t}{1,2}}
+\newcommand\vgcurrentR[1][\vgscale]{\vgdiag[#1]{s,x}{c}{1,2}}
+\newcommand\vgdforceR[1][\vgscale]{\vgdiag[#1]{s,x}{f}{1,2}}
+\newcommand\vgdemandR[1][\vgscale]{\vgdiag[#1]{s,x}{d}{1,2}}
+% ---------------------------------------------------------------- visits
+\newcommand\vgvisit[1][\vgscale]{\vgcanvas[#1]{S}{}}
+\newcommand\vgreturn[1][\vgscale]{\vgdiag[#1]{x,s}{w}{1,2,1}}
+\newcommand\vgreturnR[1][\vgscale]{\vgdiag[#1]{s,x}{w}{2,1,2}}
+\newcommand\vgpassage[1][\vgscale]{\vgdiag[#1]{x,s,x}{w}{1,3}}
+\newcommand\vgback[1][\vgscale]{\vgdiag[#1]{x,s,x}{w}{3,1}}
+\newcommand\vgcross[1][\vgscale]{\vgdiag[#1]{x,s,x}{t}{1,3}}
+\newcommand\vgpcurrent[1][\vgscale]{\vgdiag[#1]{x,s,x}{c}{1,3}}
+\newcommand\vgpforce[1][\vgscale]{\vgdiag[#1]{x,s,x}{f}{1,3}}
+\newcommand\vgpcond[1][\vgscale]{\vgdiag[#1]{x,s,x}{r}{1,3}}
+% door covariance: the return (solid) minus its factorized part (dotted)
+\newcommand\vgkappa[1][\vgscale]{\vgcanvas[#1]{x,s}{%
+  \draw[gReturn,line width=0.08em,->] (0,0.57) -- (0.97,0.57) arc[start angle=90,end angle=-90,radius=0.07] -- (0,0.43);
+  \draw[gReturn!75!black,line width=0.055em,densely dotted] (0,0.31) -- (0.97,0.31) arc[start angle=90,end angle=-90,radius=0.06] -- (0,0.19);}}
+% entropy production of all edges that touch the set
+\newcommand\vgheatset[1][\vgscale]{\vgcanvas[#1]{x,s,x}{\vg@wavy{0}{0.67}\vg@wavy{1.27}{1.94}}}
+\newcommand\vgheatdoor[1][\vgscale]{\vgdiag[#1]{x,s}{h}{1,2}}
+% ---------------------------------------------------------------- what can sit inside a set
+\newcommand\vgrelay[1][\vgscale]{\vgcanvas[#1]{x,M,x}{\draw[vg frame] (0.08,0.4) -- (0.67,0.4) (0.94,0.4) -- (1.53,0.4);}}
+\newcommand\vgstate{\vgrelay}
+\newcommand\vgmix[1][\vgscale]{\vgcanvas[#1]{s}{%
+  \foreach \p in {(0.18,0.55),(0.42,0.5),(0.26,0.25)} \fill[gCirc] \p circle[radius=0.055];}}
+\newcommand\vgpocket[1][\vgscale]{\vgcanvas[#1]{x,s}{%
+  \draw[gReturn,line width=0.07em] (0.1,0.4) -- (0.82,0.4);
+  \draw[gReturn,line width=0.07em,fill=gReturn!25] (0.92,0.4) circle[radius=0.1];}}
+\newcommand\vglanes[1][\vgscale]{\vgcanvas[#1]{s}{%
+  \draw[gCross,line width=0.075em,-{Stealth[length=0.15em,width=0.15em]}] (0.08,0.52) -- (0.52,0.52);
+  \draw[gCross,line width=0.075em,-{Stealth[length=0.15em,width=0.15em]}] (0.52,0.28) -- (0.08,0.28);}}
+
+% ================================================================ whole network
+\newcommand\vgheat[1][\vgscale]{\vg@box{#1}{\tikz[vglyph]{\useasboundingbox (-0.03,0.02) rectangle (0.93,0.78);
+  \vg@wavy{0}{0.9}}}}
+% circulation part: the net currents between the sets of a coarse graph
+\newcommand\vgcirc[1][\vgscale]{\vg@box{#1}{\tikz[vglyph]{\useasboundingbox (-0.03,-0.03) rectangle (1.03,0.93);
+  \coordinate (a) at (0.12,0.14); \coordinate (b) at (0.88,0.14); \coordinate (c) at (0.5,0.8);
+  \draw[vg faint] (a)--(b)--(c)--cycle;
+  \foreach \p in {a,b,c} \draw[vg frame,fill=white,rounded corners=0.04em] ($(\p)+(-0.1,-0.1)$) rectangle ($(\p)+(0.1,0.1)$);
+  \draw[gCirc,line width=0.075em,->] (0.5,0.36)++(105:0.17) arc[start angle=105,end angle=-205,radius=0.17];}}}
+% routing part: opposite passages that cancel across every boundary
+\newcommand\vgroute[1][\vgscale]{\vgcanvas[#1]{x,s,x}{%
+  \draw[gCross,line width=0.075em,->] (0,0.52) -- (1.94,0.52);
+  \draw[gCross,line width=0.075em,->] (1.94,0.28) -- (0,0.28);}}
+
+% ================================================================ coarse graphs
+\newcommand\vg@sq[2]{\draw[vg frame,fill=white,rounded corners=0.04em] (#1-0.11,#2-0.11) rectangle (#1+0.11,#2+0.11);}
+\newcommand\vgtwosets[1][\vgscale]{\vg@box{#1}{\tikz[vglyph]{\useasboundingbox (-0.02,0.1) rectangle (0.84,0.7);
+  \draw[vg faint] (0.13,0.4) -- (0.69,0.4);\vg@sq{0.13}{0.4}\vg@sq{0.69}{0.4}}}}
+\newcommand\vgpath[1][\vgscale]{\vg@box{#1}{\tikz[vglyph]{\useasboundingbox (-0.02,0.1) rectangle (1.72,0.7);
+  \draw[vg faint] (0.13,0.4) -- (1.57,0.4);\foreach \x in {0.13,0.61,1.09,1.57} {\vg@sq{\x}{0.4}}}}}
+\newcommand\vgring[1][\vgscale]{\vg@box{#1}{\tikz[vglyph]{\useasboundingbox (-0.05,-0.05) rectangle (1.05,0.95);
+  \foreach \k in {0,1,2,3,4} \coordinate (r\k) at ($(0.5,0.43)+(90+72*\k:0.36)$);
+  \draw[vg faint] (r0)--(r1)--(r2)--(r3)--(r4)--cycle;
+  \foreach \k in {0,1,2,3,4} \draw[vg frame,fill=white,rounded corners=0.04em] ($(r\k)+(-0.1,-0.1)$) rectangle ($(r\k)+(0.1,0.1)$);}}}
+\newcommand\vgsingles[1][\vgscale]{\vg@box{#1}{\tikz[vglyph]{\useasboundingbox (-0.05,-0.05) rectangle (1.05,0.95);
+  \foreach \k in {0,1,2,3,4} \coordinate (r\k) at ($(0.5,0.43)+(90+72*\k:0.36)$);
+  \draw[vg faint] (r0)--(r1)--(r2)--(r3)--(r4)--cycle (r0)--(0.5,0.4)--(r2) (0.5,0.4)--(r3);
+  \foreach \k in {0,1,2,3,4} \fill[gCirc] (r\k) circle[radius=0.06];\fill[gCirc] (0.5,0.4) circle[radius=0.06];}}}
+\makeatother
+\endinput

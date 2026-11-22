@@ -1,0 +1,102 @@
+% The main results at a glance (Table 1).  Input by sec1_intro.tex.
+% Layout: a short caption, a pictorial legend on a light tint, then one row per result with the number and
+% name on the left, the formula (pictograms at scale 1.5) and its meaning in a smaller face on the right.
+% Helper macros carry the prefix \mrp (main-results panel) and are defined only here.
+\providecommand\mrpG{1.5}%                                   scale of the pictograms in the formulas
+\providecommand\mrpL{1.2}%                                  scale of the pictograms in the legend
+% one legend item: pictogram, then two or three words
+\providecommand\mrpKey[2]{\mbox{\makebox[1.2cm][c]{$#1$}\hspace{0.3em}#2}}
+% one result: {label}{name}{references}{formula}{meaning}
+\providecommand\mrpRow[5]{%
+  \par\noindent
+  \parbox[t]{2.3cm}{\raggedright\sffamily
+    \leavevmode{\small\bfseries\color{navy}#1\par}\vspace{1pt}
+    \leavevmode{\small\color{navy}#2\par}\vspace{2pt}
+    \leavevmode{\scriptsize\color{inkgray}#3\par}}%
+  \hspace{0.3cm}%
+  \parbox[t]{\dimexpr\linewidth-2.6cm\relax}{\raggedright
+    #4\par\vspace{3pt}
+    {\footnotesize\sffamily\color{inkgray}#5\par}}%
+  \par}
+\providecommand\mrpSep{\par\vspace{4pt}{\color{gFaint}\hrule height 0.4pt}\vspace{5pt}}
+
+\begin{table}[p]
+\begin{wide}
+\caption{The main results in pictograms. The legend is enough to read the panel, and
+Section~\ref{sec:pictograms} gives the full notation.}\label{tab:scheme}
+\vspace{2pt}
+% ---------------------------------------------------------------- legend
+\begin{tcolorbox}[enhanced,colback=bluetint!60,boxrule=0pt,arc=0pt,outer arc=0pt,
+  left=6pt,right=6pt,top=4pt,bottom=4pt,before skip=0pt,after skip=0pt]
+\sffamily\footnotesize\color{inkgray}\renewcommand\arraystretch{1.55}\setlength\tabcolsep{3pt}%
+\begin{tabular}{@{}*{3}{p{\dimexpr(\linewidth-4\tabcolsep)/3\relax}}@{}}
+\mrpKey{\vgset[\mrpL]}{a set} &
+\mrpKey{\vgdiag[\mrpL]{x,W,x}{w}{1,3}}{two sets merged} &
+\mrpKey{\vgvisit[\mrpL]}{visit rate of the set} \\
+\mrpKey{\vgdiag[\mrpL]{s,s}{w}{1,2}}{jump between neighbours} &
+\mrpKey{\vgreturn[\mrpL]}{return} &
+\mrpKey{\vgpassage[\mrpL]}{passage} \\
+\mrpKey{\vgcross[\mrpL]}{traffic: word + reverse} &
+\mrpKey{\vgpcurrent[\mrpL]}{net current: word $-$ reverse} &
+\mrpKey{\vgpforce[\mrpL]}{force: ln(word\,/\,reverse)} \\
+\mrpKey{\vgheat[\mrpL]}{entropy production} &
+\mrpKey{\vgdemand[\mrpL]}{demand} &
+\hspace{0.25cm}$\cost(D,K)=2D\artanh(D/K)$
+\end{tabular}\par\vspace{3pt}
+An arrow is a word of the label sequence and stands for its rate. An open end of an arrow lies in
+a neighbouring set that is not drawn: the arrow enters from the left through one door and leaves to
+the right through another. A wavy line at a square is the entropy production of the edges at that
+set, and $\cost$ is the entropy production of one edge with traffic~$K$ and net current~$D$.
+\end{tcolorbox}
+\vspace{9pt}
+\small
+% ---------------------------------------------------------------- results
+\mrpRow{The scattering matrix}{of a set}{Sec.~\ref{sec:tables}}
+{$N^Z=\begin{pmatrix}\vgreturn[\mrpG]&\vgpassage[\mrpG]\\[2pt]\vgback[\mrpG]&\vgreturnR[\mrpG]\end{pmatrix}$}
+{The scattering matrix of a set with two doors. Returns (reflections) lie on the diagonal and
+passages (transmissions) off it. Time reversal transposes the matrix.}
+\mrpSep
+\mrpRow{Result 1}{One set}{Thms.~\ref{thm:vcost}, \ref{thm:twodoor}}
+{$\vgheatset[\mrpG]\ \ge\ \vcost(N^Z)=\cost\Big(D_Z,\ \vgcross[\mrpG]\Big),\quad
+D_Z^2=\max\Big\{\vgpcurrent[\mrpG]^{\,2},\ \ \vgcross[\mrpG]^{\,2}-4\,\vgreturn[\mrpG]\,\vgreturnR[\mrpG]\Big\}$}
+{The edges at a set with two doors dissipate at least the visit cost $\vcost$ of its scattering
+matrix, which the cheapest mixture with this matrix attains. The demand $D_Z$ of the set exceeds
+the net current when the returns are too few for the passages.}
+\mrpSep
+\mrpRow{Result 2}{Equilibrium}{Thm.~\ref{thm:eq}}
+{$\vgpassage[\mrpG]=\vgback[\mrpG]\quad\text{and}\quad\vgpassage[\mrpG]\,\vgback[\mrpG]\ \le\ \vgreturn[\mrpG]\,\vgreturnR[\mrpG]$}
+{Necessary and sufficient for the scattering matrix of a set with two doors to be compatible with
+equilibrium. For any number of doors the condition is that the matrix is symmetric and a mixture of
+matrices $\lambda\,pp^{\T}$ (completely positive).}
+\mrpSep
+\mrpRow{Result 3}{Network}{Thms.~\ref{thm:door}, \ref{thm:exact}, Prop.~\ref{prop:ends}}
+{$\vgheat[\mrpG]\ \ge\ \displaystyle\sum_{\text{boundaries}}\cost\Big(\vgbdemand[\mrpG],\ \vgbtraffic[\mrpG]\Big),\qquad
+\vgdemand[\mrpG]^{\,2}=\max\Big\{\vgcurrent[\mrpG]^{\,2},\ \ \vgtraffic[\mrpG]^{\,2}-4\,\vgvisit[\mrpG]\,\vgreturn[\mrpG]\Big\}$}
+{The door bound. A boundary costs as much as one edge that carries the larger of the demands of
+its two sides. The bound is the least entropy production compatible with the scattering matrices
+when the sets form a path. When they form a ring, it is the least one if no set has a passage force
+larger than the forces that its two boundaries would have if they carried their demands
+(Eq.~\eqref{eq:criterion}). It is the true entropy production when every set is a single
+microstate.}
+\mrpSep
+\mrpRow{Result 4}{Force}{Prop.~\ref{prop:ring}, Thm.~\ref{thm:attain}}
+{$\Amax\ \ge\ \displaystyle\sum_{\text{boundaries}}\vgbforce[\mrpG]\ +\ \max_{\omega}\sum_{\text{sets}}\omega_Z\Big(\vgpforce[\mrpG]-\vgdforce[\mrpG]-\vgdforceR[\mrpG]\Big)$}
+{On a ring of sets with a net current, $\Amax$ is the largest cycle affinity per winding. The
+bracket is the passage force of a set minus the forces of its two boundaries, its excess passage
+force. The weights $\omega$ are a packing: $\omega_Z\ge0$ for every set and
+$\omega_X+\omega_Y\le1$ for neighbours. The bound is the least value compatible with the scattering
+matrices when no door covariance is negative.}
+\mrpSep
+\mrpRow{Result 5}{Longer words}{Eq.~\eqref{eq:region}, Thm.~\ref{thm:depth}}
+{$\vgdiag[\mrpG]{x,W,x}{w}{1,3}=\vgdiag[\mrpG]{x,s,s,x}{w}{1,4}+\vgdiag[\mrpG]{x,s,s,x}{w}{1,3,2,4}+\cdots$\par
+{\footnotesize\sffamily\color{inkgray}(a)~The scattering matrix of a region of two sets is the sum
+of the words with any number of bounces between the two sets. Results~1--4 apply to it.\par}\vspace{6pt}
+$\vgdiag[\mrpG]{x,s,s,s,x}{w}{1,5}\;\vgdiag[\mrpG]{x,s,s,s,x}{w}{5,1}\ \le\ \vgdiag[\mrpG]{x,s,s}{w}{1,3,1}\;\;\vgdiag[\mrpG]{s,s,x}{w}{3,1,3}$\ \
+{\footnotesize\sffamily\color{inkgray}at equilibrium, and}\par\vspace{2pt}
+$\displaystyle\sum_{\text{sets}}\vcost\big(N^{Z,k}\big)\ \le\ 2k\;\vgheat[\mrpG]$\par\smallskip}
+{(b)~Words of $2k+1$ labels form a table $N^{Z,k}$ of the middle set, whose doors are the $k$
+labels before and the $k$ labels after the visit. At equilibrium this table is symmetric and
+completely positive, and the inequality above is the case $k=2$. The visit costs $\vcost$ of these
+tables add up over the sets to at most $2k$ times the entropy production.}
+\end{wide}
+\end{table}

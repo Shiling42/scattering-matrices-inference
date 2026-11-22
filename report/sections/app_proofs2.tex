@@ -1,0 +1,504 @@
+\subsection{Proof of the tightness on paths and rings (Theorem~\ref{thm:exact})}\label{app:path}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}\textup{(a)}]
+Let the sets be $Z_1,\dots,Z_n$ in the order of the path, $n\ge3$; for $n=2$ all quantities
+vanish. The net currents vanish on a path, so every scattering matrix is symmetric. By
+Theorems~\ref{thm:door} and~\ref{thm:two}, $\Sdoor\le\Stwo\le\Sstar$, and it remains to construct
+a connected network with the record that dissipates $\Sdoor$.
+
+\emph{Relays.} An end set has one door, and its scattering matrix is the number $\nu$; one relay with an
+unbiased contact of traffic $2\nu$ reproduces it. An interior set $Z$ with the doors $X$ and $Y$
+has a symmetric scattering matrix with the returns $r_X,r_Y$ and the passage rate $\tfrac12K^Z$ in both
+directions, the boundary traffics $a=2r_X+K^Z$ and $b=2r_Y+K^Z$, and
+$D_Z^2=((K^Z)^2-4r_Xr_Y)_+$. If $D_Z=0$, take the two relays with the matrices
+\[
+\begin{pmatrix}r_X&\tfrac12K^Z\\[2pt] \tfrac12K^Z&(K^Z)^2/4r_X\end{pmatrix},\qquad
+\begin{pmatrix}0&0\\0&r_Y-(K^Z)^2/4r_X\end{pmatrix}.
+\]
+Both matrices are symmetric and of rank one, so both relays have unbiased contacts. If $D_Z>0$, take
+the two lanes \eqref{eq:lanes} with $J=0$. The lane with the sign $s=\pm1$ receives
+$\tfrac14(a+sD_Z)$ from $X$ and returns $\tfrac14(a-sD_Z)$ to it: its contact with $X$ has the
+traffic $a/2$ and the bias $sD_Z/a$, counted from left to right, and its contact with $Y$ has the
+traffic $b/2$ and the bias $sD_Z/b$.
+
+\emph{Boundaries.} Let the boundary $b_i$ between $Z_i$ and $Z_{i+1}$ have the traffic $K_i$ and
+the demand $D_i$, and put $\theta_i=D_i/K_i$; $\theta_i<1$ because every return rate is positive.
+All contacts on $b_i$ have the biases $0$ or $\pm D_Z/K_i$ with $D_Z\le D_i$, hence in
+$[-\theta_i,\theta_i]$. Lemma~\ref{lem:gluing}(a) fills the boundary with edges that dissipate
+$\cost(D_i,K_i)$. The resulting network has every scattering matrix of the record and dissipates $\Sdoor$.
+
+\emph{Connectedness.} Since $J=0$, both families of edges of a boundary with $\theta_i>0$ carry
+the traffic $K_i/2$. A contact with a bias strictly between $-\theta_i$ and $\theta_i$ lies on both
+families and is joined to every contact of the other side; this includes every unbiased contact,
+and for $\theta_i=0$ all contacts are joined. The relays with a contact on $b_i$ therefore form
+one cluster, unless both sets consist of two lanes with the same demand $D_i>0$; then they form
+two clusters, the lanes of either sign. An end set has an unbiased contact, so the first and the
+last boundary are not of this kind. In a maximal run $b_i,\dots,b_j$ of boundaries with two
+clusters, both lanes of $Z_i$ have contacts on $b_{i-1}$, which has one cluster, so the two
+clusters of the run are joined there. The clusters of consecutive boundaries share a relay,
+because every interior set has a relay with contacts on both sides: its passage rate is positive,
+since the record is that of a connected network. Hence the network is connected, and
+$\Sstar=\Sdoor$ is attained.
+\end{proof}
+
+\needspace{10\baselineskip}
+\begin{lemma}[Range of the passage traffic]\label{lem:range}
+Let a set with the doors $X,Y$ have the boundary traffics $a,b$ and the net current $J\ge0$ from
+$X$ to $Y$, and let $J/a\le t_1<1$ and $J/b\le t_2<1$. For every $k$ with
+\begin{equation}\label{eq:range}
+J\coth\big(\artanh t_1+\artanh t_2\big)\ \le\ k\ \le\ \frac{ab+\min\{t_1a,\,t_2b\}^2}{a+b}
+\end{equation}
+\textup{(}the left side is read as $0$ if $J=0$\textup{)} there is a mixture of relays with these
+$a$, $b$, $J$ and the passage traffic $k$ whose contacts have biases in $[-t_1,t_1]$ at the door
+$X$ and in $[-t_2,t_2]$ at the door $Y$.
+\end{lemma}
+\begin{proof}
+\emph{Lower end.} For $J>0$ take one relay with the contact traffics $J/t_1\le a$ and $J/t_2\le b$
+and the current $J$, so that its contacts have the biases $t_1$ and $t_2$, together with two relays
+that only return, through $X$ and through $Y$, with unbiased contacts that carry the remaining
+traffics. Forces add in series (Section~\ref{sec:pictograms}), so the first relay has the passage
+force $2\artanh t_1+2\artanh t_2$ and the passage traffic $J\coth(\artanh t_1+\artanh t_2)$. For
+$J=0$ two relays that only return have the passage traffic zero. \emph{Upper end.} Let
+$D=\min\{t_1a,t_2b\}\ge J$ and $k=(ab+D^2)/(a+b)$. If $D=0$, one relay with unbiased contacts has
+the passage traffic $ab/(a+b)$. If $D>0$, take the two lanes \eqref{eq:lanes} with $D$ in place of
+$D_Z$, $k$ in place of $K^Z$ and the returns $\tfrac12(a-k)$, $\tfrac12(b-k)$. They have rank one
+because $(a-k)(b-k)=k^2-D^2$, and non-negative entries because $D\le k\le\min\{a,b\}$, which
+follows from $D<a$, $D<b$ and $k-D=(a-D)(b-D)/(a+b)$. Their contacts have the biases $\pm D/a$ and
+$\pm D/b$, within the limits. \emph{Between the ends.} The union of a fraction $s$ of the first
+mixture and a fraction $1-s$ of the second has the same $a$, $b$ and $J$, contacts with the same
+biases, and a passage traffic that depends linearly on $s$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}\textup{(b)}]
+Orient the ring so that $J\ge0$, and write $\theta_b=D_b/K_b<1$ for every boundary.
+
+\emph{Sufficiency.} For a set $Z$ with the boundaries $Z-$ and $Z+$ and their traffics $a,b$,
+\eqref{eq:kab} gives $K^Z(a+b)-ab\le D_Z^2\le\min\{D_{Z-},D_{Z+}\}^2$, so $K^Z$ satisfies the right
+inequality of \eqref{eq:range} with $t_1=\theta_{Z-}$ and $t_2=\theta_{Z+}$, and
+\eqref{eq:criterion} is the left inequality. Lemma~\ref{lem:range} then gives a mixture for $Z$
+with the correct boundary traffics, current and passage traffic, hence with the matrix $N^Z$, whose
+contacts have biases within $\pm\theta_{Z-}$ and $\pm\theta_{Z+}$. On every boundary,
+Lemma~\ref{lem:gluing}(a) with $\theta=\theta_b$ provides edges that dissipate $\cost(D_b,K_b)$,
+and the regularisation of Lemma~\ref{lem:gluing}(b) makes the network connected, as in the proof
+of Theorem~\ref{thm:sstar}, at an additional cost of order $\varepsilon$. Hence
+$\Sstar\le\Sdoor$, and equality holds by Theorem~\ref{thm:door}.
+
+\emph{Necessity.} Let $\Sstar=\Sdoor$, and let networks with the record have entropy productions
+that tend to $\Sdoor$; by Theorem~\ref{thm:relay} they can be taken without edges inside sets. By
+the proof of Theorem~\ref{thm:door} the edges of every boundary $b$ dissipate at least
+$\cost(D_b,K_b)$, so along the sequence their dissipation $s_b$ tends to $\cost(D_b,K_b)$. Fix a
+boundary, let $\zeta$ be the distribution of the biases of its edges in one network of the
+sequence, and put $z(s)=\sqrt{1-s^2}$ and $z_b=z(\theta_b)$. With the function $g$ of the proof of
+Lemma~\ref{lem:pooling}, $s_b=\int g(z(s))\,\dd\zeta(s)$, and $\int z\,\dd\zeta$ is the overlap,
+which is at most $K_bz_b$ by Lemma~\ref{lem:overlap}. Let
+$r(z)=g(z)-g(z_b)-g'(z_b)(z-z_b)$; it is non-negative and convex, and it vanishes only at $z_b$.
+Since $g'<0$,
+\[
+\begin{aligned}s_b&=K_b\,g(z_b)+g'(z_b)\Big(\int z\,\dd\zeta-K_bz_b\Big)+\int r(z(s))\,\dd\zeta(s)\\&\ge\ \cost(D_b,K_b)+\int r(z(s))\,\dd\zeta(s).\end{aligned}
+\]
+Hence $\int r(z(s))\,\dd\zeta\to0$ along the sequence, and for every $\delta>0$ the traffic of the
+edges with $\abs s\ge\theta_b+\delta$ tends to zero, because $r(z(s))\ge r(z(\theta_b+\delta))>0$
+for these edges. A contact is a bundle of edges, and the function
+$\varphi(s)=(\abs s-\theta_b-\delta)_+$ is convex and at most one; by Jensen's inequality a
+contact of traffic $m$ whose bias exceeds $\theta_b+2\delta$ in absolute value has
+$\sum_e\tau_e\varphi(\theta_e)\ge\delta m$ over its edges. The total traffic of these contacts is
+therefore at most $\delta^{-1}\int\varphi\,\dd\zeta$, which tends to zero.
+
+Now fix a set $Z$, with the boundaries $Z-$ and $Z+$, and call a relay of $Z$ \defn{bad} if one of
+its two contacts has a bias beyond these limits. Its passage rates in the two directions are
+$x_c=\lambda_cp_c(Z-)q_c(Z+)$ and $y_c=\lambda_cp_c(Z+)q_c(Z-)$, and each of them is at most the
+traffic of either of its two contacts, since $\lambda_cp_c(X)$ and $\lambda_cq_c(X)$ are at most
+the traffic of the contact at $X$ and the remaining factor is a probability. The bad relays
+therefore carry a total passage rate that tends to zero in both directions. For a good relay,
+forces add in series, so
+\[
+\ln\frac{x_c}{y_c}=\ln\frac{p_c(Z-)}{q_c(Z-)}+\ln\frac{q_c(Z+)}{p_c(Z+)}=2\artanh\theta_-+2\artanh\theta_+,
+\]
+where $\theta_-$ and $\theta_+$ are the biases of its two contacts, both counted in the
+orientation of the ring, so that $\theta_-=[p_c(Z-)-q_c(Z-)]/[p_c(Z-)+q_c(Z-)]$ and
+$\theta_+=[q_c(Z+)-p_c(Z+)]/[q_c(Z+)+p_c(Z+)]$. For a good relay both are at most
+$\theta_{Z-}+2\delta$ and $\theta_{Z+}+2\delta$ in absolute value, so
+$\abs{\ln(x_c/y_c)}\le\ln R_\delta$ with
+$R_\delta=\exp[2\artanh(\theta_{Z-}+2\delta)+2\artanh(\theta_{Z+}+2\delta)]$. Summing over the
+relays in either direction gives $n_{\lw{XZY}}\le R_\delta\,n_{\lw{YZX}}+o(1)$ and
+$n_{\lw{YZX}}\le R_\delta\,n_{\lw{XZY}}+o(1)$. The passage rates are fixed by the record, so
+$\abs{f^Z}\le\ln R_\delta$ for every small $\delta>0$, and $\delta\to0$ gives
+\eqref{eq:criterion}.
+
+\emph{Sets with $\kappa_Z<0$.} By the proof of Theorem~\ref{thm:twodoor},
+$\artanh(D_Z/K^Z)=\artanh(D_Z/a)+\artanh(D_Z/b)$, and \eqref{eq:criterion} follows from
+$\abs J\le D_Z\le\min\{D_{Z-},D_{Z+}\}$.
+\end{proof}
+
+\subsection{Proofs of the two circuit theorems (Theorems~\ref{thm:circ} and~\ref{thm:force})}\label{app:circuit}
+
+\begin{lemma}[Logarithmic mean]\label{lem:logmean}
+$\Lm(x,y)=\int_0^1x^sy^{1-s}\,\dd s$ is concave and homogeneous of degree one, so that
+$\sum_e\Lm(x_e,y_e)\le\Lm(\sum_ex_e,\sum_ey_e)$. For two fluxes $n,n'$ with the difference
+$J=n-n'$, the ratio $J/\Lm(n,n')$ is the force $\ln(n/n')$.
+\end{lemma}
+\begin{proof}
+The integral is $(x-y)/\ln(x/y)$. Every integrand $x^sy^{1-s}$ is concave and homogeneous of
+degree one, and such a function is superadditive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:circ}]
+The admissible patterns form an affine space that contains the stationary currents $j$. At the
+minimizer $i^*$, $\sum_e(i^*_e/\ell_e)\,\epsilon_e=0$ for every conserved pattern $\epsilon$ with
+zero net current across every boundary. Taking $\epsilon=j-i^*$ and expanding
+$\sum_ej_e^2/\ell_e$ gives $\sigma=\scirc+\sroute$ with $\sroute=\sum_e(j_e-i^*_e)^2/\ell_e$. A
+finer partition imposes more constraints on the pattern, so $\scirc$ cannot decrease. For single
+microstates the constraints fix $i=j$. If the coarse graph has no cycle, stationarity forces all
+net currents to vanish, and $i=0$ is admissible. Finally, dropping conservation and keeping the
+constraint on each boundary, the Cauchy--Schwarz inequality and Lemma~\ref{lem:logmean} give
+$\scirc\ge\sum_bJ_b^2/\sum_{e\in b}\ell_e\ge\sum_bJ_b^2/\Lm_b=\sum_bJ_bf_b=\Sone$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:force}]
+Let $u$ be a minimizer in \eqref{eq:G} and $g_e=\ell_e(d_e-u_j+u_i)$ for $e=(i\to j)$.
+Stationarity in $u$ says that the pattern $g$ is conserved. For a conserved pattern
+$\sum_eg_e(u_j-u_i)=0$, hence $G(d)=\sum_eg_e^2/\ell_e=\sum_eg_ed_e$. With the true forces,
+$\sum_eg_ef_e=\sum_ej_e(d_e-u_j+u_i)=\sum_ej_ed_e=J(d)$, because $j$ is conserved. The
+Cauchy--Schwarz inequality gives
+$J(d)^2\le\big(\sum_eg_e^2/\ell_e\big)\big(\sum_e\ell_ef_e^2\big)=G(d)\,\sigma$. If $J(d)>0$ then
+$g\ne0$; decompose $g$ into simple cycles traversed in its direction, with weights $\gamma_c>0$.
+Along such a cycle $g_e/\ell_e>0$ on every edge, and these numbers sum to $w_c(d)$, so $w_c(d)>0$.
+Then $J(d)=\sum_c\gamma_cA_c\le\max_c[A_c/w_c(d)]\sum_c\gamma_cw_c(d)$, and
+$\sum_c\gamma_cw_c(d)=\sum_eg_ed_e=G(d)$.
+
+\emph{Rings.} For every conserved pattern $g$ and the minimizer $u$,
+$\sum_e\ell_e(d_e-u_j+u_i)^2\ge2\sum_eg_ed_e-\sum_eg_e^2/\ell_e$, with equality for the pattern of
+the minimizer, so $G(d)=\max_g[2\sum_eg_ed_e-\sum_eg_e^2/\ell_e]$ over the conserved patterns. If
+$d=1$ on one boundary of a ring and $d=0$ on the others, $\sum_eg_ed_e$ is the net current of $g$
+around the ring, whichever boundary is chosen. With $1/G$ the least Joule heat of a conserved
+pattern with unit current around the ring, the maximum is $G$, and $\scirc=J^2/G$. For this $d$,
+$w_c(d)$ is the winding number, which is at least one for the cycle of \eqref{eq:cycleforce}.
+\end{proof}
+
+\subsection{Proofs of the conductance bounds (Propositions~\ref{prop:general}\textup{(i)}, \textup{(ii)} and~\ref{prop:ring})}\label{app:conductance}
+
+The following proposition holds for every coarse graph and is used in Section~\ref{sec:nonring}.
+Its parts (i) and (ii) are proved in this subsection, together with Proposition~\ref{prop:ring}.
+Part (iii) is proved in Section~\ref{app:generaliii}.
+
+\begin{proposition}[Any coarse graph]\label{prop:general}
+For a set $Z$ and numbers $I_X$ on its doors with $\sum_XI_X=0$ let
+\begin{equation}\label{eq:HZ}
+Q_Z(I)=\sup_{\gamma:\,\Theta_Z(\gamma)>0}\frac{\big(\sum_X\gamma_XI_X\big)^2}{\Theta_Z(\gamma)},\quad
+\Theta_Z(\gamma)=\sum_{X\ne Y}n_{\lw{XZY}}\big(\ee^{\gamma_X-\gamma_Y}-1-\gamma_X+\gamma_Y\big),
+\end{equation}
+where $\gamma$ assigns a real number to every door of $Z$, and put $Q_Z(I)=+\infty$ if
+$\sum_X\gamma_XI_X\ne0$ for some $\gamma$ with $\Theta_Z(\gamma)=0$. Let
+$\Lm_b=\Lm_{XY}$ be the conductance of a boundary $b=\{X,Y\}$ taken as one edge.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2em]
+\item Every current pattern on the edges that touch $Z$ which is conserved at the microstates of
+$Z$ and carries the net current $I_X$ into $Z$ through each door $X$ has a Joule heat of at least
+$Q_Z(I)$; if $Q_Z(I)=+\infty$, no such pattern exists. For two doors,
+$Q_Z(I)=I_X^2/\Lm(n_{\lw{XZY}},n_{\lw{YZX}})$.
+\item For every packing $\omega$ and every conserved current pattern with net currents $I_b$ across
+the boundaries, the Joule heat is at least
+\begin{equation}\label{eq:Hw}
+Q_\omega(I)=\sum_{\text{boundaries }b=\{X,Y\}}(1-\omega_X-\omega_Y)\,\frac{I_b^2}{\Lm_b}+\sum_{\text{sets }Z}\omega_Z\,Q_Z(I).
+\end{equation}
+In particular $\sigma\ge\scirc\ge Q_\omega(J)$, and $Q_0(J)=\Sone$.
+\item For every $d$, $G(d)\le\sup_I\,(\sum_bd_bI_b)^2/Q_\omega(I)$, the supremum over the patterns
+$I\ne0$ of net currents that are conserved on the coarse graph and have $Q_\omega(I)<\infty$. With
+$\omega=0$ and $d$ equal to one on a boundary $b$ with $J_b\ne0$, oriented along its net current,
+and to zero on the others, some simple cycle $c$ crosses $b$ a net number $w_c=w_c(d)\ge1$ of
+times and has
+\begin{equation}\label{eq:onestep-force}
+\frac{A_c}{w_c}\ \ge\ \abs{J_b}\Big(\frac1{\Lm_b}+R_b\Big),
+\end{equation}
+where $R_b$ is the resistance between the two sets of $b$ in the circuit that has the sets as
+nodes and the conductance $\Lm_{b'}$ on every other boundary $b'$.
+\end{enumerate}
+On a ring, \textup{(ii)} and \textup{(iii)} reduce to Proposition~\ref{prop:ring}.
+\end{proposition}
+
+\begin{lemma}[Conductance of a set]\label{lem:conductance}
+For a set $Z$ and numbers $\gamma_X$ on its doors let $G_Z(\gamma)$ be the least value of
+$\sum_e\ell_e(u_j-u_i)^2$, summed over the edges $e=(i\to j)$ that touch $Z$, among the functions
+$u$ that take the value $\gamma_X$ on every microstate of the door $X$. Then, with $\Theta_Z$ as in
+\eqref{eq:HZ},
+\begin{equation}\label{eq:conductance}
+G_Z(\gamma)\ \le\ \Theta_Z(\gamma)\qquad\text{for every }\gamma .
+\end{equation}
+For a set with two doors the quadratic form is $G_Z(\gamma)=G_Z\,(\gamma_X-\gamma_Y)^2$, where
+$G_Z$ is the conductance of $Z$ between its two doors, and \eqref{eq:conductance} gives
+$G_Z\le\Lm^Z_{XY}=\Lm(n_{\lw{XZY}},n_{\lw{YZX}})$. At equilibrium this is an equality,
+$G_Z=n_{\lw{XZY}}$.
+\end{lemma}
+\begin{proof}
+With the exit probabilities $P_{c\to X}$ of \eqref{eq:table-formula}, put
+$\eta(c)=\sum_X\ee^{-\gamma_X}P_{c\to X}$ for $c\in Z$ and $\eta=\ee^{-\gamma_X}$ on the microstates of
+the door $X$. The function $\eta$ is positive and harmonic at every microstate of $Z$,
+$\sum_j\phi_{cj}\,(\eta_j/\eta_c-1)=0$. For an edge $e=(i\to j)$ with the fluxes $\phi=\phi_{ij}$
+and $\phi'=\phi_{ji}$ put $\chi_e(\delta)=\phi(\ee^{-\delta}-1)+\phi'(\ee^{\delta}-1)$ and
+$\delta_e=\ln(\eta_i/\eta_j)$.
+
+\emph{Step 1.} $\sum_e\chi_e(\delta_e)$, summed over the edges that touch $Z$, is the sum of
+$\phi_{ab}(\eta_b/\eta_a-1)$ over the jumps $a\to b$ on these edges. The jumps that start in $Z$
+contribute nothing, by harmonicity. The jumps from a microstate $i$ of a door $X$ to $c\in Z$
+contribute $\sum_ce_X(c)\,[\ee^{\gamma_X}\sum_Y\ee^{-\gamma_Y}P_{c\to Y}-1]$, and by
+\eqref{eq:table-formula} the total is
+$\sum_e\chi_e(\delta_e)=\sum_{X\ne Y}n_{\lw{XZY}}(\ee^{\gamma_X-\gamma_Y}-1)$.
+
+\emph{Step 2.} For every edge and every real $\delta$,
+$\ell_e\,\delta\,(f_e-\delta)+\chi_e(\delta)\ge0$. With $\phi=m\,\ee^{v}$,
+$\phi'=m\,\ee^{-v}$, $f_e=2v$, $\ell_e=m\sinh v/v$ and $\delta=v+t$, the left side is
+$m\,[(\sinh v/v)(v^2-t^2)+2(\cosh t-\cosh v)]$, which is non-negative because the function
+$s\mapsto\cosh\sqrt s$ is convex and has the derivative $\sinh v/2v$ at $s=v^2$.
+
+\emph{Step 3.} Summing Step~2 over the edges and using Step~1,
+\[
+\sum_e\ell_e\delta_e^2\ \le\ \sum_ej_e\delta_e+\sum_{X\ne Y}n_{\lw{XZY}}\big(\ee^{\gamma_X-\gamma_Y}-1\big).
+\]
+The stationary currents are conserved at the microstates of $Z$, so a summation by parts leaves
+the doors only,
+$\sum_ej_e\delta_e=-\sum_X\gamma_X(n_{\lw{XZ}}-n_{\lw{ZX}})=-\sum_{X\ne Y}n_{\lw{XZY}}(\gamma_X-\gamma_Y)$,
+and the right side is $\Theta_Z(\gamma)$. The
+left side is the value of the function $u=\ln\eta$, which equals $-\gamma_X$ on the door $X$, so
+it is at least $G_Z(-\gamma)=G_Z(\gamma)$.
+
+\emph{Two doors.} For two doors and $x=\gamma_X-\gamma_Y$,
+$\Theta_Z=n(\ee^{x}-1-x)+n'(\ee^{-x}-1+x)$ with $n=n_{\lw{XZY}}$, $n'=n_{\lw{YZX}}$, and
+$G_Z(\gamma)=G_Zx^2$. Step~2 above, with $\phi=n'$, $\phi'=n$ and $\delta=x$, gives
+$\Theta_Z\ge\Lm(n,n')\,x^2$ for every $x$, so $G_Z\le\Lm(n,n')$ by \eqref{eq:conductance}. The
+bound is attained at $x=\ln(n'/n)$ if $n\ne n'$, and approached as $x\to0$ if $n=n'$, since
+$\Theta_Z/x^2\to\tfrac12(n+n')=\Lm(n,n)$.
+
+\emph{Equilibrium.} Every edge then has equal fluxes $\phi_e$ and the conductance $\ell_e=\phi_e$.
+The function that equals one on the door $X$, zero on the door $Y$ and $P_{c\to X}$ on $c\in Z$ is
+harmonic at the microstates of $Z$ for these conductances, so it attains $G_Z$, and its value
+$\sum_e\phi_e(u_j-u_i)^2$ equals the current that it draws from $X$,
+$\sum_ce_X(c)\,[1-P_{c\to X}]=\sum_ce_X(c)\,P_{c\to Y}=n_{\lw{XZY}}$ by \eqref{eq:table-formula}
+\cite{Doyle1984}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:general}\textup{(i)} and \textup{(ii)}]
+(i) Let $\gamma$ be given and let $u$ attain $G_Z(\gamma)$. A summation by parts over the edges
+that touch $Z$, with the pattern $i$ conserved at the microstates of $Z$, gives
+$\sum_ei_e(u_j-u_i)=-\sum_X\gamma_XI_X$. By the Cauchy--Schwarz inequality and
+\eqref{eq:conductance},
+\[
+\Big(\sum_X\gamma_XI_X\Big)^2\le\Big(\sum_e\frac{i_e^2}{\ell_e}\Big)\,G_Z(\gamma)\le\Big(\sum_e\frac{i_e^2}{\ell_e}\Big)\,\Theta_Z(\gamma).
+\]
+Where $\Theta_Z(\gamma)>0$ this is the stated bound; where $\Theta_Z(\gamma)=0$ it shows that a
+pattern with $\sum_X\gamma_XI_X\ne0$ does not exist. For two doors,
+$\sum_X\gamma_XI_X=I_Xx$ with $x=\gamma_X-\gamma_Y$, and the proof of
+Lemma~\ref{lem:conductance} gives $\Theta_Z\ge\Lm(n,n')\,x^2$ with equality at $x=\ln(n'/n)$, or
+in the limit $x\to0$ if $n=n'$; hence the supremum is $I_X^2/\Lm(n,n')$.
+
+(ii) An edge of the boundary $\{X,Y\}$ touches $X$ and $Y$, an edge inside $Z$ touches only $Z$,
+and $\omega_Z\le1$. With $\epsilon_e=i_e^2/\ell_e$,
+\[
+\sum_e\epsilon_e\ \ge\ \sum_Z\omega_Z\!\!\sum_{e\text{ touching }Z}\!\!\epsilon_e+\sum_{\{X,Y\}}(1-\omega_X-\omega_Y)\sum_{e\in\{X,Y\}}\epsilon_e .
+\]
+The first sum is bounded by (i). On a boundary, $\sum_e\epsilon_e\ge I_b^2/\sum_e\ell_e\ge I_b^2/\Lm_b$
+by the Cauchy--Schwarz inequality and Lemma~\ref{lem:logmean}. The stationary currents are
+admissible in the definition of $\scirc$ and have the net currents $J_b$, and
+$Q_0(J)=\sum_bJ_b^2/\Lm_b=\Sone$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ring}]
+Every conserved pattern on a ring has the same net current across all boundaries. Apply
+Proposition~\ref{prop:general}(ii) to the conserved pattern with unit current around the ring and
+the least Joule heat $1/G$: for every packing,
+$1/G\ge\sum_b(1-\omega_X-\omega_Y)/\Lm_b+\sum_Z\omega_Z/\Lm^Z$, where $\Lm^Z$ is the logarithmic mean
+of the two passage rates of $Z$. Multiplying by $J$ and using $J/\Lm_b=f_b$ and $J/\Lm^Z=f^Z$
+(Lemma~\ref{lem:logmean}) gives $J/G\ge\sum_bf_b+\sum_Z\omega_Zh_Z$, and the maximum over the
+packings is \eqref{eq:fring}. The other inequalities are Theorem~\ref{thm:force} and
+$\scirc=J^2/G$.
+
+\emph{The explicit form.} A linear function attains its maximum over the polytope $P$ of the
+packings at a vertex. We show that the vertices are the indicator vectors of collections of
+pairwise non-adjacent sets and, for odd $n$, the vector with all entries $\tfrac12$. Let $\omega$
+be a vertex, $U$ the set of indices with $0<\omega_Z<\tfrac12$ and $V$ the set of those with
+$\tfrac12<\omega_Z<1$. If two neighbours satisfy $\omega_Z+\omega_{Z'}=1$, then either both lie
+outside $U\cup V$ or one lies in $U$ and the other in $V$. The vectors
+$\omega\pm\delta(\bone_U-\bone_V)$ therefore lie in $P$ for small $\delta>0$, and $\omega$ is their
+midpoint, so $U\cup V$ is empty and $\omega_Z\in\{0,\tfrac12,1\}$. Let $H$ be the set of indices
+with $\omega_Z=\tfrac12$. If $H$ is neither empty nor the whole ring, it contains a maximal arc,
+whose two outer neighbours have $\omega=0$, because $\omega=1$ next to $\omega=\tfrac12$ violates a
+constraint. Changing $\omega$ along the arc by $\pm\delta$ with alternating signs keeps all
+constraints, so $\omega$ is not a vertex. If $H$ is the whole ring and $n$ is even, the same
+alternating change applies. Hence either $H$ is empty and $\omega$ is the indicator of a
+collection $S$ of pairwise non-adjacent sets, or $n$ is odd and $\omega\equiv\tfrac12$. For
+$\omega=\bone_S$ the bound is
+$\sum_bf_b+\sum_{Z\in S}(f^Z-f_{Z-}-f_{Z+})=\sum_{Z\in S}f^Z+\sum_{b\text{ not touching }S}f_b$,
+because non-adjacent sets touch different boundaries. For $\omega\equiv\tfrac12$ it is
+$\tfrac12\sum_Zf^Z$, because every boundary touches two sets; for even $n$ this vector lies in $P$
+without being a vertex, so adding it to the candidates changes nothing. These are the entries of
+\eqref{eq:fring-vertex}.
+\end{proof}
+
+\subsection{Proof for rings without negative door covariance (Theorem~\ref{thm:attain})}\label{app:attain}
+
+\begin{lemma}[Passages through one or two microstates in series]\label{lem:chain}
+Let all passages between the doors $X$ and $Y$ of a set run through a microstate $c_1$, or through
+two microstates $c_1,c_2$ joined by an edge, where $c_1$ exchanges the fluxes $(f_0,g_0)$ with
+$X$, the last microstate exchanges $(f_2,g_2)$ with $Y$, and the edge between $c_1$ and $c_2$, if
+present, carries $(f_1,g_1)$. Here $f$ is the flux in the direction from $X$ to $Y$, all
+differences $f_r-g_r$ equal the same $J>0$, and the microstates have no further edges. Then
+\begin{equation}\label{eq:chain}
+n_{\lw{XZY}}-n_{\lw{YZX}}=J,\qquad \ln\frac{n_{\lw{XZY}}}{n_{\lw{YZX}}}=2\sum_ru_r,\qquad
+n_{\lw{XZY}}+n_{\lw{YZX}}=J\coth\Big(\sum_ru_r\Big),
+\end{equation}
+with the half-forces $u_r=\tfrac12\ln(f_r/g_r)=\artanh\big(J/(f_r+g_r)\big)$ of the two or three
+pairs of fluxes.
+\end{lemma}
+\begin{proof}
+For one microstate, factorization gives $n_{\lw{XZY}}=f_0f_2/\lambda$ and
+$n_{\lw{YZX}}=g_2g_0/\lambda$ with $\lambda=g_0+f_2$. For two microstates, \eqref{eq:series-example}
+gives $n_{\lw{XZY}}=f_0f_1f_2/S$ and $n_{\lw{YZX}}=g_2g_1g_0/S$ with
+$S=\lambda_{c_1}\lambda_{c_2}-f_1g_1=g_0g_1+g_0f_2+f_1f_2$, since $\lambda_{c_1}=g_0+f_1$ and
+$\lambda_{c_2}=g_1+f_2$. In both cases the ratio is the product of the flux ratios, and inserting
+$f_r=g_r+J$ gives the difference $J$. The third relation follows from the first two.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:attain}]
+Number the sets $Z_1,\dots,Z_n$ around the ring in the direction of the current, with indices
+modulo $n$. Let $b_i$ be the boundary between $Z_i$ and $Z_{i+1}$, with the traffic $K_i$, and let
+$P_i=K^{Z_i}$ be the passage traffic of $Z_i$. In this proof all forces are halved:
+$\alpha_i=\tfrac12f_{b_i}=\artanh(J/K_i)$, $\beta_i=\tfrac12f^{Z_i}=\artanh(J/P_i)$ and
+$q_i=\tfrac12h_{Z_i}=\beta_i-\alpha_{i-1}-\alpha_i$. By the proof of Theorem~\ref{thm:twodoor},
+$q_i\ge0$ for every $i$.
+
+\emph{Lower bounds.} By Proposition~\ref{prop:ring} every network compatible with the record has
+$\Amax\ge J/G\ge\Fring$ and $\sigma\ge J\Fring$. Without negative door covariance every boundary has
+the demand $J$ and the door cost $\cost(J,K_b)=Jf_b$, and every set has the visit cost
+$\cost(J,K^Z)=Jf^Z$, so Theorem~\ref{thm:two} gives
+$\Stwo=J\,[\sum_bf_b+\max_\omega\sum_Z\omega_Zh_Z]=J\Fring$.
+
+\emph{Allocation of the force.} Choose numbers $t_i\ge0$ with $t_{i-1}+t_i\le q_i$ for all $i$ that
+maximize $\sum_it_i$, and put
+\begin{equation}\label{eq:alloc}
+u_i=\alpha_i+t_i,\qquad v_i=q_i-t_{i-1}-t_i\ \ge0,\qquad\text{so that}\quad u_{i-1}+v_i+u_i=\beta_i .
+\end{equation}
+By the duality of linear programs, $\max\sum_it_i=\min\sum_ic_iq_i$ over the numbers $c_i\ge0$ with
+$c_i+c_{i+1}\ge1$ for all $i$. Since $q\ge0$ the minimum is attained with $c\le1$, and $\omega=1-c$
+then runs over the packings. Hence
+\begin{equation}\label{eq:limitforce}
+\begin{split}2\sum_i(u_i+v_i)&=2\sum_i\alpha_i+2\sum_iq_i-2\sum_it_i\\&=2\sum_i\alpha_i+2\max_\omega\sum_i\omega_iq_i=\Fring .\end{split}
+\end{equation}
+
+\emph{The network.} Let $k_i=J\coth u_i\le K_i$ and $\delta_i=K_i-k_i$, and for $\varepsilon>0$ let
+$\rho_i=\varepsilon\delta_i/(2\varepsilon+\delta_i)$ and
+\begin{equation}\label{eq:veps}
+v_i(\varepsilon)=\beta_i-u_{i-1}-\artanh\frac{J}{k_i+2\rho_i}\ \ge\ v_i .
+\end{equation}
+Every set $Z_i$ contains an in-port and an out-port (Fig.~\ref{fig:branches}). The out-port of
+$Z_i$ is joined to the in-port of $Z_{i+1}$ by an edge of traffic $k_i$ and current $J$. Inside
+$Z_i$ the in-port is joined to the out-port by an edge of traffic $J\coth v_i(\varepsilon)$ and
+current $J$, or the two ports are one microstate if $v_i(\varepsilon)=0$. These edges form a
+single cycle through all sets. If $\delta_i>0$, two further microstates are added, $x_i\in Z_i$
+and $y_i\in Z_{i+1}$: $x_i$ is joined to the out-port of $Z_i$ by an edge with the flux
+$\varepsilon$ in each direction and to $y_i$ by an edge with the flux $\delta_i/2$ in each
+direction, and $y_i$ has no other edge. All fluxes are positive and balanced at every microstate,
+and the network is connected.
+
+\emph{The record.} The boundary $b_i$ carries the fluxes $\tfrac12(k_i\pm J)$ of the cycle and
+$\tfrac12\delta_i$ in each direction between $x_i$ and $y_i$, in total $\tfrac12(K_i\pm J)$. The
+microstate $y_{i-1}\in Z_i$ is entered from $Z_{i-1}$ and left to $Z_{i-1}$ only, so it adds
+returns and no passages. A visit that is at the out-port of $Z_i$ and jumps to $x_i$ either comes
+back to the out-port or leaves to $y_i\in Z_{i+1}$, and a visit that enters $Z_i$ at $x_i$ from
+$y_i$ either returns to $y_i$ or reaches the out-port. By Rule~1, for the passages between
+$Z_{i-1}$ and $Z_{i+1}$ the microstate $x_i$ can therefore be removed if the fluxes between the
+out-port and $Z_{i+1}$ are both increased by
+$\varepsilon\cdot\tfrac12\delta_i/(\varepsilon+\tfrac12\delta_i)=\rho_i$. The set $Z_i$ is then as
+in Lemma~\ref{lem:chain}, with the half-forces $u_{i-1}$ toward $Z_{i-1}$, $v_i(\varepsilon)$
+inside, and $\artanh\big(J/(k_i+2\rho_i)\big)$ toward $Z_{i+1}$. By \eqref{eq:veps} they add up to
+$\beta_i$, so the passage traffic is $J\coth\beta_i=P_i$ and the passage current is $J$. The scattering matrix
+of a set with two doors is fixed by its two boundary traffics, the current and the passage
+traffic. The network thus has the given record for every $\varepsilon>0$.
+
+\emph{Its dissipation and its cycle.} The microstates $x_i,y_i$ hang on the cycle as trees. The
+cycle is therefore the only cycle of the network, the edges of the trees carry no current, and
+$\Amax$ equals the affinity of the cycle, $A(\varepsilon)=2\sum_i[u_i+v_i(\varepsilon)]$, because
+forces add along a microscopic word. The entropy production is $JA(\varepsilon)$. As
+$\varepsilon\to0$, $\rho_i\to0$ and $v_i(\varepsilon)\to v_i$, so by \eqref{eq:limitforce}
+$A(\varepsilon)\to\Fring$ and $JA(\varepsilon)\to J\Fring$. Together with the lower bounds this
+proves the three parts.
+\end{proof}
+
+\begin{figure}[t]
+\begin{wide}
+\centering
+\includegraphics{fig_branches}
+\caption{The networks that approach the least entropy production and the least cycle
+affinity on a ring of sets without negative door covariance. Two neighbouring sets are shown. One
+driven cycle (black) passes through an in-port and an out-port of every set. The part $\delta_i$ of
+the traffic of a boundary that the cycle does not carry flows between a reversible pair of
+microstates (grey), which is attached to the cycle by a weak reversible edge (dashed). The branches are trees, so the cycle is
+the only cycle of the network and the branches carry no current.}
+\label{fig:branches}
+\end{wide}
+\end{figure}
+
+The allocation \eqref{eq:alloc} places as much of the required force as possible on the
+boundaries, where it acts on the passages through two sets, and the remainder $v_i$ inside the
+sets. The construction attains the two infima when every boundary has $\delta_i=0$, that is, when
+the cycle alone carries the whole traffic of every boundary. Otherwise it needs the branches,
+and their weak edges are the reason for the limit $\varepsilon\to0$.
+
+\subsection{Proof of Proposition~\ref{prop:general}\textup{(iii)}}\label{app:generaliii}
+
+\begin{proof}
+By the proof of Theorem~\ref{thm:force}, $G(d)=\max_g[2\sum_bd_bI_b(g)-\sum_eg_e^2/\ell_e]$ over the
+conserved patterns $g$, where $I_b(g)$ are the net currents of $g$ across the boundaries. By (ii)
+these net currents have $Q_\omega<\infty$, and
+$G(d)\le\sup_I[2\sum_bd_bI_b-Q_\omega(I)]=\sup_I(\sum_bd_bI_b)^2/Q_\omega(I)$, since $Q_\omega$ is
+homogeneous of degree two. For $\omega=0$, $Q_0(I)=\sum_bI_b^2/\Lm_b$ is the Joule heat in the
+circuit that has the sets as nodes and the conductances $\Lm_b$, and the same duality on this
+circuit identifies the bound with its response to $d$. A unit electromotive force on $b$ drives a
+current through $b$ and back through the rest of the circuit, two resistances in series, so
+$1/G\ge1/\Lm_b+R_b$, and Theorem~\ref{thm:force} gives \eqref{eq:onestep-force}. On a ring every
+conserved $I$ is a multiple of the unit current around the ring, and (ii), (iii) give the bound of
+Proposition~\ref{prop:ring} for every packing.
+\end{proof}
+
+\subsection{Proofs of the statements on resolution (Propositions~\ref{prop:ends}--\ref{prop:sealed})}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ends}]
+(a) With two sets the record of any word length consists of the single rate
+$n_{\lw{AB}}=n_{\lw{BA}}$, and two microstates with this flux in each direction reproduce the
+whole label sequence at equilibrium. (b) For a single microstate, factorization gives a scattering matrix of
+rank one and $\nu_Zn_{\lw{XZX}}=n_{\lw{XZ}}n_{\lw{ZX}}$, hence $\kappa_{Z|X}=0$ and
+$D_{Z|X}=\abs{J_{XZ}}$. Every boundary is a single edge, so $\Sone=\sigma$, and
+$\Sone\le\Sdoor\le\Stwo\le\Sstar\le\sigma$ gives the equalities. For
+a single cycle every excess passage force vanishes, since forces add in series, and
+$\Fring=\sum_bf_b$ is the affinity of the cycle, which is also $J/G=J\sum_e1/\ell_e$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ladder}]
+(a) A refinement splits boundaries, which cannot lower their cost by
+Lemma~\ref{lem:merging}, and adds boundaries with non-negative costs. A network that reproduces the
+label sequence of a partition reproduces the label sequence of every coarsening, so the networks
+compatible with the fine sequence are among those compatible with the coarse one. (b) Take a single driven cycle through six microstates,
+$x\to a_+\to b_+\to y\to b_-\to a_-\to x$, with the flux $4$ along the cycle and $1$ against it on
+every edge, and attach to each of $a_\pm$ and $b_\pm$ one further microstate by an edge with the
+flux $7$ in each direction. The fine partition consists of $X=\{x\}$, $Y=\{y\}$, $Z_1$ and $Z_2$,
+where $Z_1$ contains $a_+$, $a_-$ and the two microstates attached to $b_\pm$, and $Z_2$ contains
+$b_+$, $b_-$ and the two microstates attached to $a_\pm$. The coarse partition merges $Z_1$ and
+$Z_2$ into $Z$. By \eqref{eq:table-formula} the scattering matrices are
+\[
+N^{Z_1}=\frac13\begin{pmatrix}2&13\\13&86\end{pmatrix},\qquad
+N^{Z_2}=\frac13\begin{pmatrix}86&13\\13&2\end{pmatrix},\qquad
+N^{Z}=\frac1{21}\begin{pmatrix}40&65\\65&40\end{pmatrix},
+\]
+with the doors $(X,Z_2)$, $(Z_1,Y)$ and $(X,Y)$. All net currents vanish in both partitions. In the
+fine partition $X$ and $Y$ have one door each, and the scattering matrices of $Z_1$ and $Z_2$ are symmetric
+with $13^2\le2\cdot86$, so the record is compatible with equilibrium by Theorem~\ref{thm:eq}, and
+$\Sstar=0$. In the coarse partition the scattering matrix of $Z$ has more passages than returns: with
+$\nu_Z=10$ and the traffic $10$ at each door, $D_Z^2=100-4\cdot10\cdot\tfrac{40}{21}=\tfrac{500}{21}$
+and $\Sdoor=2\,\cost(D_Z,10)>0$. (c) Every $\Stwo(\mathcal Q)$ is a lower bound on $\sigma$. A
+coarsening of $\Pp$ is a coarsening of every refinement of $\Pp$, so the maximum is taken over a
+growing family. The two ends follow from Proposition~\ref{prop:ends}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sealed}]
+The rates of the jumps of $x$ do not depend on $y$, so $x(t)$ is by itself a Markov process with
+these rates \cite{Kemeny1976finite}, whatever the dynamics of $y$, and the labels are a function of
+$x(t)$. The two components are independent, the stationary distribution is a product, and every
+edge changes one component, so the entropy production is the sum of those of the two components.
+\end{proof}

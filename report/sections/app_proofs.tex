@@ -1,0 +1,472 @@
+\section{Proofs of the statements}\label{app:proofs}
+\renewcommand{\thetheorem}{A.\arabic{theorem}}\setcounter{theorem}{0}
+
+The proofs follow the order of the main text. Throughout, a network is described by its stationary
+fluxes $\phi_{ij}$. These fluxes are positive in both directions on every edge and balanced at every
+microstate. The rates of words do not depend on the occupations of the microstates (Section~\ref{sec:tables}). As in
+Section~\ref{sec:pictograms}, $\lambda_i=\sum_j\phi_{ij}$ is the visit rate of the microstate $i$.
+
+\subsection{Proof of the merging lemma (Lemma~\ref{lem:merging})}
+
+\begin{lemma}[Pooling]\label{lem:pooling}
+Let the edges of a family have the fluxes $x_e,y_e>0$ in orientations fixed in advance, and let
+$K=\sum_e(x_e+y_e)$ be their total traffic, $J=\sum_e(x_e-y_e)$ their total current and
+$\Omega=2\sum_e\sqrt{x_ey_e}$ their \defn{overlap}. Then
+\begin{equation}\label{eq:pooling}
+\sum_e(x_e-y_e)\ln\frac{x_e}{y_e}\ \ge\ \cost\big(\sqrt{K^2-\Omega^2},\,K\big)\ \ge\ \cost\big(\abs J,K\big).
+\end{equation}
+\end{lemma}
+\begin{proof}
+An edge with traffic $\tau_e=x_e+y_e$ has $\abs{x_e-y_e}=\tau_e\sqrt{1-z_e^2}$ with
+$z_e=2\sqrt{x_ey_e}/\tau_e\in(0,1]$, so its entropy production is $\tau_e\,g(z_e)$ with
+$g(z)=\psi(\sqrt{1-z^2})$. The function $g$ is decreasing and strictly convex on $(0,1]$: with
+$s=\sqrt{1-z^2}$ one finds $g'(z)=-2z\artanh(s)/s-2/z<0$ and
+$g''(z)=2\,[\,s/(1-s^2)-\artanh s\,]/s^3>0$, because $\artanh s=\int_0^s\dd t/(1-t^2)<s/(1-s^2)$.
+Jensen's inequality with the weights $\tau_e/K$ gives
+$\sum_e\tau_eg(z_e)\ge K\,g(\Omega/K)=\cost(\sqrt{K^2-\Omega^2},K)$, since $\sum_e\tau_ez_e=\Omega$.
+For the second inequality, the Cauchy--Schwarz inequality gives
+$\Omega\le2\sqrt{\sum_ex_e\sum_ey_e}=\sqrt{K^2-J^2}$, and $\cost$ increases with its first argument.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:merging}]
+With $x_e,y_e=\tfrac12(\tau_e\pm j_e)$ the left-hand side of \eqref{eq:merging} is that of
+\eqref{eq:pooling}. Equality requires equality in Jensen's inequality, that is, equal $z_e$, and in
+the Cauchy--Schwarz inequality, that is, equal ratios $x_e/y_e$; together this means equal biases.
+\end{proof}
+
+\begin{lemma}[Jeffreys divergence]\label{lem:mismatch}
+For probability distributions $p,q$ on the doors of a set:
+\textup{(i)} $\mis(p,q)\ge0$, with equality if and only if $p=q$, and $\mis$ is jointly convex;
+\textup{(ii)} $\mis$ does not increase if several doors are merged into one, so that their
+probabilities are added;
+\textup{(iii)} $\mis(p,q)=\sum_{\{X,Y\}}\big[p(X)q(Y)-p(Y)q(X)\big]\ln\dfrac{p(X)\,q(Y)}{p(Y)\,q(X)}$, the
+sum running over the pairs of doors;
+\textup{(iv)} $\mis(p,q)\ge\big(\sum_X\abs{p(X)-q(X)}\big)^2$.
+\end{lemma}
+\begin{proof}
+(i) Each term $(a-b)\ln(a/b)=a\ln(a/b)+b\ln(b/a)$ is non-negative, vanishes only for $a=b$, and is
+jointly convex in $(a,b)$. (ii) is Lemma~\ref{lem:merging} for edges with the fluxes $p(X),q(X)$.
+(iii) With $g=\ln(p/q)$, the sum over ordered pairs
+$\sum_{X,Y}p(X)q(Y)[g(X)-g(Y)]$ equals $\sum_Xp(X)g(X)-\sum_Yq(Y)g(Y)=\mis(p,q)$, and collecting
+the two orders of each pair gives the stated form. (iv) The logarithmic mean is at least the
+harmonic mean, $\ln(a/b)\ge2(a-b)/(a+b)$ for $a\ge b$, so $(a-b)\ln(a/b)\ge2(a-b)^2/(a+b)$ in
+either order; summing over the doors and applying the Cauchy--Schwarz inequality with the weights
+$p(X)+q(X)$, which add up to two,
+\[
+\mis(p,q)\ \ge\ 2\sum_X\frac{\big[p(X)-q(X)\big]^2}{p(X)+q(X)}\ \ge\ \Big(\sum_X\abs{p(X)-q(X)}\Big)^2 .\qedhere
+\]
+\end{proof}
+
+In the language of Section~\ref{sec:pictograms}, (iii) says that the entropy production of a
+microstate, summed over its doors, equals the irreversibility of its passages, the last mark of
+\eqref{eq:marks}, summed over the pairs of doors. For a microstate $c$ with the rates $n_{\lw{X}c\lw{Y}}=\lambda\,p(X)\,q(Y)$ the identity reads
+\begin{equation}\label{eq:dsym-pairs}
+\lambda\,\mis(p,q)=\sum_{\{X,Y\}}J^c_{XY}\,f^c_{XY} .
+\end{equation}
+
+\subsection{Proofs for one set (Theorems~\ref{thm:relay}--\ref{thm:eq} and Proposition~\ref{prop:manydoors})}\label{app:set}
+
+\begin{proof}[Proof of Theorem~\ref{thm:relay}]
+\emph{One step.} Let $s\in Z$ have at least one neighbour in $Z$. For a neighbour $i$ of $s$ write
+$x_i=\phi_{is}$ and $y_i=\phi_{si}$, so that $\lambda_s=\sum_ix_i=\sum_iy_i$. Let $V$ be the set of
+neighbours of $s$ inside $Z$ and $U$ the set of those outside, and
+$A_U=\sum_{i\in U}x_i$, $B_U=\sum_{i\in U}y_i$. By Rule~1 the word $isk$ has the rate
+$w_{ik}=x_iy_k/\lambda_s$. Define new fluxes as follows: (1) remove $s$; (2) for every ordered pair
+of distinct neighbours $(i,k)$ with $i\in V$ or $k\in V$, add $w_{ik}$ to $\phi_{ik}$; (3) if $U$
+is not empty, add one microstate $s'$ to $Z$, joined to the microstates of $U$ only, with
+$\phi_{is'}=x_iB_U/\lambda_s$ and $\phi_{s'i}=y_iA_U/\lambda_s$.
+
+\emph{Balance.} A neighbour $i\in V$ loses the outflow $x_i$ and the inflow $y_i$ and gains the
+outflow $x_i(\lambda_s-y_i)/\lambda_s$ and the inflow $(\lambda_s-x_i)y_i/\lambda_s$; outflow minus
+inflow is unchanged. A neighbour $i\in U$ gains the outflow $x_i(\lambda_s-B_U)/\lambda_s$ to $V$
+and $x_iB_U/\lambda_s$ to $s'$, in total $x_i$, and likewise the inflow $y_i$. The microstate $s'$
+has the inflow and the outflow $A_UB_U/\lambda_s$. Every new flux has a positive reverse, because
+$x_i>0$ if and only if $y_i>0$. The new network is connected: $V$ is not empty, every neighbour of $s$
+is now adjacent to every microstate of $V$, and $s'$ is adjacent to every microstate of $U$.
+
+\emph{The label sequence.} In the original process, after a jump $i\to s$ the next jump leads to
+$k$ with probability $y_k/\lambda_s$ independently of $i$. Edit every trajectory as follows: a
+passage $i\to s\to k$ with $i\in V$ or $k\in V$ is replaced by the direct jump $i\to k$, or deleted
+if $i=k$; a passage with $i,k\in U$ is kept, and its middle microstate is renamed $s'$. The edited
+sequence of jumps is a Markov chain on the new set of microstates, because the exit $k$ of a
+passage is independent of the past, a deleted passage only repeats the microstate $i$, and a kept
+passage leaves $s'$ toward $k$ with probability $y_k/B_U$ whatever the past. Its jumps have the
+new fluxes as rates: the direct jump $i\to k$ occurs at the rate $\phi_{ik}+w_{ik}$, the jump
+$i\to s'$ at the rate $x_iB_U/\lambda_s$, at which $s$ is entered from $i$ and then left toward
+$U$. The edit never changes the label sequence: $s$ and $s'$ carry the label $Z$, and in every
+replaced passage at least one of $i,k$ carries the label $Z$ as well, so the passage lies inside
+one visit to $Z$ before and after the edit. The label sequences of the two networks therefore have
+the same law.
+
+\emph{Entropy production.} Since $\ln(w_{ik}/w_{ki})=\ln(x_i/y_i)-\ln(x_k/y_k)$,
+\begin{equation}\label{eq:star-identity}
+\sum_{\{i,k\}}(w_{ik}-w_{ki})\ln\frac{w_{ik}}{w_{ki}}=\sum_i(x_i-y_i)\ln\frac{x_i}{y_i},
+\end{equation}
+which is the entropy production of the removed edges of $s$; this is \eqref{eq:dsym-pairs} for the
+microstate $s$ with its neighbours as doors. The pairs with $i,k\in U$ contribute
+$\sum_{i\in U}\frac{x_iB_U-y_iA_U}{\lambda_s}\ln\frac{x_i}{y_i}$ to the left-hand side, and this
+equals the entropy production of the edges of $s'$, because the additional term
+$\ln(B_U/A_U)\sum_{i\in U}(x_iB_U-y_iA_U)/\lambda_s$ vanishes. The other pairs are transfers that
+are added to an edge $\{i,k\}$, and by Lemma~\ref{lem:merging} an edge with the fluxes
+$\phi_{ik}+w_{ik}$ and $\phi_{ki}+w_{ki}$ produces at most the sum of the two separate entropy
+productions. Hence the total does not increase. Only edges with an end in $Z$ were changed.
+
+\emph{Termination.} The removed microstate had a neighbour in $Z$, the new microstate $s'$ has
+none, and no microstate acquires its first neighbour in $Z$, since new edges inside $Z$ join
+microstates of $V$, which were neighbours of $s$. The number of microstates of $Z$ with a
+neighbour in $Z$ thus drops by at least one per step, and after finitely many steps $Z$ has no
+internal edge. Fluxes between microstates outside $Z$ are never changed, so sets treated earlier
+remain without internal edges.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:vcost}]
+Apply Theorem~\ref{thm:relay} to $Z$. This changes neither $N^Z$ nor the edges without an end in
+$Z$, and it does not increase the total entropy production, so it does not increase $\sigma_Z$. In
+the reduced network every microstate $c$ of $Z$ is a relay, with
+$\lambda_cp_c(X)=\sum_{j\in X}\phi_{jc}$ and $\lambda_cq_c(X)=\sum_{j\in X}\phi_{cj}$, and
+$\sigma_Z=\sum_{c\in Z}\sum_{j\notin Z}(\phi_{jc}-\phi_{cj})\ln(\phi_{jc}/\phi_{cj})$. Merging, for
+every relay, its edges to the microstates of the same set lowers the inner sum to
+$\lambda_c\mis(p_c,q_c)$ (Lemma~\ref{lem:merging}). Every visit to $Z$ is a visit to one relay, so
+the relays form a mixture with the matrix $N^Z$ (Rule~2), and $\sigma_Z\ge\vcost(N^Z)$.
+
+Conversely, let a mixture with the matrix $N^Z$ and a finite cost be given, so that $p_c(X)>0$
+if and only if $q_c(X)>0$. Take one microstate $x_X$ for every door $X$, and join every relay $c$ to
+$x_X$ by an edge with the fluxes $\lambda_cp_c(X)$ into $c$ and $\lambda_cq_c(X)$ out of it. The
+relays are balanced. The microstate $x_X$ receives $n_{\lw{ZX}}$ and sends $n_{\lw{XZ}}$; since
+$\sum_X(n_{\lw{ZX}}-n_{\lw{XZ}})=0$, edges among the microstates $x_X$, which do not touch $Z$, can
+carry the differences and make the network balanced and connected. In this network $Z$ has the
+matrix $N^Z$, and $\sigma_Z=\sum_c\lambda_c\mis(p_c,q_c)$, because every door of every relay is a
+single edge.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:twodoor}]
+Write $r_X=n_{\lw{XZX}}$, $r_Y=n_{\lw{YZY}}$, $t=n_{\lw{XZY}}$, $t'=n_{\lw{YZX}}$, so that
+$K^Z=t+t'$ and $J=t-t'$, and $a=K_{XZ}=2r_X+K^Z$, $b=K_{ZY}=2r_Y+K^Z$.
+
+\emph{Lower bound.} In a mixture, the relay $c$ has the passage rates $x_c=\lambda_cp_c(X)q_c(Y)$
+and $y_c=\lambda_cp_c(Y)q_c(X)$ and the return rates $\rho_c=\lambda_cp_c(X)q_c(X)$ and
+$\rho'_c=\lambda_cp_c(Y)q_c(Y)$, with $x_cy_c=\rho_c\rho'_c$. By \eqref{eq:dsym-pairs} its cost is
+$(x_c-y_c)\ln(x_c/y_c)$, the entropy production of an edge with the fluxes $x_c,y_c$. These edges
+have the total traffic $K^Z$, and their overlap is bounded in two ways by the Cauchy--Schwarz
+inequality:
+\[
+\Omega=2\sum_c\sqrt{x_cy_c}\le2\sqrt{\textstyle\sum_cx_c\sum_cy_c}=\sqrt{(K^Z)^2-J^2},\qquad
+\Omega=2\sum_c\sqrt{\rho_c\rho'_c}\le2\sqrt{r_Xr_Y}.
+\]
+Hence $(K^Z)^2-\Omega^2\ge D_Z^2$, and Lemma~\ref{lem:pooling} gives the cost at least
+$\cost(D_Z,K^Z)$.
+
+\emph{Attainment.} If $(K^Z)^2-4r_Xr_Y>J^2$, then $D_Z^2=(K^Z)^2-4r_Xr_Y$, and the two matrices
+\begin{equation}\label{eq:lanes}
+\frac{1\pm J/D_Z}{2}\begin{pmatrix}r_X&\tfrac12(K^Z\pm D_Z)\\[2pt]\tfrac12(K^Z\mp D_Z)&r_Y\end{pmatrix}
+\end{equation}
+have non-negative entries and rank one, because $4r_Xr_Y=(K^Z)^2-D_Z^2$, and they sum to $N^Z$.
+The two relays with these matrices have the passage ratios $(K^Z+D_Z)/(K^Z-D_Z)$ and its inverse
+and the passage currents $\pm\tfrac12(1\pm J/D_Z)\,D_Z$, so their costs add up to
+$D_Z\ln[(K^Z+D_Z)/(K^Z-D_Z)]=\cost(D_Z,K^Z)$. Otherwise $D_Z=\abs J$ and $r_Xr_Y\ge tt'$. If
+$t,t'>0$, take the relay with the matrix of rank one that has the entries $r_X,t,t',tt'/r_X$,
+whose cost is $(t-t')\ln(t/t')=\cost(\abs J,K^Z)$, and a relay that only returns through $Y$, with
+the rate $r_Y-tt'/r_X\ge0$ and no cost. If $t=t'=0$ the matrix is diagonal and two relays that only
+return cost nothing. In the remaining degenerate cases, in which only one passage rate vanishes
+or $r_Xr_Y=0<tt'$, one has $D_Z=K^Z>0$, and the lower bound shows that both sides of
+\eqref{eq:twodoor} are infinite.
+
+\emph{The second form of $D_Z$.}
+$\nu_Z^2\kappa_{Z|X}=\nu_Zr_X-(r_X+t)(r_X+t')=r_Xr_Y-tt'$, the same for the door $Y$, and
+$(K^Z)^2-4r_Xr_Y=J^2+4tt'-4r_Xr_Y=J^2-4\nu_Z^2\kappa_Z$. The same number is obtained at each door
+from the jump rates between the sets: $K_{XZ}^2-4\nu_Zr_X=J^2+4(r_X+t)(r_X+t')-4\nu_Zr_X=J^2-4\nu_Z^2\kappa_Z$.
+Hence both doors of $Z$ have the demand \eqref{eq:demand} equal to $D_Z$.
+
+\emph{The two regimes.} Since $ab=4r_Xr_Y+2K^Z(r_X+r_Y)+(K^Z)^2$,
+\begin{equation}\label{eq:kab}
+K^Z(a+b)-ab=(K^Z)^2-4r_Xr_Y=J^2-4\nu_Z^2\kappa_Z .
+\end{equation}
+If $\kappa_Z<0$ this equals $D_Z^2$, so $D_Z/K^Z=D_Z(a+b)/(ab+D_Z^2)$, which is the addition
+theorem $\artanh(D_Z/K^Z)=\artanh(D_Z/a)+\artanh(D_Z/b)$; hence
+$\cost(D_Z,K^Z)=\cost(D_Z,a)+\cost(D_Z,b)$. If $J\ne0$, \eqref{eq:kab} shows that $\kappa_Z\ge0$ is
+equivalent to $K^Z\le(ab+J^2)/(a+b)=\abs J\coth[\artanh(\abs J/a)+\artanh(\abs J/b)]$, that is, to
+$\abs{f^Z}\ge\abs{f_{XZ}}+\abs{f_{ZY}}$, with equality if and only if $\kappa_Z=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eq}]
+(a) Let an equilibrium network have the record. Theorem~\ref{thm:relay} does not increase the
+entropy production, so the reduced network is at equilibrium as well, and every edge of every
+relay has equal fluxes. Then $p_c=q_c$ for every relay, all net currents vanish, and
+$N^Z=\sum_c\lambda_cp_cp_c^{\mathsf T}$.
+
+Conversely, let all net currents vanish and $N^Z=\sum_c\lambda_cp_cp_c^{\mathsf T}$ for every set.
+Give every set $Z$ one microstate per term $c$, and join the microstate $c$ of $Z$ to the
+microstate $c'$ of a neighbour $X$ by an edge with the flux
+$\lambda_cp_c(X)\,\lambda_{c'}p_{c'}(Z)/n_{\lw{XZ}}$ in each direction. Since
+$\sum_c\lambda_cp_c(X)=n_{\lw{XZ}}=n_{\lw{ZX}}=\sum_{c'}\lambda_{c'}p_{c'}(Z)$, the microstate $c$
+exchanges the flux $\lambda_cp_c(X)$ with $X$ in each direction. The network is balanced, all its
+edges have equal fluxes, and it has the given scattering matrices. It is also connected. Say that a microstate
+of $Z$ is attached to the door $Z|X$ if it has an edge to $X$. All microstates attached to $Z|X$
+are joined to all microstates attached to $X|Z$, and some microstate is attached to both $Z|X$ and
+$Z|Y$ whenever $n_{\lw{XZY}}>0$. Consider the graph whose vertices are the doors, with a link
+between $Z|X$ and $X|Z$ for every boundary and a link between $Z|X$ and $Z|Y$ whenever
+$n_{\lw{XZY}}>0$. It depends on the record only, and the constructed network is connected if this
+graph is. The graph is connected because the record is that of a connected network: in the form
+of that network without internal edges, two adjacent microstates are attached to the two doors of
+one boundary, and the doors to which one relay is attached are pairwise linked.
+
+(b) A matrix of the form $\sum_c\lambda_cp_cp_c^{\mathsf T}$ is a mixture with $p_c=q_c$ and has
+$\vcost=0$. Conversely, let mixtures with the matrix $N^Z$ have costs that tend to zero. Regard
+them as measures $\mu_k$ of mass $\nu_Z$ on the compact set of pairs $(p,q)$ and extract a weakly
+convergent subsequence with limit $\mu$. Since $\mis$ is non-negative and lower semicontinuous,
+$\mu$ is carried by the pairs with $p=q$, and
+$N^Z=\int pq^{\mathsf T}\dd\mu=\int pp^{\mathsf T}\dd\mu$, which is symmetric and completely
+positive (by Carath\'eodory's theorem a finite mixture suffices). A record that is not compatible
+with equilibrium has a non-zero net current or a scattering matrix that is not symmetric and
+completely positive. In the first case $\Sstar\ge\Sone>0$, and in the second
+$\Sstar\ge\sigma_Z\ge\vcost(N^Z)>0$ for every compatible network.
+
+(c) For $N^Z=\sum_c\lambda_cp_cp_c^{\mathsf T}$ the Cauchy--Schwarz inequality gives
+$n_{\lw{XZY}}^2\le n_{\lw{XZX}}n_{\lw{YZY}}$, and $\kappa_{Z|X}$ is the variance of $p_c(X)$ under
+the weights $\lambda_c/\nu_Z$. For two doors, sufficiency follows from (b) and
+Theorem~\ref{thm:twodoor}: $\vcost=\cost(D_Z,K^Z)$ vanishes if and only if $J=0$ and
+$(K^Z)^2\le4n_{\lw{XZX}}n_{\lw{YZY}}$. The statement for at most four doors is a classical theorem
+on completely positive matrices \cite{Maxfield1962,Berman2003}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:manydoors}]
+(a) By \eqref{eq:dsym-pairs} the cost of a mixture is a sum, over the pairs of doors, of the
+entropy productions of edges with the fluxes $x_c=\lambda_cp_c(X)q_c(Y)$ and
+$y_c=\lambda_cp_c(Y)q_c(X)$. For each pair these edges have the total traffic $K^Z_{XY}$, the total
+current $J^Z_{XY}$ and, as in the proof of Theorem~\ref{thm:twodoor}, an overlap of at most
+$2\sqrt{n_{\lw{XZX}}n_{\lw{YZY}}}$; Lemma~\ref{lem:pooling} gives \eqref{eq:pairwise}.
+
+(b) For probability vectors $p,q$ put $s=\tfrac12(p+q)$ and $d=p-q$, so that
+$p^{\mathsf T}Hq=s^{\mathsf T}Hs-\tfrac14d^{\mathsf T}Hd$. The first term is non-negative because
+$s$ has non-negative entries, and $d^{\mathsf T}Hd\le(\sum_X\abs{d_X})^2\le\mis(p,q)$ because
+$\abs{H_{XY}}\le1$ and by Lemma~\ref{lem:mismatch}(iv). Hence $-4\,p^{\mathsf T}Hq\le\mis(p,q)$ for
+every pair of distributions, and for a mixture with the matrix $N^Z$,
+$-4\sum_{X,Y}H_{XY}n_{\lw{XZY}}=-4\sum_c\lambda_c\,p_c^{\mathsf T}Hq_c\le\sum_c\lambda_c\mis(p_c,q_c)$;
+the infimum over mixtures gives \eqref{eq:feature}. For \eqref{eq:featurecov} let $g$ have its
+values in an interval of length one with midpoint $m$, and let $x_c=\sum_Xg_Xp_c(X)$ and
+$y_c=\sum_Xg_Xq_c(X)$ be the mean of $g$ at the entry and at the exit of the relay $c$. Then
+$\abs{x_c-y_c}=\big|\sum_X(g_X-m)[p_c(X)-q_c(X)]\big|\le\tfrac12\sum_X\abs{p_c(X)-q_c(X)}$, so
+$\mis(p_c,q_c)\ge4(x_c-y_c)^2$ by Lemma~\ref{lem:mismatch}(iv). With the weights
+$w_c=\lambda_c/\nu_Z$, which add up to one, the cost of the mixture is at least
+\[
+\begin{aligned}4\nu_Z\,\mathrm E_w\big[(x-y)^2\big]\ &\ge\ 4\nu_Z\operatorname{Var}_w(x-y)
+=4\nu_Z\big[\operatorname{Var}_w(x+y)-4\operatorname{Cov}_w(x,y)\big]\\&\ge\ -16\,\nu_Z\operatorname{Cov}_w(x,y).\end{aligned}
+\]
+Within one relay the entry and the exit are independent, so $\mathrm E_w[xy]$ is the mean of
+$g(\text{entry})\,g(\text{exit})$ over the visits to $Z$, while $\mathrm E_w[x]$ and $\mathrm E_w[y]$
+are the means of $g$ at entry and at exit; hence $\operatorname{Cov}_w(x,y)$ is the covariance over
+visits. The indicator of one door takes its values in $[0,1]$ and gives $\kappa_{Z|X}$.
+
+(c) If doors are merged, a mixture for the original matrix becomes a mixture for the merged matrix
+when the entries of $p_c$ and of $q_c$ are added in the same way, and its cost does not increase
+(Lemma~\ref{lem:mismatch}).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:frustrated}]
+The scattering matrix has $n_{\lw{XZX}}=1$, $n_{\lw{XZY}}=a$ for adjacent doors and $n_{\lw{XZY}}=0$ otherwise.
+It is symmetric, every entry rate and every exit rate is $1+2a$, $\nu_Z=5(1+2a)$ and
+$\kappa_{Z|X}=1/\nu_Z-(1+2a)^2/\nu_Z^2=1/\nu_Z-1/25$, which is positive for $a<2$. The matrix is a
+circulant, with the
+eigenvalues $1+2a\cos(2\pi k/5)$, $k=0,\dots,4$; the least is $1-a(1+\sqrt5)/2$, which is
+non-negative if and only if $a\le(\sqrt5-1)/2$. Every pair of adjacent doors has $K^Z_{XY}=2a$ and
+$J^Z_{XY}=0$, so $D^Z_{XY}=0$ for $a\le1$, while a pair that is not adjacent has no passages: the
+pairwise bound vanishes. If both $H$ and the scattering matrix are positive semidefinite then
+$\sum_{X,Y}H_{XY}n_{\lw{XZY}}\ge0$, and \eqref{eq:feature} gives no positive bound.
+
+Consider a mixture of finite cost. A relay whose entry and exit distributions have different
+supports has infinite Jeffreys divergence, so $p_c$ and $q_c$ have the same support, and since
+$n_{\lw{XZY}}=0$ for doors that are not adjacent this support is one door or two adjacent doors.
+The mixture therefore splits into relays carried by a single door, which cost nothing, and five
+parts, one for each pair of adjacent doors. The part of a pair reproduces a scattering matrix with two doors
+whose passage rates are $a$ in both directions and whose return rates $r,r'$ at the two ends are
+free, except that the two parts that share a door use at that door return rates that add up to at
+most $n_{\lw{XZX}}=1$. By Theorem~\ref{thm:twodoor} the cheapest part with given return rates costs
+$\cost\big(\sqrt{(4a^2-4rr')_+},\,2a\big)$, which decreases in $r$ and in $r'$ and is convex in
+them, because the visit cost is a convex function of the matrix: a convex combination of two
+mixtures is a mixture of the combined matrix. The constraints on the ten return rates are invariant
+under the rotations and the reflections of the ring, so averaging an admissible choice over this
+group gives an admissible choice that costs no more and has all ten rates equal; their common value
+is at most $\tfrac12$, and by monotonicity the value $\tfrac12$ is optimal. Each part then costs
+$\cost(\sqrt{4a^2-1},2a)$, which is \eqref{eq:frustrated} for $a>\tfrac12$. For $a\le\tfrac12$ the
+five parts with $r=r'=\tfrac12$ are symmetric positive semidefinite matrices of two doors, hence
+completely positive by Theorem~\ref{thm:eq}(c), and so is their sum, so the visit cost vanishes.
+Finally the Horn matrix is copositive without being positive semidefinite
+\cite{Hall1963,Berman2003} and has $\abs{H_{XY}}=1$, and for this matrix
+$-4\sum_{X,Y}H_{XY}n_{\lw{XZY}}=-4\,(5-10a)$.
+\end{proof}
+
+\subsection{Proof of the door bound (Theorem~\ref{thm:door})}
+
+\begin{lemma}[Overlap of a boundary]\label{lem:overlap}
+In a network without edges inside sets, the overlap $\Omega_{XZ}=2\sum_e\sqrt{\phi_e\phi'_e}$ of
+the edges of a boundary $\{X,Z\}$, with $\phi_e,\phi'_e$ the two fluxes of the edge $e$, satisfies
+\begin{equation}\label{eq:overlap}
+\Omega_{XZ}^2\le4\,\nu_Z\,n_{\lw{XZX}},\qquad\Omega_{XZ}^2\le4\,\nu_X\,n_{\lw{ZXZ}},\qquad\Omega_{XZ}^2\le K_{XZ}^2-J_{XZ}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+A relay $c$ of $Z$ exchanges with $X$ the fluxes $\lambda_cp_c(X)$ inward and $\lambda_cq_c(X)$
+outward, summed over its edges to $X$, so by the Cauchy--Schwarz inequality the geometric means of
+the two fluxes of these edges add up to at most $\lambda_c\sqrt{p_c(X)q_c(X)}$. A second
+application gives
+\[
+\sum_c\lambda_c\sqrt{p_c(X)q_c(X)}\le\sqrt{\textstyle\sum_c\lambda_c}\ \sqrt{\textstyle\sum_c\lambda_cp_c(X)q_c(X)}=\sqrt{\nu_Z\,n_{\lw{XZX}}}\,,
+\]
+because every visit to $Z$ is a visit to one relay. This is the first bound; the second is the
+same from the side of $X$, and the third is the Cauchy--Schwarz inequality for all edges of the
+boundary.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:door}]
+By Theorem~\ref{thm:relay} there is a network without edges inside sets that has the same record
+and an entropy production $\sigma'\le\sigma$. All its edges lie on boundaries. For the edges of a
+boundary $\{X,Y\}$, Lemma~\ref{lem:pooling} gives an entropy production of at least
+$\cost\big(\sqrt{K_{XY}^2-\Omega_{XY}^2},K_{XY}\big)$, and by Lemma~\ref{lem:overlap}
+\[
+K_{XY}^2-\Omega_{XY}^2\ \ge\ \max\big\{J_{XY}^2,\ K_{XY}^2-4\nu_Xn_{\lw{YXY}},\ K_{XY}^2-4\nu_Yn_{\lw{XYX}}\big\}=D_{XY}^2 .
+\]
+Since $\cost$ increases with its first argument, $\sigma\ge\sigma'\ge\Sdoor$. The two forms of the
+demand in \eqref{eq:demand} agree because
+$K_{XZ}^2-4\nu_Zn_{\lw{XZX}}=J_{XZ}^2+4n_{\lw{XZ}}n_{\lw{ZX}}-4\nu_Zn_{\lw{XZX}}=J_{XZ}^2-4\nu_Z^2\kappa_{Z|X}$.
+Finally $D_{XY}\ge\abs{J_{XY}}$, with equality if and only if neither door of the boundary has a
+negative covariance, and $\cost$ increases strictly with its first argument, which gives
+$\Sdoor\ge\Sone$ and the case of equality.
+\end{proof}
+
+\subsection{Proof of the formula for $\Sstar$ (Theorem~\ref{thm:sstar})}\label{app:exact}
+
+\paragraph{The convex order of measures.} The measures in this subsection are positive measures with finitely many
+atoms in $(-1,1)$. For two such measures, $\mu\cx\zeta$ means that
+$\int\varphi\,\dd\mu\le\int\varphi\,\dd\zeta$ for every convex function $\varphi$; then $\mu$ and
+$\zeta$ have the same mass and the same first moment. The \defn{potential} of $\mu$ is
+$U_\mu(t)=\int\abs{s-t}\,\dd\mu(s)$. The following facts are classical
+\cite{Shaked2007stochastic,Kertz1992stochastic,Strassen1965existence}.
+\begin{enumerate}[label=\textup{(F\arabic*)},leftmargin=2.6em,itemsep=1pt]
+\item For measures with the same mass and first moment, $\mu\cx\zeta$ if and only if
+$U_\mu\le U_\zeta$.
+\item A function $U$ is the potential of a measure with mass $K$ and first moment $J$ if and only
+if it is convex and equals $K\abs{t-J/K}$ outside a bounded interval; the measure is $U''/2$.
+Hence the maximum of two potentials with the same $K$ and $J$ is a potential, and its measure
+$\mu\vee\mu'$ is the least upper bound of $\mu$ and $\mu'$ in the convex order. It has finitely
+many atoms, in the convex hull of the atoms of $\mu$ and $\mu'$.
+\item If $\mu=\sum_im_i\delta_{\theta_i}\cx\zeta=\sum_kn_k\delta_{\eta_k}$, there are numbers
+$P_{ik}\ge0$ with $\sum_kP_{ik}=m_i$, $\sum_iP_{ik}=n_k$ and $\sum_kP_{ik}\eta_k=m_i\theta_i$: every
+atom of $\mu$ is spread over the atoms of $\zeta$ without change of its mean.
+\end{enumerate}
+
+\begin{lemma}[Gluing]\label{lem:gluing}
+Let a boundary, oriented from $X$ to $Y$, have traffic $K$ and net current $J$. Let the relays of
+$X$ have on it the contacts $(m_i,\theta_i)$ and the relays of $Y$ the contacts $(m'_j,\theta'_j)$,
+with all biases in $(-1,1)$, and let $\zeta=\sum_kn_k\delta_{\eta_k}$ dominate both contact
+distributions in the convex order, with allocations $P_{ik}$ and $P'_{jk}$ as in \textup{(F3)}. Join
+the contact $i$ to the contact $j$, for every atom $k$, by an edge of traffic $P_{ik}P'_{jk}/n_k$
+and bias $\eta_k$. Then every contact has its prescribed traffic and current, and the edges
+dissipate $\int\psi\,\dd\zeta$. Two special cases are explicit.
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em,itemsep=1pt]
+\item \emph{Two biases.} If all contact biases lie in $[-\theta,\theta]$ with $0<\theta<1$, the
+measure with the atoms $\pm\theta$ and the masses $M^\pm=\tfrac12(K\pm J/\theta)$ dominates both
+contact distributions, with $P_{i\pm}=\tfrac12m_i(1\pm\theta_i/\theta)$ and likewise for $Y$, and
+the edges dissipate $K\psi(\theta)=\cost(\theta K,K)$. If all contact biases vanish, unbiased edges
+of traffic $m_im'_j/K$ do the same at no cost.
+\item \emph{Regularisation.} Let $t_0<1$ exceed the absolute values of all contact biases. For
+$0<\varepsilon<1$ the measure $(1-\varepsilon)\zeta+\varepsilon\,\zeta_0$, where $\zeta_0$ has the
+atoms $\pm t_0$ and the masses $\tfrac12(K\pm J/t_0)$, dominates both contact distributions, with
+the allocations $(1-\varepsilon)P_{ik}$ and $\varepsilon\,\tfrac12m_i(1\pm\theta_i/t_0)>0$. Its
+edges join every contact of $X$ to every contact of $Y$, and they dissipate
+$(1-\varepsilon)\int\psi\,\dd\zeta+\varepsilon K\psi(t_0)$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The edges at the contact $i$ have the total traffic $\sum_k\sum_jP_{ik}P'_{jk}/n_k=\sum_kP_{ik}=m_i$
+and the total current $\sum_kP_{ik}\eta_k=m_i\theta_i$, and the same holds for $j$. Every edge has
+a bias $\eta_k$ in $(-1,1)$, hence two positive fluxes, and the dissipation is
+$\sum_kn_k\psi(\eta_k)$. In (a), $\sum_iP_{i\pm}=\tfrac12(K\pm J/\theta)=M^\pm\ge0$ and
+$\theta\,(P_{i+}-P_{i-})=m_i\theta_i$, so the allocations are as in (F3), which also shows the
+domination, since a convex function lies below its chord. In (b) the same computation applies to
+the two new atoms, and all the new allocations are positive.
+\end{proof}
+If the construction gives two edges to the same pair of relays, they are merged into one. The merging
+keeps the traffic and the current of every contact and does not increase the dissipation
+(Lemma~\ref{lem:merging}).
+
+\begin{proof}[Proof of Theorem~\ref{thm:sstar}]
+\emph{Every compatible network costs at least the right-hand side.} By Theorem~\ref{thm:relay} it
+suffices to consider a network without edges inside sets. Its relays form, in every set, a mixture
+with the scattering matrix of the set. On a boundary, a contact is a bundle of edges whose total traffic is
+the traffic of the contact and whose mean bias, weighted by the traffics, is the bias of the
+contact. For a convex function $\varphi$, Jensen's inequality over each bundle gives
+$\int\varphi\,\dd\varrho_{X|Y}\le\int\varphi\,\dd\zeta$, where $\zeta$ is the distribution of the
+biases of the edges; grouping the same edges by their other end gives the same for
+$\varrho_{Y|X}$. By (F2), $\varrho_{X|Y}\vee\varrho_{Y|X}\cx\zeta$, and since $\psi$ is convex the
+boundary dissipates $\int\psi\,\dd\zeta\ge\int\psi\,\dd(\varrho_{X|Y}\vee\varrho_{Y|X})$.
+
+The infimum need not be attained. Remark~\ref{rem:notattained} gives a record for which it is
+not, and Theorem~\ref{thm:exact}(a) gives a class of records for which it is.
+
+\emph{Connected networks approach the right-hand side.} Choose for every set a finite mixture with
+its scattering matrix and a finite cost; then all contact biases lie in $(-1,1)$. On every boundary let
+$\zeta=\varrho_{X|Y}\vee\varrho_{Y|X}$, with allocations from (F3), and apply
+Lemma~\ref{lem:gluing}(b). Every relay then has, at every door, its prescribed traffic and
+current, hence its $\lambda_c$, $p_c$ and $q_c$; the network is balanced and has the prescribed
+scattering matrices (Rule~2). On every boundary each relay of one set with a contact there is joined to each
+relay of the other set with a contact there, and a relay with contacts at two doors $X,Y$ of $Z$
+exists whenever $n_{\lw{XZY}}>0$. The network is therefore connected, by the argument on the graph
+of doors in the proof of Theorem~\ref{thm:eq}. Its entropy production differs from
+$\sum_b\int\psi\,\dd\zeta_b$ by a term of order $\varepsilon$.
+\end{proof}
+
+\begin{remark}[A record whose infimum is not attained]\label{rem:notattained}
+Let the coarse graph be a ring of three sets and let every scattering matrix be
+$N=\tfrac15\begin{psmallmatrix}8&17\\17&8\end{psmallmatrix}$, so that every boundary has
+$K_b=10$ and $J_b=0$, every set has the passage traffic $\tfrac{34}5$, the demand $D=6$ and the
+door covariance $-\tfrac9{100}$. The criterion \eqref{eq:criterion} holds, since $J=0$, so
+$\Sstar=\Sdoor=3\,\cost(6,10)=18\ln4$ by Theorem~\ref{thm:exact}\textup{(b)}. No connected
+network with this record attains it.
+\end{remark}
+\begin{proof}
+Suppose one did. Theorem~\ref{thm:relay} applied to its sets gives a connected network without
+edges inside sets and with the same entropy production, which is therefore $\Sdoor$, so every
+boundary dissipates $\cost(D,K_b)$. In the display of the proof of
+Theorem~\ref{thm:exact}\textup{(b)} both non-negative terms then vanish. From the first,
+$\int z\,\dd\zeta=K_bz_b$: the overlap of the boundary attains the bound of
+Lemma~\ref{lem:overlap}, so both of its Cauchy--Schwarz steps are equalities, here with
+$4\nu_Zn_{\lw{XZX}}=K_b^2-D^2=64$ on either side. Equality in the first step makes all edges of
+one contact have the same bias, equality in the second makes $p_c(X)q_c(X)$ the same positive
+number for every relay $c$, so every relay has a contact at each of its two doors. From the
+second term, $\int r\,\dd\zeta=0$: every edge has $\abs{\theta_e}=D/K_b=\tfrac35$, hence so does
+every contact.
+
+Let $s(c)\in\{+,-\}$ be the sign of the contact bias of the relay $c$ at its left door, both
+biases being counted in the orientation of the ring. Balance at $c$ gives
+$p_c(Z-)-q_c(Z-)=q_c(Z+)-p_c(Z+)$, so its two contacts have biases of the same sign. An edge
+carries the bias of the contacts at both of its ends, so $s$ is constant along every edge, and
+the network is connected, so $s$ is constant. Every boundary then has
+$J_b=\pm\tfrac35K_b\ne0$, contradicting $J_b=0$.
+\end{proof}
+
+The networks of Lemma~\ref{lem:gluing}\textup{(b)} realize this record with an entropy production
+above $18\ln4$ by an amount proportional to $\varepsilon$. At $\varepsilon=0$ they give the value
+$18\ln4$, but they split into two disconnected rings of three microstates, one for each sign of the bias
+(Appendix~\ref{app:checks}).
+
+\subsection{Proof of the packing bound (Theorem~\ref{thm:two})}
+
+\begin{proof}
+Consider the network without edges inside sets of Theorem~\ref{thm:relay}, with entropy production
+$\sigma'\le\sigma$, and let $s_b$ be the entropy production of the edges of the boundary $b$. The
+proof of Theorem~\ref{thm:door} shows $s_b\ge\cost(D_b,K_b)$, and $\sum_{b\ni Z}s_b$ is the entropy
+production of all edges that touch $Z$, which is at least $\vcost(N^Z)\ge\vcost^-_Z$ by
+Theorem~\ref{thm:vcost}. So the numbers $s_b$ are feasible for the linear program \eqref{eq:two},
+and $\sigma\ge\sum_bs_b$. For feasible $s_b$ and a packing $\omega$,
+\[
+\begin{aligned}\sum_bs_b&=\sum_{\{X,Y\}}(1-\omega_X-\omega_Y)\,s_{XY}+\sum_Z\omega_Z\sum_{b\ni Z}s_b
+\\&\ge\ \sum_{\{X,Y\}}(1-\omega_X-\omega_Y)\,\cost(D_{XY},K_{XY})+\sum_Z\omega_Z\,\vcost^-_Z ,\end{aligned}
+\]
+because $1-\omega_X-\omega_Y\ge0$; this is \eqref{eq:packing}. The maximization of the right-hand
+side over the packings is the dual of the linear program: the multiplier of the constraint
+$s_b\ge\cost(D_b,K_b)$ is $1-\omega_X-\omega_Y$, the multiplier of the constraint of the set $Z$
+is $\omega_Z$, and stationarity in $s_b$ says that the three multipliers of a boundary add up to
+one. The program is feasible and bounded, so the two optimal values coincide. The packing
+$\omega=0$ gives $\Stwo\ge\Sdoor$, and $\Stwo\le\Sstar$ because \eqref{eq:packing} holds for every
+compatible network.
+\end{proof}

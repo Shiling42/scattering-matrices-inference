@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\usepackage{multicol}
+\input{numbers}
+
+\begin{document}
+\thispagestyle{plain}
+% ---------------------------------------------------------------- title page: a navy band, the abstract; the contents follow on page 2
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle ([yshift=-8.0cm]current page.north east);
+\end{tikzpicture}%
+\vspace*{0.6cm}%
+\begin{minipage}{\linewidth}\raggedright
+{\sffamily\fontseries{sb}\color{white}\fontsize{29}{34}\selectfont Scattering matrices\\ of coarse-grained sets\par}
+\vspace{14pt}
+{\sffamily\color{keytint}\fontsize{15}{19}\selectfont Thermodynamic inference from the order of visits\par}
+\vspace{12pt}
+{\sffamily\color{white}\fontsize{12}{15}\selectfont Mingqian Bian and Shiling Liang\par}
+\vspace{4pt}
+{\sffamily\color{white}\fontsize{10.5}{13}\selectfont 14 November 2026\par}
+\end{minipage}
+\vspace{2.0cm}
+
+{\sffamily\fontseries{sb}\selectfont\color{navy}\textls[60]{ABSTRACT}\par}\vspace{5pt}
+{\fontsize{10.5}{14.2}\selectfont
+How much of the dissipation of a nonequilibrium system, and of the forces that drive it, can be
+inferred from a coarse-grained observation is the question of thermodynamic inference. For a Markov
+jump process observed through a partition of its states, the order in which the sets are visited is
+what remains when all durations are discarded. The explicit bounds from this order use only the
+jumps between sets, and the bounds from pairs of successive jumps were evaluated numerically. This
+note treats the order as scattering data. The rates of the visits to a set, sorted by the
+neighbouring sets through which they enter and leave, form the scattering matrix of the set, and
+time reversal transposes it. A single microstate has no memory of where a visit entered. Every set
+can be replaced by a mixture of such memoryless microstates without changing the order of visits
+and without raising the entropy production. Its edges therefore dissipate at least the cost of the
+cheapest mixture with its scattering matrix. This cost is explicit for a set with two neighbours, and the matrices are compatible with
+equilibrium if and only if each is symmetric and completely positive. Two neighbouring sets
+constrain the same edges between them, so these edges are counted once, with the larger of the two
+lower bounds. The resulting door bound has the form of the microscopic entropy production, with
+boundaries in place of edges. It equals the least entropy production compatible with the
+scattering matrices on every path of sets and, under an explicit condition, on every ring of sets.
+It equals the true entropy production when every set is a single microstate. On a ring of sets
+with a net current the same matrices bound the largest cycle affinity per winding. Words of more
+than three labels are used in two ways. Summed over the itineraries inside a region of merged
+sets, they give the scattering matrix of the region, to which all these statements apply. Taken as
+a finer description of how a visit to one set is entered and left, they form tables of any depth,
+which are symmetric and completely positive at equilibrium and bound the entropy production at
+every depth. All results are written in a calculus of pictograms with three
+rules, for the weight of a word, for hidden paths and for time reversal.\par}
+\clearpage
+
+{\sffamily\fontseries{sb}\selectfont\color{navy}\textls[60]{CONTENTS}\par}\vspace{2pt}
+\begin{wide}
+{\renewcommand{\contentsname}{}%
+\makeatletter\renewcommand{\addvspace}[1]{\vspace{0.5pt}}\makeatother\setlength{\parskip}{0pt}%
+\begin{multicols}{2}\raggedcolumns
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \contentsmargin[0pt plus 3em]{2.55em}% titles in the contents: ragged right, not hyphenated
+\makeatletter\@starttoc{toc}\makeatother
+\end{multicols}}
+\end{wide}
+\vspace{10pt}
+
+\input{sections/sec1_intro}
+\input{sections/sec2_setting}
+\input{sections/sec3_set}
+\input{sections/sec4_boundaries}
+\input{sections/sec5_forces}
+\input{sections/sec6_resolution}
+\input{sections/sec7_calculus}
+\input{sections/sec8_depth}
+\input{sections/sec9_others}
+\input{sections/sec11_status}
+\appendix
+\input{sections/app_proofs}
+\input{sections/app_proofs2}
+\input{sections/app_proofs3}
+\input{sections/app_checks}
+\input{sections/app_symbols}
+
+\bibliographystyle{unsrtnat}
+\bibliography{refs}
+\end{document}

@@ -1,0 +1,67 @@
+% fig_door_anatomy -- what a door hides (Sec. 3.1, before Theorem "Relays"; replaces fig_relays).
+% Both halves use one encoding: a room with the streams of its doors, and beside it one row of exit bars per
+% door of entry (bars over the doors of exit X, Y, W; colour of the door of entry).
+% Left: the set Z of fig_coarse_graining.  The stream of a door splits over the microstates where its edges land;
+%   strand width = share of the door's entries landing at that microstate.  The exit distributions differ.
+% Right: a relay c with the same jump rates between sets as Z.  Every door lands on c; the rows are identical.
+% Values: 16_261114_revision_plan/samples/coarse_graining/network.py -> numbers.txt (no number is printed).
+% Local styles: strand (stream of a door, width = share), wcol (darkened yellow of door W);
+% share (line width of a share); macros \roomframe (blobs, room, doors), \exitrow (one row of exit bars), \bars.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\footnotesize,
+  strand/.style={draw=#1,line cap=round,-{Stealth[length=2.6pt 1.25,width=2.4pt 1.5]},shorten >=3.4pt},
+  share/.style={line width=#1*2.5pt},
+  ]
+\colorlet{wcol}{pyellow!85!black}
+% blobs X, Y, W, the room and its three doors
+\newcommand\roomframe{%
+  \draw[blob=X] plot[smooth cycle,tension=0.6] coordinates {(-0.05,2.55) (0.15,3.30) (0.70,3.20) (0.78,2.05) (0.45,1.70) (0.05,1.90)};
+  \draw[blob=Y] plot[smooth cycle,tension=0.6] coordinates {(4.75,2.45) (4.55,3.20) (4.00,3.10) (3.92,1.95) (4.25,1.60) (4.65,1.80)};
+  \draw[blob=W] plot[smooth cycle,tension=0.6] coordinates {(1.45,0.05) (1.70,0.40) (2.80,0.40) (3.05,0.05) (2.80,-0.30) (1.70,-0.30)};
+  \draw[room] (1.05,0.75) rectangle (3.65,3.60);
+  \doorv{1.05}{2.25}{3.20} \doorv{3.65}{1.65}{3.00} \doorh{1.80}{2.55}{0.75}
+  \node[setlabel] at (0.32,2.08) {$X$}; \node[setlabel] at (4.32,1.98) {$Y$};
+  \node[setlabel] at (2.78,0.05) {$W$};
+  \coordinate (oX) at (0.40,2.82); \coordinate (oY) at (4.30,2.58); \coordinate (oW) at (2.12,0.05);}
+% one row of exit bars:  \exitrow{set}{colour}{baseline}{qX}{qY}{qW}
+\newcommand\exitrow[6]{%
+  \node[chip=#1] at (5.20,#3+0.21) {$#1$};
+  \foreach \k/\q in {0/#4,1/#5,2/#6} \fill[#2] (5.90+0.56*\k-0.19,#3) rectangle ++(0.38,1.12*\q);
+  \draw[ink2,line width=0.4pt] (5.55,#3) -- (7.40,#3);}
+% the block of exit bars, rows in from X, Y, W, columns out to X, Y, W
+\newcommand\bars[9]{%
+  \node[note,anchor=center,inner sep=0pt] at (5.20,3.45) {in from};
+  \exitrow{X}{idX}{2.55}{#1}{#2}{#3}
+  \exitrow{Y}{idY}{1.70}{#4}{#5}{#6}
+  \exitrow{W}{wcol}{0.85}{#7}{#8}{#9}
+  \foreach \k/\E in {0/X,1/Y,2/W} \node[chip=\E,minimum size=0.36cm,font=\footnotesize] at (5.90+0.56*\k,0.45) {$\E$};
+  \node[note,anchor=east,inner sep=1pt] at (5.55,0.45) {out to};}
+% ================================================================= left: Z, several landing places
+\node[plabel,anchor=west,inner sep=0pt] at (-0.05,4.15) {Several landing places give the set a memory};
+\roomframe
+\node[setlabel] at (3.40,3.33) {$Z$};
+\foreach \n/\x/\y in {z1/1.75/2.80, z2/2.50/3.18, z5/3.10/2.55, z4/2.95/1.40, z3/1.80/1.45}
+  \coordinate (\n) at (\x,\y);
+\draw[iedge] (z1)--(z2) (z2)--(z5) (z5)--(z4) (z4)--(z3) (z3)--(z1);
+\draw[strand=idX,share=0.666] (oX)--(z1); \draw[strand=idX,share=0.334] (oX)--(z2);
+\draw[strand=idY,share=0.658] (oY)--(z5); \draw[strand=idY,share=0.342] (oY)--(z4);
+\draw[strand=wcol,share=1] (oW)--(z3);
+\foreach \n in {z1,z2,z3,z4,z5} \node[ms] at (\n) {};
+\bars{0.422}{0.417}{0.161}{0.160}{0.589}{0.250}{0.280}{0.238}{0.481}
+% ================================================================= right: relay c, one landing place
+\begin{scope}[shift={(8.45,0)}]
+\node[plabel,anchor=west,inner sep=0pt] at (-0.05,4.15) {One landing place leaves no memory};
+\roomframe
+\node[setlabel] at (3.40,3.33) {$Z$};
+\coordinate (c) at (2.40,2.45);
+\draw[strand=idX,share=1] (oX)--(c);
+\draw[strand=idY,share=1] (oY)--(c);
+\draw[strand=wcol,share=1] (oW)--(c);
+\node[relay] at (c) {};
+\node[lbl,anchor=south,inner sep=0pt] at (2.40,2.68) {relay $c$};
+\bars{0.306}{0.418}{0.276}{0.306}{0.418}{0.276}{0.306}{0.418}{0.276}
+\end{scope}
+% ================================================================= key
+\draw[strand=ink2,share=0.33,shorten >=0pt] (4.15,-0.62) -- ++(0.55,0);
+\draw[strand=ink2,share=1,shorten >=0pt] (4.90,-0.62) -- ++(0.55,0);
+\node[note,anchor=west,inner sep=0pt] at (5.65,-0.62) {width of a strand: share of the door's entries that land at its end};
+\end{tikzpicture}

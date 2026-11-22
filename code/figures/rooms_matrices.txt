@@ -1,0 +1,52 @@
+=== fig_rooms: a relay, a set at equilibrium, two lanes ===
+
+relay: N = [[1.0, 1.0], [1.0, 1.0]]
+   margins in  (n_XZ, n_YZ) = [2.0, 2.0],  out (n_ZX, n_ZY) = [2.0, 2.0]
+   K^Z = 2   J = 0   nu_Z = 4   det = 0   kappa_Z = +0.0000   rank = 1
+   sqrt(n_XZX n_YZY) = 1   symmetric = True   compatible with equilibrium = True
+   D_Z = 0.0000   Psi(D_Z, K^Z) = 0.0000   regime = pockets
+
+equilibrium: N = [[1.6, 0.4], [0.4, 1.6]]
+   margins in  (n_XZ, n_YZ) = [2.0, 2.0],  out (n_ZX, n_ZY) = [2.0, 2.0]
+   K^Z = 0.8   J = 0   nu_Z = 4   det = 2.4   kappa_Z = +0.1500   rank = 2
+   sqrt(n_XZX n_YZY) = 1.6   symmetric = True   compatible with equilibrium = True
+   D_Z = 0.0000   Psi(D_Z, K^Z) = 0.0000   regime = pockets
+
+two lanes: N = [[0.8, 1.2], [1.2, 0.8]]
+   margins in  (n_XZ, n_YZ) = [2.0, 2.0],  out (n_ZX, n_ZY) = [2.0, 2.0]
+   K^Z = 2.4   J = 0   nu_Z = 4   det = -0.8   kappa_Z = -0.0500   rank = 2
+   sqrt(n_XZX n_YZY) = 0.8   symmetric = True   compatible with equilibrium = False
+   D_Z = 1.7889   Psi(D_Z, K^Z) = 3.4433   regime = lanes
+
+equilibrium matrix as 2 p1 p1^T + 2 p2 p2^T, p1 = [0.8873 0.1127] -> [[1.6, 0.4], [0.4, 1.6]]
+
+=== fig_rooms: the three violations of equilibrium ===
+
+reference: equilibrium: N = [[1.6, 0.4], [0.4, 1.6]]
+   margins in  (n_XZ, n_YZ) = [2.0, 2.0],  out (n_ZX, n_ZY) = [2.0, 2.0]
+   K^Z = 0.8   J = 0   nu_Z = 4   det = 2.4   kappa_Z = +0.1500   rank = 2
+   sqrt(n_XZX n_YZY) = 1.6   symmetric = True   compatible with equilibrium = True
+   D_Z = 0.0000   Psi(D_Z, K^Z) = 0.0000   regime = pockets
+
+net current: one relay, lambda=3.2, p=(3/4,1/4), q=(1/4,3/4): N = [[0.6000000000000001, 1.8], [0.2, 0.6000000000000001]]
+   margins in  (n_XZ, n_YZ) = [2.4000000000000004, 0.8],  out (n_ZX, n_ZY) = [0.8, 2.4000000000000004]
+   K^Z = 2   J = 1.6   nu_Z = 3.2   det = 6.439e-17   kappa_Z = +0.0000   rank = 1
+   sqrt(n_XZX n_YZY) = 0.6   symmetric = False   compatible with equilibrium = False
+   D_Z = 1.6000   Psi(D_Z, K^Z) = 3.5156   regime = pockets
+
+passage current: doors XYW, N = [[1.0, 1.4, 0.4], [0.4, 1.0, 1.4], [1.4, 0.4, 1.0]]
+   row sums (in) = [2.8, 2.8, 2.8]   column sums (out) = [2.8, 2.8, 2.8]   nu_Z = 8.4
+   pair XY: K = 1.8  J = +1  D = 1.0000  Psi = 1.2528
+   pair XW: K = 1.8  J = -1  D = 1.0000  Psi = 1.2528
+   pair YW: K = 1.8  J = +1  D = 1.0000  Psi = 1.2528
+   kappa_Z|X = +0.0079
+   kappa_Z|Y = +0.0079
+   kappa_Z|W = +0.0079
+   pairwise lower bound on the visit cost = 3.7583
+
+lanes: N = [[0.8, 1.2], [1.2, 0.8]]
+   margins in  (n_XZ, n_YZ) = [2.0, 2.0],  out (n_ZX, n_ZY) = [2.0, 2.0]
+   K^Z = 2.4   J = 0   nu_Z = 4   det = -0.8   kappa_Z = -0.0500   rank = 2
+   sqrt(n_XZX n_YZY) = 0.8   symmetric = True   compatible with equilibrium = False
+   D_Z = 1.7889   Psi(D_Z, K^Z) = 3.4433   regime = lanes
+
