@@ -1,0 +1,77 @@
+% circuit (Fig. 6 of the Letter, End Matter; drawn for version 5): the ring of sets as an electrical circuit.  One column, 8.6 cm.
+% (a) Every edge of the hidden network is a resistor (small boxes).  The observer cannot see them, but can bound
+%     two kinds of pieces: the edges of a boundary conduct at most like one edge with the observed fluxes
+%     (gray resistor, conductance G_b), and the edges with an end in a set with two neighbors conduct at most
+%     like one edge with the two transmission rates (blue resistor, conductance G_Z).
+% (b) Pieces that share no edge are resistors in series around the ring: here two sets with their boundaries
+%     (blue) and one more boundary (gray).  The current J needs the voltage F_Z or F_b across each piece.
+% Colors as in Figs. 2 and 4: gray = what the fluxes between sets give, blue = what the scattering matrices give.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  minichip/.style={rectangle,rounded corners=1.2pt,fill=t#1,minimum size=0.31cm,inner sep=0pt,
+               font=\fontsize{6.5}{7.5}\selectfont,text=ink},
+  nchip/.style={rectangle,rounded corners=1.2pt,fill=g2,minimum size=0.34cm,inner sep=0pt,
+               font=\fontsize{6.5}{7.5}\selectfont,text=ink},
+  wire/.style={draw=ink2,line width=0.5pt},
+  tinyres/.style={rectangle,draw=ink2,fill=white,line width=0.35pt,minimum width=0.17cm,minimum height=0.075cm,inner sep=0pt,sloped},
+  res/.style={rectangle,rounded corners=0.5pt,draw=ink2,line width=0.45pt,minimum height=0.19cm,inner sep=0pt},
+  ]
+\useasboundingbox (0,0.22) rectangle (8.6,4.30);
+\node[panel] at (0,4.30) {(a)};
+\node[panel] at (4.42,4.30) {(b)};
+% ------------------------------------------------------------------ (a) hidden circuit of one stretch of the ring
+% top: the hidden network, every edge a resistor; the neighbors X and Y are sets of microstates too
+\def\ya{3.20}
+\draw[draw=ink2,line width=0.5pt,fill=tZ] plot[smooth cycle,tension=0.6] coordinates
+  {(1.24,\ya) (1.42,\ya+0.54) (2.00,\ya+0.66) (2.58,\ya+0.54) (2.76,\ya) (2.58,\ya-0.54) (2.00,\ya-0.66) (1.42,\ya-0.54)};
+\draw[draw=ink2,line width=0.5pt,fill=tX,rounded corners=5pt] (0.26,\ya-0.60) rectangle (0.78,\ya+0.60);
+\draw[draw=ink2,line width=0.5pt,fill=tY,rounded corners=5pt] (3.22,\ya-0.60) rectangle (3.74,\ya+0.60);
+\foreach \n/\x/\y in {z1/1.62/0.33, z2/1.62/-0.33, z3/2.38/0.33, z4/2.38/-0.33,
+                      x1/0.52/0.33, x2/0.52/-0.33, y1/3.48/0.33, y2/3.48/-0.33} \coordinate (\n) at (\x,\ya+\y);
+\foreach \u/\v in {z1/z2, z1/z3, z2/z4, z3/z4, x1/x2, y1/y2} \draw[hid,draw=ink2!55] (\u) -- node[tinyres] {} (\v);
+\foreach \u/\v in {x1/z1, x2/z2, x1/z2, z3/y1, z4/y2, z3/y2} \draw[draw=muted,line width=0.55pt] (\u) -- node[tinyres,pos=0.42] {} (\v);
+\foreach \n in {z1,z2,z3,z4,x1,x2,y1,y2} \node[ms] at (\n) {};
+\node[sml,text=ink] at (2.00,\ya) {$Z$};
+\node[sml,text=ink] at (0.52,\ya+0.80) {$X$};
+\node[sml,text=ink] at (3.48,\ya+0.80) {$Y$};
+\node[sml,text=ink,anchor=south] at (1.00,\ya+0.42) {$g_e$};
+% middle: each boundary as one resistor whose two fluxes are those across the boundary
+\def\yb{1.92}
+\tikzset{flux/.style={ink2,line width=0.45pt,-{Stealth[length=2.8pt,width=2.4pt]}},
+         inres/.style={res,minimum height=0.27cm,font=\fontsize{6.5}{7.5}\selectfont,text=ink}}
+\draw[wire] (0.52,\yb) -- (3.48,\yb);
+\node[inres,fill=cjump!70,minimum width=0.58cm] at (1.07,\yb) {$G_b$};
+\node[inres,fill=cjump!70,minimum width=0.58cm] at (2.93,\yb) {$G_{b'}$};
+\node[minichip=X] at (0.52,\yb) {$X$}; \node[minichip=Z] at (2.00,\yb) {$Z$}; \node[minichip=Y] at (3.48,\yb) {$Y$};
+\draw[flux] (0.80,\yb+0.27) -- (1.34,\yb+0.27);
+\draw[flux] (1.34,\yb-0.27) -- (0.80,\yb-0.27);
+\node[sml,text=ink,anchor=west] at (1.36,\yb+0.30) {$n_{XZ}$};
+\node[sml,text=ink,anchor=west] at (1.36,\yb-0.30) {$n_{ZX}$};
+% bottom: the set with its two boundaries as one resistor whose two fluxes are the transmission rates
+\def\yc{0.86}
+\draw[wire] (0.52,\yc) -- (3.48,\yc);
+\node[inres,fill=cscat!45,minimum width=2.44cm] at (2.00,\yc) {$G_Z$};
+\node[minichip=X] at (0.52,\yc) {$X$}; \node[minichip=Y] at (3.48,\yc) {$Y$};
+\draw[flux] (0.80,\yc+0.27) -- (3.20,\yc+0.27);
+\draw[flux] (3.20,\yc-0.27) -- (0.80,\yc-0.27);
+\node[sml,text=ink,anchor=south] at (2.00,\yc+0.28) {$t_+$};
+\node[sml,text=ink,anchor=north] at (2.00,\yc-0.29) {$t_-$};
+% which edges each resistor stands for
+\foreach \x in {0.79,1.35} \draw[axisc,line width=0.35pt,densely dotted] (\x,\ya-0.74) -- (\x,\yb+0.36);
+\foreach \x in {2.65,3.21} \draw[axisc,line width=0.35pt,densely dotted] (\x,\ya-0.74) -- (\x,\yb+0.17);
+% ------------------------------------------------------------------ (b) the ring cut into resistors in series
+\def\cx{6.50}\def\cy{2.20}\def\R{1.12}
+\begin{scope}[shift={(\cx,\cy)}]
+  % pieces: a set with its two boundaries (blue), a boundary alone (gray)
+  \draw[cscat!45,line width=7.2pt,line cap=round] (138:\R) arc (138:42:\R);
+  \draw[cscat!45,line width=7.2pt,line cap=round] (-6:\R) arc (-6:-102:\R);
+  \draw[cjump,line width=7.2pt,line cap=round] (210:\R) arc (210:186:\R);
+  \draw[wire] (0,0) circle (\R);
+  \foreach \k/\a in {1/90,2/18,3/-54,4/-126,5/162} \node[nchip] at (\a:\R) {$Z_{\k}$};
+  \node[sml,text=ink] at (90:\R+0.42) {$F_{Z_1}$};
+  \node[sml,text=ink] at (-54:\R+0.50) {$F_{Z_3}$};
+  \node[sml,text=ink] at (198:\R+0.42) {$F_b$};
+  % the net current
+  \draw[ink,line width=0.7pt,-{Stealth[length=4.2pt,width=3.8pt]}] (150:0.36) arc (150:-150:0.36);
+  \node[lbl] at (0,0) {$J$};
+\end{scope}
+\end{tikzpicture}

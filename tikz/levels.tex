@@ -1,0 +1,73 @@
+% levels (Fig. 4 of the Letter; drawn for version 4): the share of the true value that is inferred, in three ensembles of random networks and at
+% four levels of coarse graining.  One column, 8.6 cm.
+% Every point is one network at one level.  Vertical: the share of the true value (the line at 1) that the jump
+% rates give (gray) and that the bound with the scattering matrices gives (dark).  Horizontal: the number of
+% microstates per set; the two clouds of a level stand side by side, and the offsets inside a cloud only keep
+% the points apart.  With one microstate per set both shares are one (black dot).  Ringed markers are medians,
+% joined by lines.
+%   (a) random graphs, shares of sigma from the apparent entropy production and from Eq. (5)
+%   (b) two lanes with opposite bias and slow exchange, the same shares
+%   (c) networks with many cycles driven by one force, shares of the maximum affinity from the apparent affinity
+%       and from Eq. (8)
+% Data: figs/data/levels_<panel>_<level>.dat and levels_medians.tex (code/make_figdata.py); 300 networks per panel.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\useasboundingbox (0,0.10) rectangle (8.6,3.52);
+\input{figs/data/levels_medians}
+\def\pw{2.30}\def\ph{2.05}\def\yo{0.78}
+\def\off{0.17}\def\jw{0.125}
+\pgfplotsset{level/.style={at={(#1 cm,\yo cm)},anchor=south west,width=\pw cm,height=\ph cm,scale only axis,
+  xmin=-0.45,xmax=4.5,ymin=0,ymax=1,xtick={0,1,2,3,4},xticklabels={1,2,4,8,16},ytick={0,0.5,1},
+  yticklabels={0,0.5,1},axis lines=left,axis line style={ink2,line width=0.5pt,-},
+  tick align=outside,major tick length=1.6pt,tick style={ink2,line width=0.5pt},
+  ticklabel style={font=\fontsize{7}{8.4}\selectfont,text=ink2},clip=false}}
+\newcommand\cloudj[3]{\addplot[only marks,mark=*,mark size=0.4pt,cjump,mark options={draw=cjump,fill=cjump,line width=0pt}]
+  table[x expr=\thisrow{jit_jump}*\jw+#3-\off,y=jump_rates] {figs/data/levels_#1_#2.dat};}
+\newcommand\clouds[3]{\addplot[only marks,mark=*,mark size=0.4pt,cscat,mark options={draw=cscat,fill=cscat,line width=0pt}]
+  table[x expr=\thisrow{jit_scat}*\jw+#3+\off,y=scattering] {figs/data/levels_#1_#2.dat};}
+% medians of a panel: \mj<A-D> from the fluxes, \ms<A-D> with the scattering matrices
+\newcommand\getmedians[1]{\getmedian{#1}{A}\getmedian{#1}{B}\getmedian{#1}{C}\getmedian{#1}{D}}
+\newcommand\getmedian[2]{\edef\tmp{\csname med#1#2\endcsname}\expandafter\gsplitmed\tmp\relax{#2}}
+\def\gsplitmed#1/#2\relax#3{\expandafter\xdef\csname mj#3\endcsname{#1}\expandafter\xdef\csname ms#3\endcsname{#2}}
+% Medians: their places are fixed inside the axis and they are drawn after it, on top of the clouds.
+\newcommand\medplace[3]{% #1 panel, #2 level letter, #3 position
+  \coordinate (#1j#2) at (axis cs:\xl+#3,\csname mj#2\endcsname);
+  \coordinate (#1s#2) at (axis cs:\xr+#3,\csname ms#2\endcsname);}
+\newcommand\medring[2]{%
+  \node[circle,draw=muted,fill=white,line width=0.55pt,inner sep=0pt,minimum size=3.3pt] at (#1j#2) {};
+  \node[circle,draw=cscat,fill=white,line width=0.55pt,inner sep=0pt,minimum size=3.3pt] at (#1s#2) {};}
+\newcommand\levelpanel[3]{% #1 panel, #2 x of the left edge, #3 options
+\getmedians{#1}
+\pgfmathsetmacro\xl{1-\off}\pgfmathsetmacro\xr{1+\off}
+\begin{axis}[level=#2,#3]
+  \cloudj{#1}{2}{1}\cloudj{#1}{4}{2}\cloudj{#1}{8}{3}\cloudj{#1}{16}{4}
+  \clouds{#1}{2}{1}\clouds{#1}{4}{2}\clouds{#1}{8}{3}\clouds{#1}{16}{4}
+  \coordinate (#1one) at (axis cs:0,1);
+  \coordinate (#1left) at (axis cs:-0.45,1);
+  \coordinate (#1right) at (axis cs:4.5,1);
+  \medplace{#1}{A}{0}\medplace{#1}{B}{1}\medplace{#1}{C}{2}\medplace{#1}{D}{3}
+\end{axis}
+\draw[ink,line width=0.6pt] (#1left) -- (#1right);
+\draw[muted,line width=0.5pt] (#1one) -- (#1jA) -- (#1jB) -- (#1jC) -- (#1jD);
+\draw[cscat,line width=0.5pt] (#1one) -- (#1sA) -- (#1sB) -- (#1sC) -- (#1sD);
+\medring{#1}{A}\medring{#1}{B}\medring{#1}{C}\medring{#1}{D}
+\node[circle,fill=ink,inner sep=0pt,minimum size=3.4pt] at (#1one) {};}
+\levelpanel{a}{0.98}{}
+\levelpanel{b}{3.50}{yticklabels={}}
+\levelpanel{c}{6.02}{yticklabels={}}
+% the line at 1 is the true value
+\node[lbl,anchor=south east] at (0.98+\pw,\yo+\ph+0.04) {true $\sigma$};
+\node[lbl,anchor=south east] at (3.50+\pw,\yo+\ph+0.04) {true $\sigma$};
+\node[lbl,anchor=south east] at (6.02+\pw,\yo+\ph+0.04) {true $\mathcal{A}_{\max}$};
+% key, in the words of the key of Fig. 2
+\node[sml,text=ink,anchor=west] (k0) at (2.05,3.36) {inferred from};
+\node[circle,fill=cjump,inner sep=0pt,minimum size=3.4pt] (kj) at ([xshift=0.24cm]k0.east) {};
+\node[sml,text=ink,anchor=west] (kjt) at ([xshift=0.06cm]kj.east) {fluxes};
+\node[circle,fill=cscat,inner sep=0pt,minimum size=3.4pt] (ks) at ([xshift=0.30cm]kjt.east) {};
+\node[sml,text=ink,anchor=west] at ([xshift=0.06cm]ks.east) {scattering matrices};
+% axes
+\node[lbl,anchor=north] at (3.50+0.5*\pw,\yo-0.36) {microstates per set};
+\node[lbl,rotate=90,anchor=south] at (0.42,\yo+0.5*\ph) {inferred share};
+\node[panel] at (0.98,3.16) {(a)};
+\node[panel] at (3.50,3.16) {(b)};
+\node[panel] at (6.02,3.16) {(c)};
+\end{tikzpicture}

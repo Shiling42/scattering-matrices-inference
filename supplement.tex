@@ -1,0 +1,904 @@
+% Supplemental Material of the Letter "Thermodynamic inference from the scattering matrices of
+% coarse-grained states".  It holds the proofs of the statements that the Letter cites from it or states
+% without proof, and the networks behind the figures.  Equations of the Letter are cited by their numbers.
+\documentclass[aps,prl,onecolumn,notitlepage,superscriptaddress,amsmath,amssymb,longbibliography,11pt]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage{amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\EZ}{\sigma^*_Z}
+\newcommand{\Jeff}{\tilde{J}}
+\newcommand{\Amax}{\mathcal{A}_{\max}}
+\newcommand{\Fr}{\mathcal{F}}
+\newcommand{\LetterEq}[1]{Eq.~(#1)}
+\newcommand{\LetterEquation}[1]{Equation~(#1)}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+
+\setcounter{secnumdepth}{3}
+
+\begin{document}
+\renewcommand{\baselinestretch}{1.1}\normalsize
+\raggedbottom
+
+\title{Supplemental Material for: Thermodynamic inference from the scattering matrices of coarse-grained states}
+
+\author{Mingqian Bian}
+\affiliation{School of Physics, Peking University, Beijing 100871, China}
+\author{Shiling Liang}
+\email{shiling.liang@outlook.com}
+\affiliation{Center for Systems Biology Dresden, 01307 Dresden, Germany}
+\affiliation{Max Planck Institute for the Physics of Complex Systems, 01187 Dresden, Germany}
+\affiliation{Max Planck Institute of Molecular Cell Biology and Genetics, 01307 Dresden, Germany}
+
+\maketitle
+
+This Supplement proves the statements that the Letter cites from it or states without proof, and it
+defines the networks behind the figures. Equation, figure and appendix numbers without the prefix S refer
+to the Letter. Table~\ref{tab:map} lists the statements and the places where they are proved.
+
+\begin{table}[h]
+\caption{Where this Supplement proves each statement of the Letter, and where it defines the networks of
+the figures.}
+\label{tab:map}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{12.4cm}@{\qquad}l@{}}
+\toprule
+Statement of the Letter & Where\\\midrule
+The function $\Psi$ is convex and homogeneous of degree one; the function $\psi$ of Appendix~B is
+decreasing and convex & Lemma~\ref{lem:psi}\\
+The scattering matrices are compatible with equilibrium if and only if every $N^Z$ is completely
+positive; $\Delta_{Z|X}$ is positive or zero at equilibrium; a symmetric matrix can violate the
+condition, and no comparison of a visit with its reverse then detects the dissipation &
+Section~\ref{sec:eq}\\
+Every mixture of finite cost is realized by a network & Section~\ref{sec:realize}\\
+Deciding whether a scattering matrix is compatible with equilibrium is NP-hard when the number of
+neighbors is not restricted & Section~\ref{sec:np}\\
+Reference~\cite{Skinner2021PNAS} introduced $\EZ$ as a minimization over hidden networks, evaluated it
+numerically apart from one symmetric example, and estimated $\sigma$ by half the sum of the bounds of all
+sets; at the two coarsest levels of Fig.~4(b) this estimator has a larger median than \LetterEq{5} &
+Section~\ref{sec:half}\\
+A set with two neighbors differs from its reference by $\det N^Z/\nu_Z$;
+$\Delta_{Z|X}=\Delta_{Z|Y}=\det N^Z$; $H_Z>0$ if and only if $\det N^Z>0$ & Section~\ref{sec:reference}\\
+\LetterEquation{5} equals $\sigma^*$ on every path, and on a ring if every determinant is negative &
+Section~\ref{sec:paths}\\
+Appendix~D: the logarithmic mean is concave and homogeneous of degree one, the resistance of the ring is
+$1/G$, the unit current through a piece, the inequality of a single edge, and $g_Z$ at equilibrium &
+Section~\ref{sec:circuit}\\
+The weights that attain the maximum in \LetterEq{8}, and \LetterEq{8} for a ring of identical sets &
+Section~\ref{sec:weights}\\
+If no determinant on the ring is negative, $\Fr$ is the infimum of $\Amax$ and $\sigma^*=J\Fr$, which
+exceeds \LetterEq{5} if some determinant is positive & Section~\ref{sec:attain}\\
+The networks of Figs.~1 to~3 and~5, and the three ensembles of Fig.~4 & Section~\ref{sec:numerics}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{\texorpdfstring{Notation and the functions $\Psi$ and $\psi$}{Notation and the functions Psi and psi}}
+
+As in the Letter, every network is finite and connected, every jump has a reverse, and the process is in
+its stationary state. The observed scattering matrices are those of such a network. A network is described
+by its stationary fluxes $\phi_{ij}$. They are positive in both directions on every edge and balanced at
+every microstate,
+\begin{equation}
+\sum_j\phi_{ij}=\sum_j\phi_{ji}=\lambda_i ,
+\end{equation}
+where $\lambda_i$ is the rate of the visits to the microstate $i$. Such fluxes on a connected graph are the
+stationary fluxes of a Markov jump process, for instance of the process with equal occupation
+probabilities $\pi_i$ and the transition rates $k_{ij}=\phi_{ij}/\pi_i$.
+
+The observer sees the scattering matrices $N^Z$, whose row and column sums are the fluxes $n_{XY}$ between
+sets. They depend on the fluxes $\phi_{ij}$ alone, because the successive microstates form a Markov chain
+that jumps from $i$ to $j$ with the probability $\phi_{ij}/\lambda_i$. We therefore construct networks by
+prescribing balanced fluxes.
+
+Let a microstate $c$ of a set $Z$ have no edges to other microstates of $Z$. It receives the flux
+$\lambda_cp_c(X)$ from the neighbor $X$ and sends the flux $\lambda_cq_c(Y)$ to the neighbor $Y$, both
+summed over its edges to these sets. Its next jump does not depend on the previous one, so its visits
+contribute $\lambda_cp_cq_c^{\sT}$ to $N^Z$. In a network without edges inside sets, the scattering
+matrix of every set is therefore the mixture of \LetterEq{2}. We write $s_c$ for the cost of the
+microstate, defined above \LetterEq{6}, and $\Psi(j,a)=2j\artanh(j/a)$ for the entropy production of an
+edge with the current $j$ and the activity $a$, as in \LetterEq{1}.
+
+\begin{lemma}\label{lem:psi}
+(a) The function $\Psi$ is convex and homogeneous of degree one. (b) The function
+$\psi(z)=\Psi\big((1-z^2)^{1/2},1\big)$ of Appendix~B is decreasing and convex on $0<z\le1$.
+\end{lemma}
+
+\begin{proof}
+(a) We have $\Psi(j,a)=a\,\chi(j/a)$ with $\chi(\beta)=2\beta\artanh\beta$, so $\Psi$ is homogeneous of
+degree one. The function $\chi$ is convex, because $\chi''(\beta)=4/(1-\beta^2)^2>0$. For two edges, the
+ratio $(j_1+j_2)/(a_1+a_2)$ is the mean of $j_1/a_1$ and $j_2/a_2$ with the weights $a_1/(a_1+a_2)$ and
+$a_2/(a_1+a_2)$, so the convexity of $\chi$ gives
+\begin{equation}\label{eq:subadd}
+\Psi(j_1+j_2,a_1+a_2)\ \le\ \Psi(j_1,a_1)+\Psi(j_2,a_2) .
+\end{equation}
+A function that is homogeneous of degree one and obeys this inequality is convex.
+
+(b) Write $\psi(z)=2y\artanh y$ with $y=(1-z^2)^{1/2}$. Differentiation with $\mathrm dy/\mathrm dz=-z/y$
+gives
+\begin{equation}
+\psi'(z)=-\frac{2z\artanh y}{y}-\frac2z<0,\qquad
+\psi''(z)=\frac{2}{y^3}\Big[\frac{y}{1-y^2}-\artanh y\Big]>0 .
+\end{equation}
+At $z=1$, where $y=0$, both derivatives are understood as limits. The second derivative is positive
+because $\artanh y=\int_0^y\mathrm dx/(1-x^2)<y/(1-y^2)$.
+\end{proof}
+
+\section{Scattering matrices compatible with equilibrium are completely positive}\label{sec:eq}
+
+The Letter states this criterion after \LetterEq{2}, and it uses after \LetterEq{4} that $\Delta_{Z|X}$ is
+positive or zero at equilibrium. A symmetric matrix of the form $\sum_c\lambda_cp_cp_c^{\sT}$, with
+$\lambda_c>0$ and probability vectors $p_c$, is called completely positive \cite{Berman2003}.
+
+\begin{proposition}\label{prop:eq}
+(a) A connected network at equilibrium has the observed scattering matrices if and only if every $N^Z$
+is completely positive. (b) A completely positive $N^Z$ has $n_{XZX}\ge n_{XZ}n_{ZX}/\nu_Z$, so that
+$\Delta_{Z|X}\ge0$, and $n_{XZY}^2\le n_{XZX}n_{YZY}$ for every pair of neighbors $X$ and $Y$.
+\end{proposition}
+
+\begin{proof}[Proof of (a), necessity]
+Let a network at equilibrium have the observed scattering matrices. Appendix~A turns it into a network
+without edges inside sets and with the same scattering matrices. Its entropy production is at most that of
+the first network, which is zero, so every edge carries equal fluxes in its two directions. A microstate
+$c$ of $Z$ then has $\lambda_cq_c(X)=\lambda_cp_c(X)$ for every neighbor $X$. Hence $q_c=p_c$ in every
+term of \LetterEq{2}, and $N^Z=\sum_c\lambda_cp_cp_c^{\sT}$.
+\end{proof}
+
+\begin{proof}[Proof of (a), sufficiency]
+Let every set $Z$ have $N^Z=\sum_c\lambda_cp_cp_c^{\sT}$. We give $Z$ one microstate for each term $c$
+and join the microstates of neighboring sets by edges with equal fluxes in both directions. The row sums
+and the column sums of a symmetric matrix agree, so $n_{XZ}=n_{ZX}$ for all neighbors. The microstate $c$
+of $Z$ and the microstate $c'$ of a neighbor $X$ are joined by an edge with the flux
+\begin{equation}\label{eq:eqflux}
+\frac{\lambda_cp_c(X)\,\lambda_{c'}p_{c'}(Z)}{n_{XZ}}
+\end{equation}
+in each direction. The sum $\sum_{c'}\lambda_{c'}p_{c'}(Z)$ over the microstates of $X$ is the flux
+$n_{ZX}=n_{XZ}$ from $Z$ into $X$. The sum of \eqref{eq:eqflux} over $c'$ is therefore
+$\lambda_cp_c(X)$, so the microstate $c$ exchanges the flux $\lambda_cp_c(X)$ with $X$ in each direction.
+Its fluxes are balanced, and its visits occur at the rate $\lambda_c$. They enter from $X$ with the
+probability $p_c(X)$ and leave to $Y$ with the probability $p_c(Y)$. The set $Z$ therefore has the
+scattering matrix $\sum_c\lambda_cp_cp_c^{\sT}$, and all edges carry equal fluxes in both directions.
+
+It remains to show that this network is connected. For every set $Z$ and every neighbor $X$ of $Z$ we
+take the pair $(Z,X)$. We link the pairs $(Z,X)$ and $(X,Z)$ of every boundary, and the pairs $(Z,X)$ and
+$(Z,Y)$ whenever $n_{XZY}>0$. These links connect all pairs. To see this, follow a trajectory of the
+original network, which crosses every boundary in both directions. A visit to $Z$ that enters from $X$ and
+leaves to $Y$ passes from the pair $(X,Z)$ to $(Z,X)$ and then to $(Z,Y)$, and $n_{XZY}>0$ because the
+visit occurs. The pairs met along the trajectory thus form a walk along the links that reaches every pair.
+
+In the constructed network, every microstate $c$ of $Z$ with $p_c(X)>0$ is joined to every microstate
+$c'$ of $X$ with $p_{c'}(Z)>0$. We assign these microstates to the pairs $(Z,X)$ and $(X,Z)$. The
+microstates of two pairs that are linked by a boundary are therefore connected with each other. If
+$n_{XZY}>0$, some term has $p_c(X)p_c(Y)>0$, and its microstate belongs to both pairs $(Z,X)$ and $(Z,Y)$.
+The microstates of two linked pairs are thus connected in either case. The links connect all pairs, and
+every microstate belongs to some pair, so the network is connected.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+For $N^Z=\sum_c\lambda_cp_cp_c^{\sT}$ the rate of the visits is $\nu_Z=\sum_c\lambda_c$, the fluxes are
+$n_{XZ}=n_{ZX}=\sum_c\lambda_cp_c(X)$, and the reflection rates are $n_{XZX}=\sum_c\lambda_cp_c(X)^2$.
+The Cauchy--Schwarz inequality gives
+\begin{equation}
+n_{XZ}\,n_{ZX}=\Big(\sum_c\lambda_cp_c(X)\Big)^2\le\sum_c\lambda_c\sum_c\lambda_cp_c(X)^2=\nu_Z\,n_{XZX},
+\end{equation}
+and in the same way $n_{XZY}^2=\big(\sum_c\lambda_cp_c(X)p_c(Y)\big)^2\le n_{XZX}n_{YZY}$.
+\end{proof}
+
+A symmetric scattering matrix can violate these inequalities. By (b), a symmetric matrix in which a
+transmission rate $n_{XZY}$ exceeds the geometric mean of the reflection rates $n_{XZX}$ and $n_{YZY}$ is
+not completely positive, so no network at equilibrium has it. If its diagonal is positive, it is the
+scattering matrix of a set in a network in which all scattering matrices are symmetric
+(Proposition~\ref{prop:realize} and Lemma~\ref{lem:symmetric}). A trajectory run backward in time turns a
+visit from $X$ to $Y$ into a visit from $Y$ to $X$, which transposes the scattering matrices. The
+scattering matrices of such a network therefore equal those of its time reverse, and no comparison of the
+two shows that the network is out of equilibrium. The example of Ref.~\cite{Skinner2021PNAS} in
+Section~\ref{sec:half} is of this kind.
+
+\section{Every mixture of finite cost is realized by a network}\label{sec:realize}
+
+The Letter uses this statement after \LetterEq{6}. A term of a mixture has a finite cost if and only if
+$p_c(X)>0$ exactly for the neighbors with $q_c(X)>0$. A neighbor with $p_c(X)=q_c(X)=0$ contributes
+nothing to the cost.
+
+\begin{proposition}\label{prop:realize}
+Let $N=\sum_c\lambda_cp_cq_c^{\sT}$ be a mixture of finite cost $S=\sum_cs_c$ without zero rows. For every
+$\epsilon>0$ there is a connected network in which a set $Z$ has the scattering matrix $N$, every neighbor
+of $Z$ is a single microstate, the edges with an end in $Z$ dissipate $S$, and the total entropy
+production is less than $S+\epsilon$. If $N$ is symmetric, every scattering matrix of this network is
+symmetric, and those of the neighbors of $Z$ are completely positive.
+\end{proposition}
+
+\begin{proof}
+We give $Z$ one microstate for each term $c$, and every neighbor $X$ a single microstate $c_X$. We join
+$c$ to $c_X$ by one edge whenever $p_c(X)>0$, with the flux $\lambda_cp_c(X)$ from $c_X$ to $c$ and the
+flux $\lambda_cq_c(X)$ back. Each microstate $c$ is balanced, because $\sum_Xp_c(X)=\sum_Xq_c(X)=1$, and
+its visits produce the term $\lambda_cp_cq_c^{\sT}$. The scattering matrix of $Z$ is therefore $N$. Every
+microstate $c$ is joined to each neighbor by a single edge, so the edges with an end in $Z$ dissipate $S$.
+
+The microstate $c_X$ sends the flux $n_{XZ}$ to $Z$ and receives $n_{ZX}$. The net currents
+$J_X=n_{XZ}-n_{ZX}$ from the neighbors into $Z$ add up to zero, because the row sums and the column sums
+of $N$ both add up to $\nu_Z$. Choose one neighbor $X_1$ and a number $B>0$. We join every other $c_X$ to
+$c_{X_1}$ by an edge with the flux $B+\max\{J_X,0\}$ from $c_{X_1}$ to $c_X$ and the flux
+$B+\max\{-J_X,0\}$ back. Then every $c_X$ is balanced, and so is $c_{X_1}$, because the net currents add
+up to zero. These edges have no end in $Z$ and leave $N$ unchanged. They dissipate
+$\sum_X\Psi(\abs{J_X},2B+\abs{J_X})$, which tends to zero as $B\to\infty$. The network is connected,
+because every $c$ is joined to some $c_X$ and every $c_X$ to $c_{X_1}$.
+
+If $N$ is symmetric, every $J_X$ vanishes, and the edges between the neighbors carry the flux $B$ in each
+direction. Each neighbor is then a single microstate that exchanges equal fluxes with $Z$ and with every
+neighbor of its own. It is left as it is entered, so its scattering matrix has the form
+$\lambda pp^{\sT}$.
+\end{proof}
+
+In every network in which $Z$ has the scattering matrix $N^Z$, the edges with an end in $Z$ dissipate at
+least $\EZ$. This follows from \LetterEq{6}, because Appendix~A changes only edges with an end in $Z$,
+does not raise their dissipation and keeps $N^Z$. Proposition~\ref{prop:realize} realizes every mixture of
+finite cost with a total entropy production arbitrarily close to its cost. Hence $\EZ$ is the infimum of
+$\sigma$ over these networks, and the largest lower bound that $N^Z$ alone implies.
+
+\section{Deciding compatibility with equilibrium is NP-hard}\label{sec:np}
+
+The Letter states this in its outlook. The decision problem is the following. Given the scattering
+matrices of a connected network, with rational entries, decide whether a connected network at equilibrium
+has the same scattering matrices. By Proposition~\ref{prop:eq}(a) this asks whether every $N^Z$ is
+completely positive. We show conversely that a test for equilibrium decides whether a symmetric matrix is
+completely positive.
+
+\begin{lemma}\label{lem:symmetric}
+Every symmetric matrix with nonnegative entries and a positive diagonal has a mixture of finite cost.
+\end{lemma}
+
+\begin{proof}
+Let $M$ be such a matrix, and let $X\ne Y$ have $M_{XY}>0$. For $0<\epsilon<M_{XY}$ let $K$ be the matrix
+whose only nonzero entries are $K_{XY}=M_{XY}-\epsilon$, $K_{YX}=\epsilon$ and
+$K_{XX}=K_{YY}=[\epsilon(M_{XY}-\epsilon)]^{1/2}$. It has rank one, so $K=\lambda pq^{\sT}$ with $p$ and
+$q$ positive on $X$ and $Y$ and zero on the other neighbors. The sum of $K$ and its transpose has the
+entries $M_{XY}$ off the diagonal and $2[\epsilon(M_{XY}-\epsilon)]^{1/2}$ on it, which tends to zero with
+$\epsilon$. Choose $\epsilon$ for every such pair so small that these diagonal entries add up to less than
+$M_{XX}$ for every $X$. The remainder of each diagonal entry is a term $\lambda pp^{\sT}$ in which $p$ is
+one on $X$ and zero elsewhere. The matrices $K$ and their transposes for all pairs, and the terms of the
+diagonal, add up to $M$. In every term $p_c$ and $q_c$ are positive on the same neighbors, so the cost of
+the mixture is finite.
+\end{proof}
+
+Let $M$ be a symmetric matrix with rational nonnegative entries and a positive diagonal, with the row sums
+$n_1,\dots,n_m$. Lemma~\ref{lem:symmetric} and the network in the proof of Proposition~\ref{prop:realize}
+with $B=1$ give a connected network in which a set $Z$ has the scattering matrix $M$ and its neighbors
+$X_1,\dots,X_m$ are single microstates. Its scattering matrices follow from $M$ alone, without a mixture.
+The set $Z$ exchanges the flux $n_k$ with $X_k$ in each direction, and $X_1$ exchanges the flux one with
+every other neighbor. A single microstate that exchanges the fluxes $\phi_1,\phi_2,\dots$ in each direction
+with its neighbors has the scattering matrix with the entries $\phi_i\phi_j/\sum_l\phi_l$. The entries of the
+scattering matrices of this network are therefore the entries of $M$ and ratios
+$\phi_i\phi_j/\sum_l\phi_l$ in which every $\phi$ is one or a row sum of $M$. They are rational, and their
+length is polynomial in the length of $M$. All scattering matrices other than $M$ are completely positive.
+By Proposition~\ref{prop:eq}(a), these scattering matrices are compatible with equilibrium if and only if
+$M$ is completely positive.
+
+A test for equilibrium therefore decides whether such a matrix $M$ is completely positive. The same holds
+for every symmetric rational matrix. A matrix with a negative entry is not completely positive. A
+completely positive matrix with a zero diagonal entry has a zero row and a zero column there. A matrix
+with a zero diagonal entry and a nonzero entry in the same row is therefore not completely positive, and
+zero rows and columns can be removed. Deciding whether a symmetric rational matrix is completely positive
+is NP-hard when the size of the matrix is part of the input, in the sense of polynomial-time Turing
+reductions \cite{Dickinson2014}. The test for equilibrium is therefore NP-hard in the same sense.
+
+\section{The bound of a single set in the work of Skinner and Dunkel}\label{sec:half}
+
+The Letter relates the bound $\EZ$ to Ref.~\cite{Skinner2021PNAS} after \LetterEq{6}. That reference
+infers the entropy production from the same data as the Letter, the fluxes between coarse-grained states
+and the rates of pairs of successive jumps. For one set $Z$, it defines the least entropy production of
+the edges with an end in $Z$ among all hidden networks with the observed $n_{XZ}$, $n_{ZX}$ and $n_{XZY}$.
+By \LetterEq{6} and Section~\ref{sec:realize}, this is the bound $\EZ$. To evaluate it, the reference
+removes the connections among the hidden states of $Z$ by rerouting the passages through a hidden state,
+and then minimizes numerically over hidden states that are joined to the neighbors only.
+
+The bounds of two neighboring sets both count the edges of their common boundary.
+Reference~\cite{Skinner2021PNAS} therefore estimates the entropy production by half the sum of the bounds
+of all sets,
+\begin{equation}\label{eq:half}
+\sigma_2=\frac12\sum_Z\EZ\ \le\ \sigma .
+\end{equation}
+The inequality follows from Appendix~A, which gives a network without edges inside sets that has the same
+scattering matrices and an entropy production $\sigma'\le\sigma$. Each of its edges has its two ends in
+two sets, so the sum over all sets of the dissipation of the edges with an end in the set is $2\sigma'$.
+The edges with an end in $Z$ dissipate at least $\EZ$ by \LetterEq{6}, so
+$\sum_Z\EZ\le2\sigma'\le2\sigma$.
+
+For one example Ref.~\cite{Skinner2021PNAS} gives the least value in closed form. The set has two
+neighbors, its four fluxes to and from its neighbors equal one, and both transmission rates equal $t<1$,
+so that $r_X=r_Y=1-t$ and $\det N^Z=1-2t$. The reference finds zero for $t\le\tfrac12$ and
+$8\beta\artanh\beta$ with $\beta=(2t-1)^{1/2}$ for $t>\tfrac12$. \LetterEquation{7} gives the same values.
+For $t\le\tfrac12$ the determinant is positive or zero and $J_Z=0$, so $\Jeff_Z=0$. For $t>\tfrac12$ the
+matrix is symmetric and not completely positive, the case of Section~\ref{sec:eq}. \LetterEquation{7}
+then gives $\Jeff_Z=2\beta$, $A_Z=2t$ and $\EZ=4\beta\artanh(\beta/t)=8\beta\artanh\beta$, because
+$\beta/t=2\beta/(1+\beta^2)=\tanh(2\artanh\beta)$.
+
+The sets of the networks of Fig.~4(b) have two neighbors, so \LetterEq{7} gives $\sigma_2$ in closed
+form. Table~\ref{tab:half} lists the medians of the inferred shares.
+
+\begin{table}[!h]
+\caption{On the 300 networks of Fig.~4(b), \LetterEq{5} infers the larger median share of $\sigma$ at the
+two finer levels, and half the sum of the bounds of single sets at the two coarser levels. The medians
+are given in percent of $\sigma$, and the bounds $\EZ$ of single sets follow from \LetterEq{7}.}
+\label{tab:half}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l@{\qquad}r@{\quad}r@{\quad}r@{\quad}r@{}}
+\toprule
+microstates per set & 2 & 4 & 8 & 16\\\midrule
+fluxes alone (apparent entropy production) & 5.0 & 2.5 & 1.3 & 0.7\\
+\LetterEq{5} & 74.9 & 16.3 & 4.8 & 1.2\\
+half the sum of the bounds of single sets, $\sigma_2$ & 66.2 & 15.6 & 5.7 & 1.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{\texorpdfstring{A set with two neighbors differs from its reference by $\det N^Z/\nu_Z$}{A set with two neighbors differs from its reference by det N/nu}}\label{sec:reference}
+
+The Letter states this before \LetterEq{7}, and it states before \LetterEq{8} that the excess force $H_Z$
+is positive if and only if $\det N^Z>0$.
+
+\begin{lemma}\label{lem:reference}
+Let $Z$ have two neighbors, and let $N^0$ be the scattering matrix of its reference. Its entries are
+$n_{XZ}n_{ZY}/\nu_Z$. Then
+\begin{equation}\label{eq:reference}
+N^Z-N^0=\frac{\det N^Z}{\nu_Z}\begin{pmatrix}1&-1\\-1&1\end{pmatrix}.
+\end{equation}
+Both reflection rates of the set are thus larger than those of its reference by $\det N^Z/\nu_Z$, and
+both transmission rates are smaller by the same amount, which can have either sign.
+\end{lemma}
+
+\begin{proof}
+The row sums of $N^0$ are $n_{XZ}\sum_Yn_{ZY}/\nu_Z=n_{XZ}$, and its column sums are the $n_{ZY}$ in the
+same way. The difference $N^Z-N^0$ therefore has vanishing row and column sums, which makes it a multiple
+of the matrix in \eqref{eq:reference}. Its first entry is
+\begin{equation}
+r_X-\frac{(r_X+t_+)(r_X+t_-)}{\nu_Z}=\frac{r_X(r_X+r_Y+t_++t_-)-(r_X+t_+)(r_X+t_-)}{\nu_Z}=\frac{r_Xr_Y-t_+t_-}{\nu_Z} .\qedhere
+\end{equation}
+\end{proof}
+
+The diagonal entries of $\nu_Z(N^Z-N^0)$ are $\Delta_{Z|X}$ and $\Delta_{Z|Y}$ of \LetterEq{4}, so
+$\Delta_{Z|X}=\Delta_{Z|Y}=\det N^Z$.
+
+Consider a ring of sets with a net current $J>0$, and a set $Z$ between its neighbors $X$ and $Y$ along
+$J$. Every entry of $N^Z$ is positive. The reflection rates are positive because every jump has a reverse,
+$t_+=t_-+J$ is positive, and $t_-$ is positive because the reverse of a path that carries a visit from $X$
+to $Y$ carries a visit from $Y$ to $X$. The reference of $Z$ has the transmission force
+$\ln[n_{XZ}n_{ZY}/(n_{YZ}n_{ZX})]=F_b+F_{b'}$. Equation~\eqref{eq:reference} gives
+$n_{XZ}n_{ZY}=\nu_Zt_++\det N^Z$ and $n_{YZ}n_{ZX}=\nu_Zt_-+\det N^Z$, and therefore the excess force
+\begin{equation}\label{eq:Hclosed}
+H_Z=F_Z-F_b-F_{b'}=\ln\frac{1+\det N^Z/(\nu_Zt_-)}{1+\det N^Z/(\nu_Zt_+)} .
+\end{equation}
+Because $t_+>t_-$, the excess force is positive if $\det N^Z>0$, zero if $\det N^Z=0$ and negative if
+$\det N^Z<0$.
+
+\section{Equation (5) is optimal on paths and on rings with negative determinants}\label{sec:paths}
+
+The Letter states after \LetterEq{7} that \LetterEq{5} equals $\sigma^*$ on every path of sets, and on a
+ring of sets if every determinant is negative. Here $\sigma^*$ is the infimum of $\sigma$ over all
+networks with the observed scattering matrices. \LetterEquation{5} holds for each of these networks, so
+it is at most $\sigma^*$. We construct networks with the observed scattering matrices whose entropy
+production comes arbitrarily close to \LetterEq{5}.
+
+Let $b$ be the boundary between $X$ and $Y$, oriented from $X$ to $Y$, in a network without edges inside
+sets. We call the current per activity of an edge, or of a bundle of edges, in this orientation its bias.
+An edge with the bias $\beta$ and the activity $a$ dissipates $\Psi(\beta a,a)=a\,\Psi(\beta,1)$. We call
+the bundle of the edges between a microstate $c$ of $X$ and the microstates of $Y$ the contact of $c$ on
+$b$. It has the activity and the bias
+\begin{equation}\label{eq:contact}
+a_c=\lambda_c\big[p_c(Y)+q_c(Y)\big],\qquad \beta_c=\frac{q_c(Y)-p_c(Y)}{q_c(Y)+p_c(Y)} .
+\end{equation}
+The contact of a microstate $c$ of $Y$ on $b$ is the bundle of its edges to the microstates of $X$, with
+the activity $\lambda_c[p_c(X)+q_c(X)]$ and the bias $[p_c(X)-q_c(X)]/[p_c(X)+q_c(X)]$. The contacts of
+the microstates of $X$ have the total activity $A_b$ and the total current $J_b$, and so have those of
+$Y$. The contacts of a microstate give its fluxes to and from every neighbor, and hence $\lambda_c$, $p_c$
+and $q_c$.
+
+\begin{lemma}\label{lem:fill}
+Let the contacts of the microstates of $X$ and of $Y$ on $b$ have the activities $a_i$ and $a'_k$ and the
+biases $\beta_i$ and $\beta'_k$, with the total activity $A_b$ and the total current $J_b$ for $X$ and
+for $Y$. Let all biases lie in $[-\theta,\theta]$, and let $\theta<\theta'<1$ and $0<\epsilon<1$. Then
+there are edges across $b$ that give every contact its activity and its current, join every contact of
+$X$ to every contact of $Y$, and dissipate at most
+$(1-\epsilon)\Psi(\theta A_b,A_b)+\epsilon\Psi(\theta'A_b,A_b)$.
+\end{lemma}
+
+\begin{proof}
+Every contact is split into a part with a positive bias and a part with the opposite bias, and parts of
+equal bias are joined across $b$ in proportion to their activities. Let $\vartheta$ be a number in
+$(0,1)$ that is at least as large as the magnitude of every bias. The contact $i$ is split into parts
+with the biases $\pm\vartheta$ and the activities
+\begin{equation}\label{eq:split}
+a_i^{\pm}=\tfrac12a_i\big(1\pm\beta_i/\vartheta\big)\ \ge\ 0 ,
+\end{equation}
+which add up to the activity $a_i$ and to the current $\vartheta(a_i^+-a_i^-)=a_i\beta_i$. The contacts
+$k$ of $Y$ are split in the same way. For $X$ and for $Y$ the parts of bias $\pm\vartheta$ have the same
+total activity $A_b^\pm=\tfrac12(A_b\pm J_b/\vartheta)$. For each sign with $A_b^\pm>0$ we join $i$ to $k$
+by an edge with the bias $\pm\vartheta$ and the activity $a_i^\pm a'^{\pm}_k/A_b^\pm$. The edges at the
+contact $i$ then have the total activity $a_i^++a_i^-=a_i$ and the total current $a_i\beta_i$, and the
+same holds at $k$. All edges together dissipate $(A_b^++A_b^-)\Psi(\vartheta,1)=\Psi(\vartheta A_b,A_b)$.
+
+We apply this construction with $\vartheta=\theta$ to the fraction $1-\epsilon$ of every contact, and
+with $\vartheta=\theta'$ to the fraction $\epsilon$. If $\theta=0$, all biases vanish, and the first
+fraction is joined by edges without current with the activities $(1-\epsilon)a_ia'_k/A_b$, which dissipate
+nothing. In the second fraction every part is positive, because every bias is smaller than $\theta'$ in
+magnitude, so its edges join every contact of $X$ to every contact of $Y$. The edges between the same pair
+of microstates are merged into one. This keeps the fluxes of both contacts and does not raise the
+dissipation, by Eq.~\eqref{eq:subadd}. All biases are smaller than one in magnitude, so every edge has
+positive fluxes in both directions.
+\end{proof}
+
+On a path or a ring, let a set $Z$ have the two neighbors $X$ and $Y$ and the boundaries $b$ toward $X$
+and $b'$ toward $Y$. On $b$ the set $Z$ takes the place of $Y$ in Eq.~\eqref{eq:contact}, and on $b'$
+that of $X$. The row and column sums of $N^Z$ give
+\begin{equation}\label{eq:sums}
+A_b=2r_X+A_Z,\qquad A_{b'}=2r_Y+A_Z,\qquad J_b=J_{b'}=J_Z ,
+\end{equation}
+with the currents counted from $X$ to $Y$, and $\Delta_{Z|X}=\Delta_{Z|Y}=\det N^Z$ by
+Section~\ref{sec:reference}. A set with one neighbor has $N^Z=(\nu_Z)$ and $\Delta=0$. Because $J_Z=J_b$
+for each set of $b$ that has two neighbors, the effective current $\Jeff_b$ of \LetterEq{5} is the larger
+of the effective currents $\Jeff_Z$ of these sets, or $\abs{J_b}$ if neither set of $b$ has two neighbors.
+We write $\theta_b=\Jeff_b/A_b$. For the boundary $b$ between $X$ and $Y$, the identities
+$A_b^2-J_b^2=4n_{XY}n_{YX}$ and $n_{XY}n_{YX}+\Delta_{Y|X}=\nu_Yn_{XYX}$ give
+\begin{equation}\label{eq:Abmargin}
+A_b^2-\Jeff_b^2=4\min\{n_{XY}n_{YX},\ \nu_Y n_{XYX},\ \nu_Xn_{YXY}\} .
+\end{equation}
+Every reflection rate is positive, because every jump has a reverse, so $\theta_b<1$.
+
+\begin{proposition}\label{prop:pathring}
+Let the sets form a path, or a ring of $L\ge3$ sets on which every determinant is negative. Then
+\LetterEq{5} equals $\sigma^*$.
+\end{proposition}
+
+\begin{proof}
+Every set receives a mixture whose contacts on each of its boundaries have biases of at most $\theta_b$
+in magnitude, and Lemma~\ref{lem:fill} fills the boundaries at nearly the cost of \LetterEq{5}.
+
+A set with one neighbor receives one microstate. Its contact has the activity $2\nu_Z=A_b$ and no
+current.
+
+A set with two neighbors and $\det N^Z<0$ receives the two microstates of \LetterEq{9}. Their prefactors
+$\tfrac12(1\pm J_Z/\Jeff_Z)$ are positive, because $\Jeff_Z>\abs{J_Z}$. Up to its prefactor, the
+microstate with the upper sign receives the flux $r_X+\tfrac12(A_Z+\Jeff_Z)$ from $X$ and returns
+$r_X+\tfrac12(A_Z-\Jeff_Z)$. By \eqref{eq:sums}, its contact on $b$ therefore has the bias $\Jeff_Z/A_b$,
+counted from $X$ to $Y$, and in the same way its contact on $b'$ has the bias $\Jeff_Z/A_{b'}$. The
+contacts of the microstate with the lower sign have the opposite biases.
+
+Under the assumptions of the proposition, a set with two neighbors and $\det N^Z\ge0$ lies on a path.
+There every boundary separates the sets into two parts, so all net currents vanish in the stationary
+state, and $N^Z$ is symmetric with $t_+=t_-=t$. The rate $t$ is positive, because a trajectory of a
+connected network crosses the set. The set receives two microstates with the matrices
+\begin{equation}\label{eq:pocket}
+\begin{pmatrix}r_X&t\\ t&t^2/r_X\end{pmatrix},\qquad
+\begin{pmatrix}0&0\\ 0&r_Y-t^2/r_X\end{pmatrix}.
+\end{equation}
+Their entries are nonnegative, because $\det N^Z\ge0$ means $r_Xr_Y\ge t^2$, and they add up to $N^Z$. The
+second microstate is absent if $r_Xr_Y=t^2$. Both matrices are symmetric and of rank one, so both
+microstates have $p_c=q_c$ and contacts without current.
+
+On every boundary $b$, each contact now has no current or a bias of the magnitude $\Jeff_Z/A_b$ for a set
+$Z$ of $b$, which is at most $\theta_b$. Let $\theta'$ lie between the largest $\theta_b$ and one, and
+let $0<\epsilon<1$. Lemma~\ref{lem:fill} fills every boundary with edges that give all contacts their
+activities and currents. Every microstate then has its $\lambda_c$, $p_c$ and $q_c$, so the network has
+the observed scattering matrices. It is connected, because the edges across a boundary join every contact
+of one set to every contact of the other, and every set with two neighbors has a microstate with contacts
+on both of its boundaries. Its entropy production is at most
+\begin{equation}
+\sum_b\big[(1-\epsilon)\Psi(\Jeff_b,A_b)+\epsilon\Psi(\theta'A_b,A_b)\big],
+\end{equation}
+which tends to \LetterEq{5} as $\epsilon\to0$. Hence $\sigma^*$ is at most \LetterEq{5}, and the two are
+equal.
+\end{proof}
+
+For a path of three sets, Ref.~\cite{Skinner2021PNAS} states this result for the bound of the middle set.
+
+\section{Proofs for the circuit of Appendix D}\label{sec:circuit}
+
+This section proves the statements that Appendix~D takes from this Supplement. We use the notation of
+Appendix~D. A cycle visits no microstate twice. An edge $e$ from $i$ to $j$ has the conductance
+$g_e=j_e/f_e=\Lambda(\phi_{ij},\phi_{ji})$, where
+\begin{equation}\label{eq:logmean}
+\Lambda(x,y)=\frac{x-y}{\ln x-\ln y}=\int_0^1x^sy^{1-s}\,\mathrm ds,\qquad \Lambda(x,x)=x,
+\end{equation}
+is the logarithmic mean. Every weighted geometric mean $x^sy^{1-s}$ is concave and homogeneous of degree
+one, and so is their integral $\Lambda$. A concave function that is homogeneous of degree one is
+superadditive,
+\begin{equation}
+\Lambda(x+x',y+y')=2\Lambda\big(\tfrac12(x+x'),\tfrac12(y+y')\big)\ \ge\ \Lambda(x,y)+\Lambda(x',y') .
+\end{equation}
+Applied edge by edge to the fluxes from $X$ to $Y$ and back, this gives
+$g_b\le G_b=\Lambda(n_{XY},n_{YX})$.
+
+A current $I_e$ on the oriented edges is conserved at a microstate if the currents into and out of it
+balance, and its Joule heat is $\sum_eI_e^2/g_e$. Appendix~D defines the conductance of the ring as the
+least power of a unit electromotive force,
+\begin{equation}\label{eq:Gdef}
+G=\min_V\sum_eg_e\big(\varepsilon_e-V_j+V_i\big)^2 .
+\end{equation}
+Here $\varepsilon_e=1$ on the edges of one boundary in the direction of $J$, $\varepsilon_e=-1$ on these
+edges run against $J$, and $\varepsilon_e=0$ on all other edges. Appendix~D writes
+$\hat\jmath_e=g_e(\varepsilon_e-V_j+V_i)$ for the currents of the minimizer. A unit current around the ring
+is a current that is conserved at every microstate and whose net current across every boundary is one.
+Summing the conservation over the microstates of a set shows that a conserved current has the same net
+current across the two boundaries of the set, and hence across every boundary of the ring.
+
+\begin{lemma}\label{lem:G}
+Let some cycle of the network wind around the ring. Then $G>0$, the least Joule heat of a unit current
+around the ring is $1/G$, and $\hat\jmath/G$ is the only unit current that attains it. Both values are the
+same for every boundary that carries the electromotive force.
+\end{lemma}
+
+\begin{proof}
+Along a cycle, with every edge taken in the direction of the cycle, the differences $V_j-V_i$ of a
+potential add up to zero, whereas the $\varepsilon_e$ add up to the number of windings of the cycle
+around the ring. No potential therefore has
+$\varepsilon_e=V_j-V_i$ on every edge, and $G>0$. For every potential $V$ and every current $I$ that is
+conserved at every microstate, a summation by parts gives $\sum_eI_e(V_i-V_j)=0$, so
+\begin{equation}
+\sum_eI_e\big(\varepsilon_e-V_j+V_i\big)=\sum_eI_e\varepsilon_e .
+\end{equation}
+The right side is the current of $I$ across the boundary of the electromotive force, which is one for a
+unit current around the ring. The Cauchy--Schwarz inequality then gives
+\begin{equation}
+1\le\Big(\sum_e\frac{I_e^2}{g_e}\Big)\Big(\sum_eg_e\big(\varepsilon_e-V_j+V_i\big)^2\Big),
+\end{equation}
+and the minimizing $V$ shows that every unit current has a Joule heat of at least $1/G$.
+
+The currents $\hat\jmath$ of the minimizing $V$ are conserved, because \eqref{eq:Gdef} is stationary in
+$V$. As in Appendix~D, $G=\sum_e\hat\jmath_e\varepsilon_e$, so $\hat\jmath$ carries the current $G$ around
+the ring. The current $\hat\jmath/G$ is therefore a unit current with the Joule heat
+$\sum_e\hat\jmath_e^2/(g_eG^2)=1/G$, so the bound is attained. No other unit current attains it, because
+the Joule heat is a strictly convex function of the current. The least Joule heat of a unit current is
+defined without reference to a boundary, so $G$ is the same for every boundary.
+\end{proof}
+
+Appendix~D bounds the Joule heat of the unit current on a piece by the inverse of the conductance of the
+piece. This bound requires that the unit current around the ring, restricted to the edges of the piece,
+is conserved at the microstates inside the piece and carries the net current one from one terminal to the
+other. For the edges of a boundary this is the definition of a unit current. The piece of a set $Z$
+contains every edge at the microstates of $Z$, so the current is conserved there, and its net current from
+$X$ into the piece is the current across the boundary between $X$ and $Z$, which is one. For a potential
+$V$ that is one on $X$ and zero on $Y$, a summation by parts over the edges of the piece then gives
+$\sum_eI_e(V_i-V_j)=1$, and the Cauchy--Schwarz inequality gives the bound as in Lemma~\ref{lem:G}.
+
+\begin{lemma}\label{lem:edge}
+An edge from $i$ to $j$ with the fluxes $\phi_{ij}$ and $\phi_{ji}$, the current $j_e$ and the
+conductance $g_e$ obeys, for every real $\delta$,
+\begin{equation}\label{eq:edge}
+g_e\delta^2\ \le\ j_e\delta+\phi_{ij}\big(\mathrm e^{-\delta}-1\big)+\phi_{ji}\big(\mathrm e^{\delta}-1\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\phi_{ij}=m\mathrm e^{u}$ and $\phi_{ji}=m\mathrm e^{-u}$, so that
+\begin{equation}
+f_e=2u,\qquad g_e=\frac{m\sinh u}{u},\qquad j_e=g_ef_e ,
+\end{equation}
+with $g_e=m$ for $u=0$. The right side of \eqref{eq:edge} minus the left side is
+\begin{equation}
+g_e\delta(f_e-\delta)+\phi_{ij}\big(\mathrm e^{-\delta}-1\big)+\phi_{ji}\big(\mathrm e^{\delta}-1\big)
+=m\Big[\frac{\sinh u}{u}\big(u^2-(\delta-u)^2\big)+2\cosh(\delta-u)-2\cosh u\Big].
+\end{equation}
+The function $\cosh\sqrt s=\sum_{n\ge0}s^n/(2n)!$ has a power series with nonnegative coefficients, so it
+is convex on $s\ge0$, and its derivative at $s=u^2$ is $\sinh u/(2u)$. Its tangent inequality at $s=u^2$,
+taken at $s=(\delta-u)^2$, is
+\begin{equation}
+\cosh(\delta-u)\ \ge\ \cosh u+\frac{\sinh u}{2u}\big[(\delta-u)^2-u^2\big],
+\end{equation}
+which states that the bracket is nonnegative.
+\end{proof}
+
+Let $Z$ have the neighbors $X$ and $Y$. As in Appendix~D, $g_Z$ is the least value of
+$\sum_eg_e(V_j-V_i)^2$ over the edges with an end in $Z$, among the potentials $V$ that equal one on
+every microstate of $X$ and zero on every microstate of $Y$. Let $P_c$ be the probability that the
+process at the microstate $c$ of $Z$ leaves $Z$ to $Y$, and let $\phi_{Xc}$ be the flux from $X$ into
+$c$, so that $t_+=\sum_c\phi_{Xc}P_c$.
+
+\begin{lemma}\label{lem:eqcond}
+At equilibrium a set with two neighbors has $g_Z=t_+=t_-$.
+\end{lemma}
+
+\begin{proof}
+Every edge has equal fluxes $\phi_e$ in both directions and the conductance $g_e=\phi_e$. The minimizer
+$V$ of $g_Z$ obeys $\sum_j\phi_{cj}(V_j-V_c)=0$ at every microstate $c$ of $Z$. By a first-step analysis,
+the probability $1-P_c$ of leaving to $X$ obeys the same equation, with the same values one on $X$ and
+zero on $Y$. The difference of two solutions vanishes on $X$ and $Y$ and is, at every microstate of $Z$,
+a weighted mean of its values at the neighboring microstates. It therefore vanishes, because every
+microstate of $Z$ is joined through $Z$ to a microstate with an edge to $X$ or $Y$. Hence $V_c=1-P_c$. A
+summation by parts turns the power into the current that the unit voltage draws from $X$
+\cite{Doyle1984},
+\begin{equation}
+g_Z=\sum_c\phi_{Xc}\big(1-V_c\big)=\sum_c\phi_{Xc}P_c=t_+ .
+\end{equation}
+At equilibrium $N^Z$ is symmetric (Section~\ref{sec:eq}), so $t_+=t_-$.
+\end{proof}
+
+\section{The weights that attain the maximum in Eq. (8)}\label{sec:weights}
+
+The Letter states after \LetterEq{8} which weights attain the maximum, and it gives \LetterEq{8} for a
+ring of identical sets.
+
+\begin{lemma}\label{lem:vertices}
+On a ring of $L\ge3$ sets, the maximum over the weights in \LetterEq{8} is attained by the weight one on
+sets that are pairwise not neighbors and zero on the others, or by the weight $\tfrac12$ on every set.
+\end{lemma}
+
+\begin{proof}
+A linear function attains its maximum over the weights at a vertex of the polytope $w_Z\ge0$,
+$w_Z+w_{Z'}\le1$ for neighbors, where the constraints that hold with equality determine all weights.
+Consider a run of consecutive sets with positive weights that cannot be extended. If the run is a single
+set, the only equality that can determine its weight is the one with a neighbor of weight zero, so its
+weight is one. If the run has two or more sets and is not the whole ring, its two end sets have
+weights smaller than one, because their neighbors inside the run have positive weights. The constraints
+with the neighbors outside the run then hold with strict inequality. The equalities inside the run are one
+fewer than its weights and cannot determine them, so the point is not a vertex. If the run is the whole ring, all $L$ equalities
+$w_Z+w_{Z'}=1$ must hold, because $L-1$ of them cannot determine $L$ weights. The weights then alternate
+between two values $w$ and $1-w$. For odd $L$ this gives $w=\tfrac12$. For even $L$ the value $w$ stays
+free, so the point is not a vertex. Every vertex therefore has the weight one on sets that are pairwise
+not neighbors and zero elsewhere, or the weight $\tfrac12$ on every set.
+\end{proof}
+
+Let the $L\ge3$ sets of a ring have the same scattering matrix, with rows and columns ordered along $J$.
+Then all $F_b$ are equal, and all $H_Z$ equal $H=F_Z-2F_b$. Adding the constraints $w_Z+w_{Z'}\le1$ over
+the $L$ boundaries gives $\sum_Zw_Z\le L/2$, with equality for $w_Z=\tfrac12$ on every set. The largest
+value of $H\sum_Zw_Z$ is therefore $\tfrac12LH$ if $H>0$ and zero otherwise, and
+\begin{equation}
+\Fr=L\max\big\{F_b,\ F_b+\tfrac12H\big\}=L\max\big\{F_b,\ \tfrac12F_Z\big\}.
+\end{equation}
+For a walker on a periodic track whose sites all have the same scattering matrix, the force of a boundary
+is $F_b=\ln(n_+/n_-)$. A transmission is a pair of successive steps in the same direction, so
+$F_Z=\ln(n_{++}/n_{--})$.
+
+\section{Equation (8) is optimal on rings without negative determinants}\label{sec:attain}
+
+The Letter states after \LetterEq{8} that $\Fr$ is the infimum of $\Amax$, and that $\sigma^*=J\Fr$, if
+no determinant on the ring is negative.
+
+\begin{proposition}\label{prop:attain}
+Let $L\ge3$ sets form a ring with $J>0$, and let $\det N^Z\ge0$ for every set. Among the networks with
+the observed scattering matrices, the infimum of $\Amax$ is $\Fr$, and $\sigma^*=J\Fr$. One family of
+networks approaches both infima. If some determinant is positive, $J\Fr$ exceeds \LetterEq{5}.
+\end{proposition}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1cm,y=1cm,>={Stealth[length=5pt,width=4pt]},
+  ms/.style={circle,fill=black!75,inner sep=0pt,minimum size=5pt},
+  lab/.style={font=\small,inner sep=1.5pt,text=black}]
+\fill[black!7,rounded corners=4pt] (0.3,0) rectangle (5.6,2.6);
+\fill[black!7,rounded corners=4pt] (7.4,0) rectangle (12.7,2.6);
+\node[lab,anchor=south west] at (0.4,0.05) {$Z_i$};
+\node[lab,anchor=south west] at (7.5,0.05) {$Z_{i+1}$};
+\node[ms] (in1) at (1.4,1.9) {}; \node[ms] (out1) at (4.4,1.9) {};
+\node[ms] (in2) at (8.5,1.9) {}; \node[ms] (out2) at (11.5,1.9) {};
+\node[ms] (cp0) at (1.0,0.6) {};
+\node[ms] (c1) at (4.9,0.6) {}; \node[ms] (cp1) at (8.1,0.6) {};
+\node[ms] (c2) at (12.0,0.6) {};
+\draw[->,line width=0.9pt] (-0.5,1.9) -- (in1);
+\draw[->,line width=0.9pt] (in1) -- node[lab,below] {$h_i(\mu)$} (out1);
+\draw[->,line width=0.9pt] (out1) -- node[lab,below] {$f_i$} (in2);
+\draw[->,line width=0.9pt] (in2) -- node[lab,below] {$h_{i+1}(\mu)$} (out2);
+\draw[->,line width=0.9pt] (out2) -- (13.5,1.9);
+\draw[black!55,densely dotted,line width=0.8pt] (out1) -- node[lab,right] {$\mu$} (c1);
+\draw[black!55,densely dotted,line width=0.8pt] (out2) -- node[lab,right] {$\mu$} (c2);
+\draw[black!55,line width=0.8pt] (c1) -- node[lab,below] {$d_i/2$} (cp1);
+\draw[black!55,line width=0.8pt] (-0.5,0.6) -- (cp0);
+\draw[black!55,line width=0.8pt] (c2) -- (13.5,0.6);
+\node[lab,above] at (in1.north) {entry}; \node[lab,above] at (out1.north) {exit};
+\node[lab,above] at (in2.north) {entry}; \node[lab,above] at (out2.north) {exit};
+\node[lab,right] at (cp0.east) {$c'_{i-1}$};
+\node[lab,left] at (c1.west) {$c_i$}; \node[lab,right] at (cp1.east) {$c'_i$};
+\node[lab,left] at (c2.west) {$c_{i+1}$};
+\end{tikzpicture}
+\caption{A single driven cycle with side branches approaches the infimum of the maximum affinity and of
+the entropy production on a ring of sets without negative determinants. Two neighboring sets of a network
+of Proposition~\ref{prop:attain} are shown. The driven cycle (arrows) passes through an entry microstate
+and an exit microstate of every set. Its edge across the boundary $b_i$ has the force $f_i$, and its edge
+inside $Z_i$ the force $h_i(\mu)$. The part $d_i$ of the activity of $b_i$ that the cycle does not carry
+passes between the microstates $c_i$ and $c'_i$, and $c_i$ is joined to the cycle by an edge with the flux
+$\mu$ in each direction (dotted).}
+\label{fig:branches}
+\end{figure}
+
+\begin{proof}
+The circuit gives the lower bounds, and a linear program divides the force $\Fr$ among the edges of one
+driven cycle that reproduces the scattering matrices. By Appendix~D, every network with the observed
+scattering matrices has $\Amax\ge\Fr$ and $\sigma\ge J\Fr$. It remains to construct networks that come
+arbitrarily close to both.
+
+Number the sets $Z_1,\dots,Z_L$ along $J$, with indices modulo $L$, and let $b_i$ be the boundary
+between $Z_i$ and $Z_{i+1}$. We write $A_i$, $F_i$ and $H_i$ for $A_{b_i}$, $F_{b_i}$ and $H_{Z_i}$, so
+that
+\begin{equation}
+F_i=2\artanh\frac J{A_i},\qquad F_{Z_i}=2\artanh\frac J{A_{Z_i}},\qquad H_i=F_{Z_i}-F_{i-1}-F_i .
+\end{equation}
+By Section~\ref{sec:reference}, $H_i\ge0$ for every set.
+
+Choose numbers $\tau_i\ge0$ with $\tau_{i-1}+\tau_i\le H_i$ for every $i$ that maximize $\sum_i\tau_i$,
+and set
+\begin{equation}\label{eq:alloc}
+f_i=F_i+\tau_i,\qquad h_i=H_i-\tau_{i-1}-\tau_i\ \ge\ 0,\qquad\text{so that}\qquad f_{i-1}+h_i+f_i=F_{Z_i} .
+\end{equation}
+The cycle will have an edge with the force $f_i$ across $b_i$ and an edge with the force $h_i$ inside
+$Z_i$. The dual of this linear program has one variable $y_i\ge0$ for each set and minimizes
+$\sum_iy_iH_i$ subject to $y_i+y_{i+1}\ge1$ for every $i$. With $y_i=1-w_i$ these are the numbers
+$w_i\le1$ with $w_i+w_{i+1}\le1$. A negative $w_i$ can be raised to zero. This keeps the constraints,
+because $w_{i\pm1}\le1$, and does not raise $\sum_i(1-w_i)H_i$, because $H_i\ge0$. The minimum therefore
+runs over the weights of \LetterEq{8}. By the duality of linear programs,
+$\max\sum_i\tau_i=\sum_iH_i-\max_w\sum_iw_iH_i$, and
+\begin{equation}\label{eq:limitforce}
+\sum_i(f_i+h_i)=\sum_iF_i+\sum_iH_i-\sum_i\tau_i=\sum_bF_b+\max_w\sum_Zw_ZH_Z=\Fr .
+\end{equation}
+
+Let $a_i=J\coth(f_i/2)$ be the activity of an edge with the current $J$ and the force $f_i$. It is at
+most $A_i$, because $f_i\ge F_i$, and we write $d_i=A_i-a_i\ge0$. For $\mu>0$ let
+\begin{equation}\label{eq:veps}
+\rho_i=\frac{\mu d_i}{2\mu+d_i},\qquad
+h_i(\mu)=F_{Z_i}-f_{i-1}-2\artanh\frac J{a_i+2\rho_i}\ \ge\ h_i .
+\end{equation}
+The inequality holds because $2\artanh[J/(a_i+2\rho_i)]\le2\artanh(J/a_i)=f_i$. Every set $Z_i$ contains
+an entry microstate and an exit microstate (Fig.~\ref{fig:branches}). The exit microstate of $Z_i$ is
+joined to the entry microstate of $Z_{i+1}$ by an edge with the activity $a_i$ and the current $J$, whose
+force is $f_i$. Inside $Z_i$ the entry microstate is joined to the exit microstate by an edge with the
+current $J$ and the force $h_i(\mu)$, whose activity is $J\coth[h_i(\mu)/2]$. If $h_i(\mu)=0$, the two are
+one microstate. These edges form one cycle through all sets.
+
+If $d_i>0$, we add a microstate $c_i$ to $Z_i$ and a microstate $c'_i$ to $Z_{i+1}$. The microstate
+$c_i$ is joined to the exit microstate of $Z_i$ by an edge with the flux $\mu$ in each direction, and to
+$c'_i$ by an edge with the flux $\tfrac12d_i$ in each direction. The microstate $c'_i$ has no other edge.
+All fluxes are positive and balanced, and the network is connected.
+
+The fluxes between sets are the observed ones. The boundary $b_i$ carries the fluxes
+$\tfrac12(a_i\pm J)$ of the cycle and $\tfrac12d_i$ in each direction between $c_i$ and $c'_i$, in total
+$\tfrac12(A_i\pm J)$.
+
+The scattering matrices are also the observed ones. By \eqref{eq:sums}, the matrix of $Z_i$ is fixed by
+its two boundary activities, its current and the activity of its transmissions. The first three agree,
+and it remains to show that $Z_i$ has $A_{Z_i}=J\coth(F_{Z_i}/2)$. The microstate $c'_{i-1}$ of $Z_i$ is
+entered from $Z_{i-1}$ and left to $Z_{i-1}$ only, so it adds reflections and no transmissions. The
+microstate $c_i$ lies between the exit microstate and $c'_i$, and the construction of Appendix~A removes
+it without changing the scattering matrices. The passages from the exit microstate through $c_i$ to $c'_i$
+and back become direct jumps, at the rate $\mu\cdot\tfrac12d_i/(\mu+\tfrac12d_i)=\rho_i$ in each
+direction. The passages from $c'_i$ through $c_i$ back to $c'_i$ go through a new microstate of $Z_i$ that
+is joined only to $c'_i$, which adds only reflections.
+
+After this removal, the exit microstate exchanges with $Z_{i+1}$ the fluxes
+$\tfrac12(a_i\pm J)+\rho_i$, which have the activity $a_i+2\rho_i$ and the force
+$2\artanh[J/(a_i+2\rho_i)]$. All transmissions of $Z_i$ then run through one microstate or through two
+microstates in series. Lemma~\ref{lem:series} below, with $J_Z=J$, shows that the transmissions have the
+net current $J$ and that their force is the sum of the forces of the edges in series. By \eqref{eq:veps}
+this sum is
+\begin{equation}
+f_{i-1}+h_i(\mu)+2\artanh\frac J{a_i+2\rho_i}=F_{Z_i} ,
+\end{equation}
+so the activity of the transmissions is $J\coth(F_{Z_i}/2)$. The network therefore has the observed
+scattering matrices for every $\mu>0$.
+
+The microstates $c_i$ and $c'_i$ are attached to the cycle as trees. The cycle is therefore the only
+cycle of the network, and the edges of the trees carry no current. The cycle winds once around the ring,
+and its affinity is the sum of the forces of its edges, $\mathcal A(\mu)=\sum_i[f_i+h_i(\mu)]$. This
+affinity is $\Amax$, and the entropy production is $J\mathcal A(\mu)$. As $\mu\to0$, $\rho_i\to0$ and
+$h_i(\mu)\to h_i$, so $\mathcal A(\mu)\to\Fr$ and $J\mathcal A(\mu)\to J\Fr$ by \eqref{eq:limitforce}.
+
+Finally, with no negative determinant, every boundary has $\Jeff_b=J$. \LetterEquation{5} then equals
+$\sum_b\Psi(J,A_b)=J\sum_bF_b$. A set with a positive determinant has $H_Z>0$ by
+Section~\ref{sec:reference}, and the weight one on this set alone gives
+$\Fr\ge\sum_bF_b+H_Z>\sum_bF_b$.
+\end{proof}
+
+\begin{lemma}\label{lem:series}
+Let a set between $X$ and $Y$ contain one microstate, or two microstates joined by an edge, through
+which all its transmissions run: every other microstate of the set has edges only to the microstates of
+one of the two neighbors. We number the edges in series from $X$ to $Y$. Edge $0$ joins $X$ to the first
+microstate, edge $1$ joins the first microstate to the second if there are two, and edge $2$ joins the
+last microstate to $Y$. The edges from a microstate to one neighboring set count as one edge with the summed
+fluxes. Let the edge $e$ carry the flux $\phi_e^+$ toward $Y$ and $\phi_e^-$ toward $X$, with the force
+$f_e=\ln(\phi_e^+/\phi_e^-)$. If $\phi_e^+-\phi_e^-=J_Z>0$ for every $e$, then
+\begin{equation}
+t_+-t_-=J_Z,\qquad \ln\frac{t_+}{t_-}=\sum_ef_e .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For one microstate, a visit that enters from $X$ at the rate $\phi_0^+$ leaves to $Y$ with the
+probability $\phi_2^+/\lambda$, so $t_+=\phi_0^+\phi_2^+/\lambda$, and in the same way
+$t_-=\phi_2^-\phi_0^-/\lambda$, with $\lambda=\phi_0^++\phi_2^-$. For two microstates, a visit at the first
+moves to the second with the probability $\phi_1^+/\lambda_1$. A visit at the second leaves to $Y$ with
+the probability $\phi_2^+/\lambda_2$ or returns to the first with the probability $\phi_1^-/\lambda_2$,
+where $\lambda_1=\phi_0^-+\phi_1^+$ and $\lambda_2=\phi_1^-+\phi_2^+$. Solving the first-step equations gives
+\begin{equation}
+t_+=\frac{\phi_0^+\phi_1^+\phi_2^+}{Q},\qquad t_-=\frac{\phi_0^-\phi_1^-\phi_2^-}{Q},\qquad
+Q=\lambda_1\lambda_2-\phi_1^+\phi_1^-=\phi_0^-\phi_1^-+\phi_0^-\phi_2^++\phi_1^+\phi_2^+ .
+\end{equation}
+In both cases the ratio $t_+/t_-$ is the product of the ratios $\phi_e^+/\phi_e^-$ of the edges, which
+gives $\ln(t_+/t_-)=\sum_ef_e$. Inserting $\phi_e^+=\phi_e^-+J_Z$ shows
+\begin{equation}
+\phi_0^+\phi_1^+\phi_2^+-\phi_0^-\phi_1^-\phi_2^-=J_ZQ ,
+\end{equation}
+and for one microstate $\phi_0^+\phi_2^+-\phi_0^-\phi_2^-=J_Z\lambda$. Hence $t_+-t_-=J_Z$.
+\end{proof}
+
+\section{Networks of the figures}\label{sec:numerics}
+
+This section defines the networks behind the figures. All values in the figures are exact. The stationary
+fluxes follow from the transition rates, and the scattering matrices from
+$n_{XZY}=\sum_c\phi_{Xc}P_c(Y)$, where $\phi_{Xc}$ is the flux from $X$ into the microstate $c$ of $Z$ and
+$P_c(Y)$ is the probability that the process at $c$ leaves $Z$ to $Y$.
+
+The network of Figs.~1 and~5 has 15 microstates in the sets $X$, $Y$, $Z$ and $W$, with the transition
+rates of Table~\ref{tab:fig1}. In Fig.~2, the outer lane of the triangle has the flux 4 clockwise and 1
+counterclockwise on each of its three edges, and the inner lane has the flux 1 clockwise and 2
+counterclockwise. The two microstates of each corner exchange the flux 1 in each direction. The partitions
+of Fig.~2 have two sets (one corner and the rest), three sets (the corners), four sets (the two
+microstates of one corner and the other two corners) and six sets (the microstates). Figure~3(a) marks the
+sets $X$ and $Y$ of the first network and one set of the three-set partition of the second.
+
+\begin{table}[h]
+\caption{Transition rates of the network of Figs.~1 and~5, forward and backward for each edge. The
+microstates are named by their set.}
+\label{tab:fig1}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}l@{\qquad}l@{}}
+\toprule
+edges & rates\\\midrule
+inside $X$: $x_1x_2$, $x_1x_3$, $x_2x_4$, $x_3x_4$ & 2, 2\\
+inside $Y$: $y_1y_2$, $y_1y_3$, $y_2y_4$, $y_3y_4$ & 2, 2\\
+inside $W$: $w_1w_2$ & 2, 2\\
+inside $Z$, a driven ring: $z_1\to z_2\to z_5\to z_4\to z_3\to z_1$ & 3, 0.5\\
+between $X$ and $Z$: $x_3\to z_1$, $x_4\to z_1$, $x_4\to z_2$ & 1.5, 0.6\\
+between $Y$ and $Z$: $y_3\to z_5$, $y_4\to z_5$, $y_4\to z_4$ & 0.6, 1\\
+between $W$ and $Z$: $w_1\to z_3$, $w_2\to z_3$ & 1, 1\\
+between $X$ and $Y$: $x_2\to y_1$ & 0.4, 1.5\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each panel of Fig.~4 shows 300 networks with 48 microstates, each observed through 24, 12, 6 and 3 sets,
+or 2, 4, 8 and 16 microstates per set on average. A network is drawn again until it is connected and, in
+panel (c), until some cycle winds around the ring. Every network that meets these conditions is shown. In
+panels (a) and (b) an edge has the transition rates $\mathrm e^{\xi+\zeta/2}$ and
+$\mathrm e^{\xi-\zeta/2}$ in its two directions, with independent Gaussian $\xi$ and $\zeta$. A parameter
+said to be drawn from an interval is drawn uniformly from it.
+
+Panel (a) shows random graphs. Two microstates are joined with a probability that is drawn from
+$[2.5/47,5/47]$ for each network. The numbers $\xi$ and
+$\zeta$ have zero mean, and their standard deviations are drawn for each network from $[0.2,1.2]$ and
+from $[0.3,3]$. Starting from single microstates, the two adjacent sets with the smallest joint size are
+merged, with ties broken at random. The partitions are taken when 24, 12, 6 and 3 sets remain, so they
+are nested.
+
+Panel (b) shows two lanes around a ring of 24 positions, with one microstate of each lane at every
+position. Every microstate is joined to the next one of its lane and to the microstate of the other lane
+at its position. Along one lane $\zeta$ has the mean $f$, drawn from $[0.5,3]$, and along the other lane
+the mean $-f'$, with $f'/f$ drawn from $[0,1.5]$. On the edge between the two microstates of a position,
+$\zeta$ has zero mean, and both rates are multiplied by a factor between $0.05$ and 1 whose logarithm is
+uniform. The standard deviations of $\xi$ and $\zeta$ are $0.5$ on all edges. The sets are 1, 2, 4 or 8
+consecutive positions, counted from a position chosen at random for each network.
+
+Panel (c) shows rings of 24 columns with two microstates each, driven by one force. The transition rate
+from $i$ to $j$ is $\kappa_{ij}\mathrm e^{(E_i-E_j)/2}$ inside a column, with symmetric factors
+$\kappa_{ij}=\kappa_{ji}$. A jump to the next column has the additional factor $\mathrm e^{f/2}$, and a
+jump back the factor $\mathrm e^{-f/2}$. The energies $E_i$ and the logarithms of the $\kappa_{ij}$ are
+standard Gaussian. The logarithm of $f$ is uniform, with $f$ between $0.05$ and $2.5$. Two microstates are
+joined with the probability $0.7$ inside a column and $0.5$ between consecutive columns. The sets are 1,
+2, 4 or 8 consecutive columns, counted from a column chosen at random. The energies cancel around every
+cycle, so every cycle has the affinity $24f$ per winding. \LetterEquation{10} then holds with equality,
+$J/G=\Amax=24f$.
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,120 @@
+% scattering (Fig. 1 of the Letter, version 10): from a hidden network to the scattering matrix of a set.
+% One column, 8.6 cm, four panels in two rows, after Fig. 3 of the synthesis note (fig_coarse_graining).
+% Each row fills the width: the upper row is split at \xr, the lower row at \xd, because the order of
+% visits (c) is wider than the network (a) and the matrix (d) is narrower than the boundaries (b).
+%   (a) 15 microstates in four sets, one visit to Z in ink;
+%   (b) every bundle of edges is one boundary: width = activity, arrowhead = direction of the net current,
+%       one tick per edge (said in the caption, not in the panel);
+%   (c) the observer keeps the order of the sets: a pair of successive sets is a jump, a triple is a visit;
+%   (d) the scattering matrix of Z, shade linear in the rate.
+% The panels carry only the labels that must be there; what a drawing means is said in the caption.
+% All numbers (shades, widths, directions) are read from figs/data/network_data.tex (code/make_figdata.py).
+% The durations in (c) are those of a stretch of a record of this network, as in the note; they illustrate.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  blob/.style={draw=ink2,line width=0.5pt,fill=t#1},
+  chip/.style={rectangle,rounded corners=1.5pt,fill=t#1,minimum size=0.40cm,inner sep=0pt,
+               font=\fontsize{8}{9.5}\selectfont,text=ink},
+  minichip/.style={rectangle,rounded corners=1.2pt,fill=t#1,minimum size=0.29cm,inner sep=0pt,
+               font=\fontsize{6.5}{7.5}\selectfont,text=ink},
+  iedge/.style={draw=axisc,line width=0.5pt},
+  bedge/.style={draw=muted,line width=0.65pt},
+  visit/.style={draw=ink,line width=1.05pt,-{Stealth[length=4.4pt,width=3.8pt]}},
+  link/.style={draw=ink2!50,line cap=round},
+  tick/.style={draw=ink2,line width=0.55pt},
+  jarr/.style={draw=ink,line width=0.7pt,line cap=butt,-{Stealth[length=4.6pt,width=4.4pt]}},
+  tarr/.style={-{Stealth[length=3pt,width=2.6pt]},draw=ink2,line width=0.45pt},
+  fan/.style={draw=axisc,line width=0.4pt},
+  hcell/.style={draw=white,line width=0.7pt,minimum size=#1,inner sep=0pt},
+  ubrace/.style={decorate,decoration={brace,amplitude=3pt,mirror},draw=ink2,line width=0.45pt},
+  toX/.style={draw=pblue,line width=0.8pt},
+  toY/.style={draw=porange,line width=0.8pt},
+  toW/.style={draw=pyellow,line width=0.8pt},
+  ]
+\def\H{6.34}
+\def\yr{2.86}                       % top of the lower row
+\def\xr{4.52}                       % left edge of panel (b)
+\def\xd{5.30}                       % left edge of panel (d)
+\useasboundingbox (0,0) rectangle (8.6,\H);
+\input{figs/data/network_data}
+% ====================================================================================== (a) hidden network
+\node[panel] at (0,\H) {(a)};
+\begin{scope}[shift={(0.40,2.94)},scale=0.82]
+\draw[blob=X] plot[smooth cycle,tension=0.55] coordinates {(0.05,3.30) (0.40,4.00) (1.35,4.12) (1.88,3.55) (1.78,2.70) (1.05,2.50) (0.22,2.55)};
+\draw[blob=Y] plot[smooth cycle,tension=0.55] coordinates {(2.55,3.45) (3.05,4.12) (4.00,4.00) (4.35,3.25) (4.10,2.52) (3.25,2.50) (2.58,2.72)};
+\draw[blob=Z] plot[smooth cycle,tension=0.55] coordinates {(1.10,1.25) (1.20,1.92) (2.10,2.22) (3.10,1.98) (3.28,1.10) (2.92,0.38) (1.70,0.32)};
+\draw[blob=W] plot[smooth cycle,tension=0.55] coordinates {(-0.05,0.95) (0.32,1.52) (0.82,1.32) (0.92,0.58) (0.52,0.18) (0.05,0.38)};
+\foreach \n/\x/\y in {x1/0.40/3.55, x2/1.25/3.75, x3/0.55/2.80, x4/1.40/2.95,
+                      y1/3.05/3.75, y2/3.95/3.55, y3/2.90/2.95, y4/3.75/2.80,
+                      z1/1.45/1.62, z2/2.12/1.85, z5/2.80/1.62, z3/1.62/0.72, z4/2.75/0.80,
+                      w1/0.38/1.20, w2/0.55/0.55}
+  \coordinate (\n) at (\x,\y);
+\draw[iedge] (x1)--(x2) (x1)--(x3) (x2)--(x4) (x3)--(x4) (y1)--(y2) (y1)--(y3) (y2)--(y4) (y3)--(y4) (w1)--(w2)
+             (z1)--(z2) (z2)--(z5) (z5)--(z4) (z4)--(z3) (z3)--(z1);
+\draw[bedge] (x3)--(z1) (x4)--(z1) (x4)--(z2) (y3)--(z5) (y4)--(z5) (y4)--(z4) (w1)--(z3) (w2)--(z3) (x2)--(y1);
+% one visit to Z: in from X, three hidden jumps, out to Y
+\foreach \u/\v in {x3/x4, x4/z1, z1/z2, z2/z5, z5/z4, z4/y4, y4/y2}
+  \draw[visit,shorten >=2.0pt,shorten <=1.4pt] (\u) -- (\v);
+\foreach \n in {x1,x2,x3,x4,y1,y2,y3,y4,z1,z2,z3,z4,z5,w1,w2} \node[ms] at (\n) {};
+\node[lbl] at (0.95,3.30) {$X$}; \node[lbl] at (3.42,3.30) {$Y$};
+\node[lbl] at (2.18,1.24) {$Z$}; \node[lbl] at (0.19,0.82) {$W$};
+\end{scope}
+% ====================================================================================== (b) boundaries
+\node[panel] at (\xr,\H) {(b)};
+\begin{scope}[shift={(4.80,2.66)},scale=1.15]
+\coordinate (X) at (0.50,2.94); \coordinate (Y) at (2.70,2.94); \coordinate (Z) at (1.60,1.26); \coordinate (W) at (0.28,0.72);
+% width of a link: activity of the boundary; one tick per edge of the bundle; arrowhead: its net current
+\draw[link,line width=\linkXZ] (X) -- (Z);
+\draw[link,line width=\linkYZ] (Y) -- (Z);
+\draw[link,line width=\linkWZ] (W) -- (Z);
+\draw[link,line width=\linkXY] (X) -- (Y);
+\newcommand\strands[3]{% link #1 -- #2 with #3 ticks
+  \foreach \k in {1,...,#3} {
+    \path (#1) -- (#2) coordinate[pos={0.40+(\k-(#3+1)/2)*0.06}] (t);
+    \draw[tick] ($(t)!0.13cm!90:(#2)$) -- ($(t)!0.13cm!-90:(#2)$);}}
+\newcommand\netarrow[3]{% link #1 -- #2; #3 = 1 if the net current runs from #1 to #2, -1 if it runs back, 0 if none
+  \ifnum#3=1 \draw[jarr] ($(#1)!0.60!(#2)$) -- ($(#1)!0.75!(#2)$);\fi
+  \ifnum#3=-1 \draw[jarr] ($(#1)!0.75!(#2)$) -- ($(#1)!0.60!(#2)$);\fi}
+\strands{X}{Z}{\ticksXZ} \strands{Y}{Z}{\ticksYZ} \strands{W}{Z}{\ticksWZ} \strands{X}{Y}{\ticksXY}
+\netarrow{X}{Z}{\dirXZ} \netarrow{Y}{Z}{\dirYZ} \netarrow{W}{Z}{\dirWZ} \netarrow{X}{Y}{\dirXY}
+\node[chip=X,minimum size=0.54cm] at (X) {$X$}; \node[chip=Y,minimum size=0.54cm] at (Y) {$Y$};
+\node[chip=Z,minimum size=0.54cm] at (Z) {$Z$}; \node[chip=W,minimum size=0.54cm] at (W) {$W$};
+\node[lbl,anchor=west,inner sep=1pt] at (2.42,2.00) {$A_b,\,J_b$};
+\end{scope}
+% ====================================================================================== (c) order of visits
+\node[panel] at (0,\yr) {(c)};
+\begin{scope}[shift={(0.10,-1.16)},xscale=1.174]
+\foreach \x/\w/\l [count=\k from 0] in {0/0.348/X, 0.348/0.374/Z, 0.722/1.355/Y, 2.077/0.473/X, 2.550/0.271/Y, 2.821/0.267/X, 3.088/0.366/Z, 3.454/0.847/X} {
+  \fill[t\l] (\x,3.30) rectangle ++(\w,0.42);
+  \draw[white,line width=0.8pt] (\x,3.30) -- ++(0,0.42);
+  \node[lbl] at (\x+0.5*\w,3.51) {$\l$};
+  \coordinate (b\k) at (\x+0.5*\w,2.80);}
+\draw[ink2,line width=0.45pt,-{Stealth[length=3pt,width=2.6pt]}] (0,3.13) -- (4.30,3.13);
+\node[sml,anchor=north east] at (4.30,3.09) {time};
+% only the order is kept
+\foreach \k/\l in {0/X,1/Z,2/Y,3/X,4/Y,5/X,6/Z,7/X} {
+  \node[chip=\l] (s\k) at (0.20+0.557*\k,1.98) {$\l$};
+  \draw[fan] (b\k) -- (s\k.north);}
+\foreach \k [evaluate=\k as \m using int(\k+1)] in {0,...,6}
+  \draw[tarr,shorten >=0.8pt,shorten <=0.8pt] (s\k) -- (s\m);
+% three successive sets are a visit to the middle one
+\draw[ubrace] (0.00,1.66) -- (1.51,1.66);
+\node[lbl,anchor=north] at (0.755,1.50) {transmission};
+\draw[ubrace] (2.79,1.66) -- (4.30,1.66);
+\node[lbl,anchor=north] at (3.545,1.50) {reflection};
+\end{scope}
+% ====================================================================================== (d) scattering matrix
+\node[panel] at (\xd,\yr) {(d)};
+% The matrix stands at the upper left of its cell, next to the panel letter, and ends above the lower edge.
+\begin{scope}[shift={(5.74,-1.035)}]
+\def\cs{0.69}                       % side of a cell (cm)
+\foreach \r/\rl/\pa/\pb/\pc in \NZcells {
+  \node[hcell=\cs cm,fill=heat!\pa] at (1.05,2.80-\cs*\r) {};
+  \node[hcell=\cs cm,fill=heat!\pb] at (1.05+\cs,2.80-\cs*\r) {};
+  \node[hcell=\cs cm,fill=heat!\pc] at (1.05+2*\cs,2.80-\cs*\r) {};
+  \node[chip=\rl] at (0.42,2.80-\cs*\r) {$\rl$};
+  \node[chip=\rl] at (1.05+\cs*\r,3.40) {$\rl$};}
+\node[lbl] at (1.05+\cs,3.80) {out to};
+\node[lbl,rotate=90] at (-0.02,2.80-\cs) {in from};
+\node[lbl] at (0.42,3.40) {$N^Z$};
+\end{scope}
+\end{tikzpicture}

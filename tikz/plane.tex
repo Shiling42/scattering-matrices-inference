@@ -1,0 +1,91 @@
+% plane (Fig. 3 of the Letter; drawn for version 4): what a set with two neighbors reveals.  One column, 8.6 cm.
+% The panels carry only the labels that must be there; what a drawing means is said in the caption.
+% (a) Every scattering matrix of a set with two neighbors is a point of one plane:
+%       x = J_Z / A_Z               net current per activity of the transmissions  ( = tanh(F_Z / 2) )
+%       y = 2 sqrt(r_X r_Y) / A_Z   twice the geometric mean of the reflections per activity of the transmissions
+%     x^2 + y^2 - 1 = 4 det N^Z / A_Z^2 : the unit circle is det N^Z = 0, the single microstates.
+%     Shade: effective bias (effective current / activity) of Eq. (7) = |x| outside the circle, sqrt(1 - y^2) inside.
+%     Circle: a set of the three-set partition of the two lanes of Fig. 2.
+%     Squares: the sets X and Y of the network of Fig. 1(a), which have two neighbors each.
+% (b) A cheapest mixture in each regime.
+% All numbers are read from figs/data/plane_points.tex and the two images (code/make_figdata.py).
+\begin{tikzpicture}[x=1cm,y=1cm]
+\input{figs/data/plane_points}
+\def\H{4.36}
+\useasboundingbox (0,0) rectangle (8.6,\H);
+\def\ox{1.02}\def\oy{0.82}\def\u{2.1}
+\pgfmathsetmacro\ph{\u*\planeymax}
+% ---------------------------------------------------------------- (a) the plane
+\node[inner sep=0pt,anchor=south west] at (\ox,\oy) {\includegraphics[width=4.2cm,height=\ph cm]{figs/data/plane_bias.png}};
+\begin{scope}[shift={(\ox+\u,\oy)},x=\u cm,y=\u cm]
+  \clip (-1,0) rectangle (1,\planeymax);
+  % lines of constant effective bias 0.25, 0.5, 0.75: vertical outside the circle, horizontal inside
+  \foreach \c in {0.25,0.5,0.75}{
+    \pgfmathsetmacro\yc{sqrt(1-\c*\c)}
+    \draw[white,line width=0.35pt] (\c,\yc) -- (\c,2) (-\c,\yc) -- (-\c,2) (-\c,\yc) -- (\c,\yc);}
+  \draw[ink,line width=0.7pt] (1,0) arc[start angle=0,end angle=180,radius=1];
+  \draw[ink,line width=1.5pt,line cap=butt] (0,1) -- (0,2);
+\end{scope}
+\draw[ink2,line width=0.5pt] (\ox,\oy) rectangle ++(4.2,\ph);
+% axes
+\foreach \t/\l in {-1/{$-1$},0/{$0$},1/{$1$}}{
+  \draw[ink2,line width=0.5pt] (\ox+\u+\u*\t,\oy) -- ++(0,-0.06);
+  \node[sml,anchor=north] at (\ox+\u+\u*\t,\oy-0.08) {\l};}
+\foreach \t in {0,1}{
+  \draw[ink2,line width=0.5pt] (\ox,\oy+\u*\t) -- ++(-0.06,0);
+  \node[sml,anchor=east] at (\ox-0.08,\oy+\u*\t) {$\t$};}
+\node[lbl,anchor=north] at (\ox+\u,\oy-0.40) {net current $J_Z/A_Z$};
+\node[lbl,rotate=90,anchor=south] at (\ox-0.42,\oy+0.5*\ph) {reflections $2\sqrt{r_Xr_Y}/A_Z$};
+% the line of equilibrium is named at its upper end
+\node[lbl,anchor=south] at (\ox+\u,\oy+\ph+0.03) {equilibrium};
+% the two regions and the marked sets
+\begin{scope}[shift={(\ox+\u,\oy)},x=\u cm,y=\u cm]
+  \node[lbl] at (-0.55,1.28) {$\det N^Z>0$};
+  \node[lbl,text=white] at (0,0.32) {$\det N^Z<0$};
+  \foreach \x/\y in \lanepoint
+    \node[circle,draw=white,fill=ink,line width=0.5pt,inner sep=0pt,minimum size=4.4pt] at (\x,\y) {};
+  \foreach \x/\y in \netpoints
+    \node[rectangle,draw=ink,fill=white,line width=0.6pt,inner sep=0pt,minimum size=3.6pt] at (\x,\y) {};
+\end{scope}
+% shade key
+\begin{scope}[shift={(\ox+4.38,\oy)}]
+  \node[inner sep=0pt,anchor=south west] at (0,0) {\includegraphics[width=0.16cm,height=\ph cm]{figs/data/plane_key.png}};
+  \draw[ink2,line width=0.5pt] (0,0) rectangle (0.16,\ph);
+  \foreach \t/\l in {0/0,\ph/1} \node[sml,anchor=west] at (0.20,\t) {$\l$};
+  \node[lbl,rotate=90,anchor=north] at (0.30,0.5*\ph) {effective bias $\tilde{J}_Z/A_Z$};
+\end{scope}
+% ---------------------------------------------------------------- (b) the cheapest mixture in each regime
+% excess reflections: one microstate carries the current, a second one only reflects
+\begin{scope}[shift={(6.38,2.62)}]
+  \draw[room] (0,0) rectangle (2.0,1.0);
+  \gapv{0}{0.12}{0.88} \gapv{2.0}{0.12}{0.88}
+  \draw[fromX,line width=1.1pt] (-0.20,0.74) -- (0.62,0.74);
+  \draw[nomem,line width=1.1pt] (0.82,0.74) -- (2.20,0.74);
+  \draw[fromY,line width=0.45pt] (2.20,0.58) -- (0.82,0.58);
+  \draw[nomem,line width=0.45pt] (0.62,0.58) -- (-0.20,0.58);
+  \node[big] at (0.72,0.66) {};
+  \draw[fromY,line width=0.8pt] (2.20,0.34) -- (1.50,0.34);
+  \draw[nomem,line width=0.8pt] (1.50,0.18) -- (2.20,0.18);
+  \node[big] at (1.40,0.26) {};
+  \node[sml,anchor=south west,text=ink] at (-0.05,1.05) {$\det N^Z>0$};
+\end{scope}
+% too few reflections: two microstates carry opposite currents
+\begin{scope}[shift={(6.38,0.86)}]
+  \draw[room] (0,0) rectangle (2.0,1.0);
+  \gapv{0}{0.12}{0.88} \gapv{2.0}{0.12}{0.88}
+  \draw[fromX,line width=1.3pt] (-0.20,0.76) -- (0.90,0.76);
+  \draw[nomem,line width=1.3pt] (1.10,0.76) -- (2.20,0.76);
+  \draw[fromY,line width=0.4pt] (2.20,0.60) -- (1.10,0.60);
+  \draw[nomem,line width=0.4pt] (0.90,0.60) -- (-0.20,0.60);
+  \node[big] at (1.00,0.68) {};
+  \draw[fromX,line width=0.4pt] (-0.20,0.38) -- (0.90,0.38);
+  \draw[nomem,line width=0.4pt] (1.10,0.38) -- (2.20,0.38);
+  \draw[fromY,line width=1.3pt] (2.20,0.22) -- (1.10,0.22);
+  \draw[nomem,line width=1.3pt] (0.90,0.22) -- (-0.20,0.22);
+  \node[big] at (1.00,0.30) {};
+  \node[sml,anchor=south west,text=ink] at (-0.05,1.05) {$\det N^Z<0$};
+\end{scope}
+% ---------------------------------------------------------------- panel letters
+\node[panel] at (0,\H) {(a)};
+\node[panel] at (5.92,\H) {(b)};
+\end{tikzpicture}

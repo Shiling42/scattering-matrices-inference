@@ -1,0 +1,86 @@
+% mixture (Fig. 5 of the Letter, End Matter, version 7): a set as microstates without edges between them.
+% Left: the set Z of Fig. 1(a) with the visit of Fig. 1(a): in from X, three jumps inside, out to Y.
+% Right: the same set as microstates without edges between them (Appendix A); the visit passes one of them.
+% Below: the scattering matrix of Z as the sum of the matrices of these microstates, each of rank one; every
+% microstate stands above its matrix.  Edges carry the color of the neighbor that they reach; the two edges
+% that the visit uses stay visible under the black arrows.
+% Which neighbors a microstate is joined to is read from figs/data/network_data.tex (\stubsA ... \stubsE).
+% The five microstates are those that Appendix A leaves; they are drawn in the order X, X, XY, XYW, XYW
+% (terms D, E, C, A, B of the data), so that each stands near the neighbors that it is joined to.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  blob/.style={draw=ink2,line width=0.5pt,fill=t#1},
+  chip/.style={rectangle,rounded corners=1.5pt,fill=t#1,minimum size=0.40cm,inner sep=0pt,
+               font=\fontsize{8}{9.5}\selectfont,text=ink},
+  minichip/.style={rectangle,rounded corners=1.2pt,fill=t#1,minimum size=0.29cm,inner sep=0pt,
+               font=\fontsize{6.5}{7.5}\selectfont,text=ink},
+  iedge/.style={draw=axisc,line width=0.5pt},
+  bedge/.style={draw=muted,line width=0.65pt},
+  visit/.style={draw=ink,line width=1.05pt,-{Stealth[length=4.4pt,width=3.8pt]}},
+  link/.style={draw=ink2!50,line cap=round},
+  tick/.style={draw=ink2,line width=0.55pt},
+  jarr/.style={draw=ink,line width=0.7pt,line cap=butt,-{Stealth[length=4.6pt,width=4.4pt]}},
+  tarr/.style={-{Stealth[length=3pt,width=2.6pt]},draw=ink2,line width=0.45pt},
+  fan/.style={draw=axisc,line width=0.4pt},
+  hcell/.style={draw=white,line width=0.7pt,minimum size=#1,inner sep=0pt},
+  ubrace/.style={decorate,decoration={brace,amplitude=3pt,mirror},draw=ink2,line width=0.45pt},
+  toX/.style={draw=pblue,line width=0.8pt},
+  toY/.style={draw=porange,line width=0.8pt},
+  toW/.style={draw=pyellow,line width=0.8pt},
+  ]
+\useasboundingbox (0,0) rectangle (8.6,3.22);
+\input{figs/data/network_data}
+\begin{scope}[shift={(0.17,-0.46)}]
+\def\ya{2.52}                       % row of the microstates of the right drawing
+\def\yb{0.90}                       % row of the matrices
+\tikzset{minivisit/.style={draw=ink,line width=0.8pt,-{Stealth[length=3.6pt,width=3.1pt]}},
+         usedX/.style={draw=pblue,line width=2.1pt},usedY/.style={draw=porange,line width=2.1pt}}
+\begin{scope}[shift={(0.25,1.64)},scale=0.60]
+  \draw[blob=Z] plot[smooth cycle,tension=0.55] coordinates {(1.10,1.25) (1.20,1.92) (2.10,2.22) (3.10,1.98) (3.28,1.10) (2.92,0.38) (1.70,0.32)};
+  \coordinate (cX) at (0.55,2.62); \coordinate (cY) at (3.85,2.55); \coordinate (cW) at (0.35,0.62);
+  \foreach \n/\x/\y in {z1/1.45/1.62, z2/2.12/1.85, z5/2.80/1.62, z3/1.62/0.72, z4/2.75/0.80} \coordinate (\n) at (\x,\y);
+  \draw[toX] (cX)--(z2);
+  \draw[toY] (cY)--(z5);
+  \draw[toW] (cW)--(z3);
+  \draw[usedX] (cX)--(z1);
+  \draw[usedY] (cY)--(z4);
+  \draw[iedge,draw=ink2!70] (z1)--(z2) (z2)--(z5) (z5)--(z4) (z4)--(z3) (z3)--(z1);
+  \draw[minivisit,shorten <=4.8pt,shorten >=1.9pt] (cX)--(z1);
+  \foreach \u/\v in {z1/z2, z2/z5, z5/z4} \draw[minivisit,shorten <=1.3pt,shorten >=1.9pt] (\u)--(\v);
+  \draw[minivisit,shorten <=1.3pt,shorten >=4.8pt] (z4)--(cY);
+  \foreach \n in {z1,z2,z3,z4,z5} \node[ms] at (\n) {};
+  \node[minichip=X] at (cX) {$X$}; \node[minichip=Y] at (cY) {$Y$}; \node[minichip=W] at (cW) {$W$};
+\end{scope}
+\draw[ink2,line width=0.5pt,-{Stealth[length=3.4pt,width=3pt]}] (2.76,\ya) -- (3.12,\ya);
+% the same set as microstates without edges between them, in a row above their matrices
+\def\termplaces{D/3.78,E/4.72,C/5.66,A/6.60,B/7.54}
+\draw[blob=Z] plot[smooth cycle,tension=0.6] coordinates {(3.30,\ya) (3.46,\ya+0.36) (4.40,\ya+0.44) (5.66,\ya+0.40) (6.92,\ya+0.44) (7.86,\ya+0.36) (8.00,\ya) (7.86,\ya-0.36) (6.92,\ya-0.44) (5.66,\ya-0.40) (4.40,\ya-0.44) (3.46,\ya-0.36)};
+\coordinate (cX) at (3.36,3.44); \coordinate (cY) at (7.78,3.44); \coordinate (cW) at (7.07,1.63);
+\foreach \t/\x in \termplaces \coordinate (m\t) at (\x,\ya);
+\foreach \t/\x in \termplaces {
+  \edef\stublist{\csname stubs\t\endcsname}
+  \foreach \s in \stublist {\draw[to\s] (c\s)--(m\t);}}
+\draw[usedX] (cX)--(mC);
+\draw[usedY] (cY)--(mC);
+\draw[minivisit,shorten <=4.8pt,shorten >=2.0pt] (cX)--(mC);
+\draw[minivisit,shorten <=1.4pt,shorten >=4.8pt] (mC)--(cY);
+\foreach \t/\x in \termplaces \node[ms,minimum size=4.2pt] at (m\t) {};
+\node[minichip=X] at (cX) {$X$}; \node[minichip=Y] at (cY) {$Y$}; \node[minichip=W] at (cW) {$W$};
+% the matrix of Z as a sum of terms of rank one, one below each microstate
+\def\cs{0.23}
+\newcommand\minimat[2]{% #1 x of the center, #2 the list of cells (row/shade/shade/shade)
+  \foreach \r/\pa/\pb/\pc in #2 {
+    \node[hcell=\cs cm,fill=heat!\pa,line width=0.5pt] at (#1-\cs,\yb+\cs-\cs*\r) {};
+    \node[hcell=\cs cm,fill=heat!\pb,line width=0.5pt] at (#1,\yb+\cs-\cs*\r) {};
+    \node[hcell=\cs cm,fill=heat!\pc,line width=0.5pt] at (#1+\cs,\yb+\cs-\cs*\r) {};}
+  \draw[axisc,line width=0.35pt] (#1-1.5*\cs,\yb-1.5*\cs) rectangle (#1+1.5*\cs,\yb+1.5*\cs);}
+\foreach \r/\rl/\pa/\pb/\pc in \NZcells {
+  \node[hcell=\cs cm,fill=heat!\pa,line width=0.5pt] at (1.62-\cs,\yb+\cs-\cs*\r) {};
+  \node[hcell=\cs cm,fill=heat!\pb,line width=0.5pt] at (1.62,\yb+\cs-\cs*\r) {};
+  \node[hcell=\cs cm,fill=heat!\pc,line width=0.5pt] at (1.62+\cs,\yb+\cs-\cs*\r) {};}
+\draw[axisc,line width=0.35pt] (1.62-1.5*\cs,\yb-1.5*\cs) rectangle (1.62+1.5*\cs,\yb+1.5*\cs);
+\node[lbl] at (0.98,\yb) {$N^Z$};
+\node[lbl] at (2.94,\yb) {$=$};
+\foreach \t/\x in \termplaces {\edef\cells{\csname term\t\endcsname}\minimat{\x}{\cells}}
+\foreach \x in {4.25,5.19,6.13,7.07} \node[lbl] at (\x,\yb) {$+$};
+\end{scope}
+\end{tikzpicture}

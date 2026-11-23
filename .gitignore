@@ -1,17 +1,27 @@
 .DS_Store
 __pycache__/
-# outputs of the checks (the shipped values are in code/reference/)
-code/*_output.json
-code/*_log.txt
+# outputs of the checks (the shipped values are in note/code/reference/)
+note/code/*_output.json
+note/code/*_log.txt
 # LaTeX build files (the built note is scattering_matrices_note.pdf)
-report/main.pdf
-report/build.log
-report/*.aux
-report/*.bbl
-report/*.blg
-report/*.fdb_latexmk
-report/*.fls
-report/*.log
-report/*.out
-report/*.toc
-report/figs/.build/
+note/report/main.pdf
+note/report/build.log
+note/report/*.aux
+note/report/*.bbl
+note/report/*.blg
+note/report/*.fdb_latexmk
+note/report/*.fls
+note/report/*.log
+note/report/*.out
+note/report/*.toc
+note/report/figs/.build/
+# LaTeX build files of the Letter (make removes them)
+/*.aux
+/*.bbl
+/*.blg
+/*.fdb_latexmk
+/*.fls
+/*.log
+/*.out
+/*Notes.bib
+figs/.build/

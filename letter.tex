@@ -1,0 +1,507 @@
+% Letter in the format of Physical Review Letters.  The End Matter (Appendices A to D, Figs. 5 and 6) follows
+% the references and does not count toward the length limit; the Supplemental Material is supplement.tex.
+% The PDF prints no date and no version.
+% Build: make   (or latexmk -pdf letter)
+\documentclass[aps,prl,reprint,superscriptaddress,amsmath,amssymb,longbibliography]{revtex4-2}
+\usepackage{graphicx}
+\usepackage{bm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!55!black]{hyperref}
+\usepackage{needspace}
+% Review copy with line numbers: make lines (tools/letter_lines.tex defines \withlinenumbers and reads this file).
+\ifdefined\withlinenumbers\input{tools/linenumbers}\fi
+
+\newcommand{\artanh}{\operatorname{artanh}}
+\newcommand{\sT}{\mathsf{T}}
+\newcommand{\EZ}{\sigma^*_Z}
+\newcommand{\Jeff}{\tilde{J}}
+\newcommand{\Amax}{\mathcal{A}_{\max}}
+\newcommand{\Fr}{\mathcal{F}}
+
+\begin{document}
+
+\title{Thermodynamic inference from the scattering matrices of coarse-grained states}
+
+\author{Mingqian Bian}
+\affiliation{School of Physics, Peking University, Beijing 100871, China}
+\author{Shiling Liang}
+\email{shiling.liang@outlook.com}
+\affiliation{Center for Systems Biology Dresden, 01307 Dresden, Germany}
+\affiliation{Max Planck Institute for the Physics of Complex Systems, 01187 Dresden, Germany}
+\affiliation{Max Planck Institute of Molecular Cell Biology and Genetics, 01307 Dresden, Germany}
+
+% no \date command: the PDF carries no date line
+
+\begin{abstract}
+Dissipation is the cost of a nonequilibrium process, and affinities are the forces that drive it. Experiments
+often resolve only coarse-grained states, whose net currents can vanish although the system dissipates and whose
+fluxes understate the driving force. We treat the order of visits as scattering data and compare each state with a
+single microstate with the same fluxes. A state that reflects fewer visits than this reference implies dissipation,
+even without net currents, and a state that reflects more needs a larger affinity to carry a current around a ring of states.
+\end{abstract}
+
+\maketitle
+
+Keeping a system out of equilibrium requires dissipation, and thermodynamic forces drive its currents. Experiments rarely resolve all its states \cite{Mehl2012,Battle2016,Gnesotto2018,DiTerlizzi2024}.
+Thermodynamic inference asks how much of the dissipation and of the forces can be inferred from a
+partial observation \cite{Seifert2019,Seifert2026,Dieball2025}. For a Markov jump process, a common
+partial observation is a coarse graining, in which the microstates are grouped into sets and the
+observer records only the occupied set
+\cite{Rahav2007,Puglisi2010,Esposito2012,Kawaguchi2013,Bo2014,Teza2020}. Many hidden networks reproduce
+the observed statistics. The minimum entropy production among them is the best lower bound that these
+statistics imply \cite{Skinner2021PNAS,Ehrich2021}.
+
+The known bounds differ in the statistics that they use \cite{Seifert2026}. The net currents between
+the sets give the apparent entropy production of the coarse-grained Markov chain
+\cite{Esposito2012}. It vanishes with them and falls as the sets grow \cite{Yu2021,Cocconi2022}.
+The currents on observed edges give partial entropy productions
+\cite{Shiraishi2015,Polettini2017,Bisker2017}. Thermodynamic uncertainty relations bound the entropy production by the precision of a current
+\cite{Barato2015thermodynamic,Gingrich2016,Horowitz2020,Li2019,Manikandan2020,Otsubo2020,VanVu2020,Dieball2023},
+and related bounds use counting observables \cite{Pietzonka2024} and correlation times
+\cite{Dechant2023}. Without net currents, dissipation shows in the irreversibility of the
+coarse-grained trajectory
+\cite{Kawai2007,GomezMarin2008,Roldan2010,Roldan2012,Lynn2022,Cisneros2023}.
+It also shows in the waiting times between observed transitions or other Markovian events, where the bound can become exact
+\cite{Martinez2019,Hartich2021,Skinner2021PRL,vanderMeer2022,Harunari2022,vanderMeer2023,Harunari2023,Nitzan2023,Ertel2024,Blom2024milestoning,Degunther2024PNAS,Maier2025}.
+For coarse-grained states, the rates of pairs of successive jumps give bounds without waiting times, which can
+be positive although the coarse-grained trajectory is time-symmetric \cite{Skinner2021PNAS}. They are
+in general found by numerical optimization for one state at a time.
+For the forces, cycle affinities limit the fluctuations, the coherence and the asymmetry of
+correlations \cite{Pietzonka2016,Barato2017,Ohga2023,Liang2023}. Effective affinities assign a
+force to an observed current \cite{Polettini2017,Neri2023,Polettini2024,Garilli2024,RaghuNeri2025}. The
+waiting times between successive observed transitions bound the largest affinity of the cycles through an
+observed edge \cite{vanderMeer2022}. These relations use fluctuations, correlation functions or resolved transitions.
+
+Here we treat pairs of successive jumps between sets as scattering data. We bound the dissipation and the
+affinity from them, without waiting times.
+Two successive jumps form a visit to a set. The set reflects the visit to the neighbor of entry or transmits it
+to another neighbor. The rates of the visits form its scattering matrix
+[Fig.~\ref{fig:summary}]. We show that the scattering matrix of every set
+is a sum of matrices of single microstates. We compare each set with its reference, the single microstate
+with the same fluxes.
+
+A set that reflects fewer visits than its reference implies
+dissipation, even if every visit is as frequent as its reverse.
+Our first main result is a closed-form lower bound
+on the entropy production for any partition. It has the form of the entropy production itself, with the
+boundaries between sets in place of edges and effective currents in place of currents. A set that reflects more visits transmits fewer, and it
+carries a net current only under a larger force.
+\begin{figure}[b]
+\includegraphics[width=\columnwidth]{figs/scattering}
+\caption{The order of visits gives each set a scattering matrix. (a) A hidden network and a partition of its
+microstates into sets. A trajectory (black) enters $Z$ from $X$ and leaves to $Y$. (b) Each bundle of edges
+between two sets is a boundary, with its activity $A_b$ as width, its net current $J_b$ as arrowhead and one
+tick per edge. (c) The observer keeps the order of the visited sets. (d) The rates of the visits to $Z$, sorted
+by the neighbors of entry and exit, form its scattering matrix $N^Z$, darker for larger rates.}
+\label{fig:summary}
+\end{figure}
+Our second main result is a lower bound on the maximum affinity
+of the cycles of the hidden network when the sets form a ring with a net current. It adds
+a weighted sum of the excess forces of such sets to the affinity of the coarse-grained cycle. For sets that form
+a ring, the first bound is optimal if every set reflects less than its reference, and the second if none does.
+
+\textit{Entropy production of edges and of boundaries.}---We consider a continuous-time Markov jump
+process in its stationary state, on a finite connected network of microstates in which every jump
+has a reverse. The flux $\phi_{ij}$ is the mean number of jumps from $i$ to $j$ per unit time. An
+edge $e$ between $i$ and $j$ has the activity $a_e=\phi_{ij}+\phi_{ji}$ \cite{Maes2020}, the
+current $j_e=\phi_{ij}-\phi_{ji}$ and the force $f_e=\ln(\phi_{ij}/\phi_{ji})$. The forces along a cycle add up to its affinity. With
+Boltzmann's constant set to one, the entropy production rate is $\sigma=\sum_ej_ef_e$
+\cite{Schnakenberg1976,Seifert2012}, or
+\begin{equation}\label{eq:sigma}
+\sigma=\sum_e\Psi(j_e,a_e),\quad\Psi(j,a)=2j\artanh\frac{j}{a}.
+\end{equation}
+We write it in activities and currents because these add when edges are merged. The function $\Psi$ is convex and homogeneous of degree one. A bundle of edges therefore
+dissipates at least as much as a single edge with their total activity and current.
+
+A partition of the microstates into sets $X,Y,Z,\dots$ merges edges in this way
+[Fig.~\ref{fig:summary}(a)]. Two sets joined by at least one edge are neighbors, and the bundle of
+edges between them is their boundary [Fig.~\ref{fig:summary}(b)]. With the observed flux $n_{XY}$
+from $X$ to $Y$, the boundary $b$ between $X$ and $Y$ has the activity
+$A_b=n_{XY}+n_{YX}$, the net current $J_b=n_{XY}-n_{YX}$ and the force $F_b=\ln(n_{XY}/n_{YX})$.
+With boundaries in place of edges, Eq.~\eqref{eq:sigma} gives
+the apparent entropy production $\sum_b\Psi(J_b,A_b)=\sum_bJ_bF_b$. It is at most $\sigma$, because it leaves out the edges inside sets and merges the edges of every boundary
+into one.
+
+\textit{Scattering matrix of a set.}---The observer also records the order in which the sets are
+visited [Fig.~\ref{fig:summary}(c)]. A visit to $Z$ begins with a jump into $Z$ from a neighbor $X$
+and ends with the next jump out of $Z$, to a neighbor $Y$. The rates $n_{XZY}$ of such visits form
+the scattering matrix $N^Z$ of the set, with the neighbor of entry as row and the neighbor of exit
+as column [Fig.~\ref{fig:summary}(d)]. Its diagonal entries $n_{XZX}$ are reflections, and its
+other entries are transmissions, in the language of the scattering theory of transport
+\cite{Landauer1957,Buttiker1986,Datta1995}. The row sums are the fluxes $n_{XZ}$ into $Z$, the column sums the fluxes $n_{ZY}$ out of it, and all entries add up to the rate $\nu_Z$ of
+the visits. 
+
+\textit{A set scatters like a mixture of single microstates.}---A single microstate $c$ keeps no memory of how it was
+entered, because its next jump is independent of the previous one. Let its visits occur at the
+rate $\lambda_c$, enter from $X$ with the probability $p_c(X)$ and leave to $Y$ with the
+probability $q_c(Y)$. Its scattering matrix is then $\lambda_cp_cq_c^{\sT}$. This matrix has rank one, so
+its fluxes fix its reflections and transmissions. A set of several microstates can remember
+the neighbor of entry, because entries from different neighbors arrive at different microstates.
+
+The edges inside a set are not needed for this memory. Appendix A extends a reduction known for one set
+\cite{Skinner2021PNAS}. For every network it gives a second one without edges inside sets. The second network
+has the same statistics of the sequence of visited sets and at most the entropy production of the first. In it,
+every visit to $Z$ is a visit to one microstate, so [Fig.~\ref{fig:mixture}]
+\begin{equation}\label{eq:mixture}
+N^Z=\sum_c\lambda_c\,p_c\,q_c^{\sT}.
+\end{equation}
+We call such a sum a mixture of single microstates. Lower bounds on $\sigma$ from the order of
+visits can therefore be derived for networks without edges inside sets.
+
+At equilibrium every flux equals its
+reverse, so every microstate is left as it is entered, $q_c=p_c$. We find that the scattering
+matrices are compatible with equilibrium if and only if every $N^Z$ is completely positive, of the form
+$\sum_c\lambda_cp_cp_c^{\sT}$ \cite{Berman2003,SM}. A symmetric matrix can violate this condition, for instance if a
+transmission between two neighbors exceeds the geometric mean of their reflections. No
+comparison of a visit with its reverse then detects the dissipation \cite{Skinner2021PNAS}.
+
+\textit{Too few reflections imply dissipation.}---The reflections limit how reversible the exchange
+across a boundary can be. An edge with the fluxes $\phi_+$ and $\phi_-$ has
+$j_e^2=a_e^2-\omega_e^2$, where we call $\omega_e=2(\phi_+\phi_-)^{1/2}$ the overlap of its two fluxes.
+At a given activity, its current is small only if its overlap is large. A single microstate $c$
+of $Z$ ties the overlap to its reflections, because it receives a flux $x_c$ from $X$, returns a
+flux $y_c$ and reflects visits to $X$ at the rate $x_cy_c/\lambda_c$. In a network without edges
+inside sets, the Cauchy--Schwarz inequality then bounds the overlap $\Omega_b=\sum_e\omega_e$ of
+the boundary $b$ between $X$ and $Z$,
+\begin{equation}\label{eq:overlap}
+\Omega_b\ \le\ 2\sum_c\sqrt{x_cy_c}\ \le\ 2\sqrt{\nu_Zn_{XZX}} .
+\end{equation}
+A set with few reflections to $X$ therefore receives the flux from $X$ and
+returns it at different microstates, and the edges of the boundary carry currents even if
+these cancel.
+
+The reflections of $X$ bound $\Omega_b$ by $2(\nu_Xn_{ZXZ})^{1/2}$, and the fluxes bound it
+by $2(n_{XZ}n_{ZX})^{1/2}$. The bound from the fluxes alone gives the apparent entropy
+production. The reference of $Z$ reflects visits to $X$ at the rate $n_{XZ}n_{ZX}/\nu_Z$. We therefore compare
+the reflections of a set with those of its reference,
+\begin{equation}\label{eq:delta}
+\Delta_{Z|X}=\nu_Zn_{XZX}-n_{XZ}n_{ZX},
+\end{equation}
+which is positive or zero at equilibrium by the Cauchy--Schwarz inequality. A negative $\Delta$
+makes a bound from reflections stronger than the bound from the fluxes. By Jensen's inequality (Appendix B), edges with the total activity $A_b$ and the total overlap $\Omega_b$ dissipate at least
+$\Psi\big((A_b^2-\Omega_b^2)^{1/2},A_b\big)$. The strongest bound therefore gives (Appendix C)
+\begin{equation}\label{eq:network}
+\begin{gathered}
+\sigma\ \ge\ \sum_b\Psi(\Jeff_b,A_b),\\
+\Jeff_b^2=J_b^2+4\max\{0,-\Delta_{X|Y},-\Delta_{Y|X}\},
+\end{gathered}
+\end{equation}
+where $X$ and $Y$ are the two sets of the boundary $b$. We call $\Jeff_b$ the effective current of the
+boundary.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figs/nested}
+\caption{Finer partitions and the scattering matrices both raise the inferred share of the entropy production
+$\sigma$. Two lanes carry opposite currents around a triangle and exchange at every corner. For four nested
+partitions, with hulls for sets, the bars give the share of $\sigma$ inferred from the fluxes alone and by
+Eq.~\eqref{eq:network}.}
+\label{fig:nested}
+\end{figure}
+
+Equation~\eqref{eq:network} is our first main result. If every
+set is a single microstate, every boundary is one edge and every $\Delta$ vanishes. Then
+$A_b=a_e$ and $\Jeff_b=|j_e|$, and Eq.~\eqref{eq:network} is Eq.~\eqref{eq:sigma} itself. If every
+$\Delta$ is positive or zero, $\Jeff_b=|J_b|$ and Eq.~\eqref{eq:network} is the apparent entropy
+production. A single negative $\Delta$ makes it larger. In Fig.~\ref{fig:nested}, Eq.~\eqref{eq:network} raises the
+inferred share of $\sigma$ from 21\% to 69\% with three sets.
+
+\textit{Closed form for sets with two neighbors.}---The largest bound that one scattering matrix allows follows from its mixtures. A microstate $c$ exchanges the fluxes $\lambda_cp_c(X)$ and $\lambda_cq_c(X)$ with each neighbor
+$X$, so its edges dissipate at least its cost
+$s_c=\lambda_c\sum_X[p_c(X)-q_c(X)]\ln[p_c(X)/q_c(X)]$. The edges with an end in $Z$
+therefore dissipate at least
+\begin{equation}\label{eq:EZ}
+\EZ=\inf\sum_cs_c ,
+\end{equation}
+where the infimum runs over the mixtures of the observed matrix. Every mixture of finite cost is
+realized by a network \cite{SM}, so $\EZ$ is the largest lower bound that follows from $N^Z$ alone.
+Reference~\cite{Skinner2021PNAS} introduced this bound as a minimization over hidden networks, evaluated it
+numerically apart from one symmetric example, and estimated $\sigma$ by half the sum of the bounds of all sets \cite{SM}.
+
+For a set with two neighbors $X$ and $Y$, we write
+$N^Z=\bigl(\begin{smallmatrix}r_X&t_+\\ t_-&r_Y\end{smallmatrix}\bigr)$, with the reflection rates
+$r_X$ and $r_Y$ and the transmission rates $t_+$ from $X$ to $Y$ and $t_-$ from $Y$ to $X$. Then
+$\Delta_{Z|X}=\Delta_{Z|Y}=\det N^Z$. Compared with its reference, both
+reflection rates of the set are larger by $\det N^Z/\nu_Z$ and both transmission rates are smaller by the same
+amount \cite{SM}. Let $J_Z=t_+-t_-$ be the net current through the set and
+$A_Z=t_++t_-$ the activity of its transmissions. Every term of a mixture has rank one, so the
+product of its two transmission rates equals the product of its two reflection rates. The argument of Eq.~\eqref{eq:network} then bounds the cost of every mixture, and two mixtures attain the bound (Appendix B),
+\begin{equation}\label{eq:twoneighbors}
+\EZ=\Psi(\Jeff_Z,A_Z),\quad \Jeff_Z^2=J_Z^2+4\max\{0,-\det N^Z\}.
+\end{equation}
+The edges with an end in the set thus dissipate at least as much as one edge with the activity
+$A_Z$ and the current $\Jeff_Z$. We call $\Jeff_Z$ the effective current of
+the set and $\Jeff_Z/A_Z$ its effective bias.
+
+The sign of the determinant separates two regimes. In Fig.~\ref{fig:plane}(a) they are divided by the
+circle of the single microstates, where $\det N^Z=0$. Inside the circle,
+$\det N^Z<0$, and the effective current exceeds $|J_Z|$. It obeys $\Jeff_Z^2=A_Z^2-4r_Xr_Y$ whatever the net current. A mixture of minimum cost consists of two microstates that carry opposite currents [Fig.~\ref{fig:plane}(b)], so the set implies dissipation even if $J_Z=0$. Outside the circle,
+$\det N^Z>0$, the effective current is $|J_Z|$, and $\EZ=|J_ZF_Z|$ with the transmission force
+$F_Z=\ln(t_+/t_-)$. 
+
+\begin{figure}[b]
+\includegraphics[width=\columnwidth]{figs/plane}
+\caption{The sign of $\det N^Z$ decides what a set with two neighbors reveals. (a) Effective bias
+$\Jeff_Z/A_Z$ of Eq.~\eqref{eq:twoneighbors} against the net current and twice the geometric mean of
+the reflection rates, both divided by the activity $A_Z$ of the transmissions. Single microstates
+lie on the circle and equilibrium on the black line. The filled circle is a set of the three-set partition of
+Fig.~\ref{fig:nested}, and the squares are $X$ and $Y$ of Fig.~\ref{fig:summary}(a). (b) In the mixtures of minimum cost, fluxes enter from $X$ (blue) and from $Y$ (orange) and leave (gray), with
+their size as width. For $\det N^Z>0$, one microstate
+carries the current and a second one only reflects. For $\det N^Z<0$, two microstates carry
+opposite currents.}
+\label{fig:plane}
+\end{figure}
+
+If every set has at most two neighbors, the sets form a path or a ring, and $\Jeff_b$ is the larger
+of the effective currents of its sets with two neighbors. Let $\sigma^*$ denote the infimum of the
+entropy production over all networks with the observed scattering matrices.
+Equation~\eqref{eq:network} equals $\sigma^*$ on every path, and on a ring if every determinant is negative \cite{SM}. For a coordinate that moves only between neighboring bins, the sets form a path, all net currents vanish, and
+Eq.~\eqref{eq:network} comes from the negative determinants alone.
+
+\textit{Excess reflections raise the bound on the maximum affinity.}---Consider a ring of sets with a net
+current $J>0$ across every boundary, so that $J_Z=J$. A set with $\det N^Z>0$ transmits less than its reference
+in both directions, by the same rate. The ratio of its transmission rates is therefore larger, while their
+difference remains $J$. Its transmission force $F_Z$ thus exceeds that of the reference, which is the sum
+$F_b+F_{b'}$ of the forces at its two boundaries $b$ and $b'$. The excess force $H_Z=F_Z-F_b-F_{b'}$ is positive
+if and only if $\det N^Z>0$.
+
+The excess forces bound $\Amax$, the largest affinity per winding along $J$ among the
+cycles of the hidden network that wind around the ring. The stationary state is an electrical circuit in which
+an edge is a resistor with the conductance $g_e=j_e/f_e$
+\cite{Vroylandt2018,VanVu2023,Yoshimura2023} (Appendix D, Fig.~\ref{fig:circuit}). The circuit gives
+$\Amax\ge J/G$ with the resistance $1/G$ of the ring. This resistance is at least the sum of the
+resistances of pieces that share no edge. A boundary conducts at most like one edge
+with the fluxes $n_{XY}$ and $n_{YX}$, so it needs at least the force $F_b$ to carry $J$. A set with its two
+boundaries conducts at most like one edge with the fluxes $t_+$ and $t_-$ and needs at least
+$F_Z$. Neighboring sets share a boundary, so each set enters with a weight $w_Z$ and each boundary with the weight
+$1-w_X-w_Y$ that its two sets leave. With the excess forces, the weighted forces add up to
+\begin{equation}\label{eq:force}
+\Amax\ \ge\ \Fr=\sum_bF_b+\max_w\sum_Zw_ZH_Z ,
+\end{equation}
+with $w_Z\ge0$ and $w_X+w_Y\le1$ for neighbors. The maximum is attained by the weight one on sets that are
+pairwise not neighbors or by the weight $1/2$ on every set \cite{SM}.
+
+Equation~\eqref{eq:force} is our second main result. It adds a weighted sum of excess forces to the apparent
+affinity $\sum_bF_b$, the affinity of the coarse-grained Markov chain.
+Excess reflections reveal resistance that the fluxes hide, and the current $J$
+through this resistance requires an affinity above the apparent one. If every set is a single microstate, every
+$H_Z$ vanishes and Eq.~\eqref{eq:force} is the affinity of the ring itself. The same circuit gives
+$\sigma\ge J\Fr$.
+
+If no determinant on the ring is negative,
+$\Fr$ is the infimum of $\Amax$ over all networks with the observed scattering matrices \cite{SM}. Then
+$\sigma^*=J\Fr$, which exceeds Eq.~\eqref{eq:network} if some determinant is positive.
+
+For a ring of $L$ identical sets, such as the sites of a walker on a periodic track, Eq.~\eqref{eq:force}
+amounts to $\Amax/L\ge\max\{F_b,F_Z/2\}$ with $F_b=\ln(n_+/n_-)$ and $F_Z=\ln(n_{++}/n_{--})$. Here $n_\pm$ are the rates of steps along and against
+the net current, and $n_{\pm\pm}$ those of two successive steps in the same direction.
+
+\begin{figure}[t]
+\includegraphics[width=\columnwidth]{figs/levels}
+\caption{Both bounds infer a smaller share of the true value as the sets grow, and in (b) and (c) the scattering
+matrices (blue) keep more than the fluxes alone (gray). Each point is one of 300 random
+networks with 48 microstates at one level of coarse graining. Ringed markers are medians. With one
+microstate per set the true value is known (black dot). (a) Entropy production
+$\sigma$ of random graphs, by Eq.~\eqref{eq:network}. (b) $\sigma$ of two lanes with opposite bias
+and slow exchange. (c) Maximum affinity $\Amax$ of networks with many cycles that one force drives
+around a ring of sets, by Eq.~\eqref{eq:force}.}
+\label{fig:levels}
+\end{figure}
+
+\textit{Share of the true values inferred as the sets grow.}---Figure~\ref{fig:levels} tests both
+bounds on three ensembles of random networks at four levels of coarse graining \cite{SM}. On random
+graphs [Fig.~\ref{fig:levels}(a)], the two
+shares fall together as the sets grow, and their medians differ by less than 4\% of $\sigma$ at
+every level. For two lanes with opposite bias and slow exchange
+[Fig.~\ref{fig:levels}(b)], the medians are 5\% of $\sigma$ from the fluxes and 75\% from
+Eq.~\eqref{eq:network} when every set is one position of two microstates. At the two coarsest levels, the
+estimator of Ref.~\cite{Skinner2021PNAS} with Eq.~\eqref{eq:twoneighbors} has a larger median than
+Eq.~\eqref{eq:network} \cite{SM}.
+If one force drives a network with many cycles [Fig.~\ref{fig:levels}(c)], every winding cycle has the same
+affinity per winding and $J/G=\Amax$. Equation~\eqref{eq:force} then gives a median of 93\% of
+$\Amax$ at the finest level and 54\% for sets of 16 microstates, where the apparent affinity gives
+7\%.
+
+\textit{Summary and outlook.}---Pairs of successive jumps between coarse-grained states carry thermodynamic
+information that the fluxes between these states miss. We arranged the rates of these pairs in a scattering
+matrix for each set and compared the set with a single microstate that has the same fluxes. A set that reflects
+less than this reference implies dissipation, which gives a closed-form lower bound on the entropy production
+for any partition. If the sets form a ring that carries a net current, a set that reflects more than its
+reference reveals hidden resistance, which raises the lower bound on the maximum affinity. The first bound is
+then optimal if every determinant is negative, and the second if none is.
+
+Replacing every set by its reference gives a Markov chain with exponential residence times, with which longer
+sequences and waiting-time distributions \cite{Skinner2021PRL,vanderMeer2022,Harunari2022,vanderMeer2023} can be
+compared. A further question is whether correlation functions at finite time lags
+\cite{Dechant2023,Cisneros2023,Ohga2023,Liang2023}, in particular three-point functions \cite{Qian2004}, can take
+the place of the fluxes and the scattering matrices. For three or more neighbors, no closed form of the optimal bound from one scattering matrix is known, and even
+deciding whether such a matrix is compatible with equilibrium is NP-hard when the number of neighbors is not
+restricted \cite{Dickinson2014,SM}. The circuit behind the bound on the affinity exists for every network,
+so the next step is a bound for sets that form several cycles. Counts of pairs of successive
+jumps already bound the dissipation of a system and, if its coarse-grained states form a ring with a net
+current, the affinity that drives it.
+
+\begin{acknowledgments}
+\textit{Acknowledgments.}---Shiling Liang acknowledges financial support from the Max Planck Society. We thank
+Ruicheng Bao for helpful comments on the manuscript.
+\end{acknowledgments}
+
+\textit{Data availability.}---The code that computes all figures and checks the model results is
+available at
+\href{https://github.com/Shiling42/scattering-matrices-inference}{github.com/Shiling42/scattering-matrices-inference}.
+
+\bibliography{refs}
+
+% End Matter: follows the references, as in the journal; it does not count toward the length limit.
+% Its title is not left alone at the foot of a column, and Fig. 5 follows it where there is room.
+\Needspace{6\baselineskip}
+\vspace{0.5em}
+{\centering\textbf{End Matter}\par}
+\vspace{0.3em}
+
+\begin{figure}[h]
+\includegraphics[width=\columnwidth]{figs/mixture}
+\caption{A set scatters like microstates without edges between them. Left: the set $Z$ of
+Fig.~\ref{fig:summary}(a) with the visit drawn there. Right: the same statistics of visits arise if $Z$ is
+replaced by such microstates, and each visit then enters a single microstate. Below each microstate is its
+matrix, of rank one, and the matrices add up to $N^Z$.}
+\label{fig:mixture}
+\end{figure}
+
+\textit{Appendix A: Removing the edges inside a set.}---Reference~\cite{Skinner2021PNAS} removed the connections among the hidden states of one set by rerouting the
+passages through a hidden state. We adapt this rerouting so that it keeps the fluxes between sets for any number of neighbors, applies to all
+sets at once and keeps the statistics of the whole sequence (Fig.~\ref{fig:mixture}). Let $c$ be a microstate of $Z$ with a neighbor in $Z$. For each neighbor $i$ of $c$ write $x_i=\phi_{ic}$ and $y_i=\phi_{ci}$, and let $\lambda_c=\sum_ix_i=\sum_iy_i$ be the rate of the visits to $c$. A jump from $i$ to $c$ is followed by a jump to $k$ with the
+probability $y_k/\lambda_c$, so the passage $i\to c\to k$ occurs at the rate
+$u_{ik}=x_iy_k/\lambda_c$. We remove $c$ and replace the passages by direct jumps. For every pair
+of distinct neighbors of which at least one lies in $Z$, $u_{ik}$ is added to $\phi_{ik}$, and a
+passage that returns to the same neighbor in $Z$ is dropped. The passages between two neighbors
+outside $Z$ are visits to $Z$. They are routed through a new microstate $c'$ of $Z$ that is joined
+only to these neighbors. Its edges carry the flux $x_iy_{\mathrm{o}}/\lambda_c$
+into $c'$ and $y_ix_{\mathrm{o}}/\lambda_c$ out of it, where $x_{\mathrm{o}}$ and $y_{\mathrm{o}}$ are the sums of
+$x_i$ and of $y_i$ over the neighbors outside $Z$. The new fluxes are conserved at every microstate. Every replaced
+passage lies within one visit to $Z$, so the sequence of visited sets keeps its statistics. The
+removed edges dissipated
+$\sum_i(x_i-y_i)\ln(x_i/y_i)=\sum_{\{i,k\}}(u_{ik}-u_{ki})\ln(u_{ik}/u_{ki})$. The right side
+is what the added fluxes would dissipate if every pair formed an edge of its own, and its pairs
+outside $Z$ give the dissipation of the edges of $c'$. A pair that is added to an existing edge
+dissipates less because $\Psi$ is convex. The entropy production
+therefore decreases or stays the same, and only edges with an end in $Z$ have changed. Each step lowers the number of microstates of
+$Z$ that have a neighbor in $Z$. Finitely many steps therefore remove all edges inside $Z$, and the
+sets can be treated one after another.
+
+\textit{Appendix B: Proof of Eq.~\eqref{eq:twoneighbors}.}---For two neighbors, a term $c$ of the
+mixture \eqref{eq:mixture} has the transmission rates $t_+^c=\lambda_cp_c(X)q_c(Y)$ and
+$t_-^c=\lambda_cp_c(Y)q_c(X)$. Its cost is $s_c=(t_+^c-t_-^c)\ln(t_+^c/t_-^c)$, the entropy
+production of an edge with the fluxes $t_+^c$ and $t_-^c$. An edge with the activity $a$ and the overlap $\omega$ dissipates $a\,\psi(\omega/a)$, where the function
+$\psi(z)=\Psi\big((1-z^2)^{1/2},1\big)$ is decreasing and convex. Jensen's inequality gives
+$\sum_cs_c\ge A_Z\psi(\Omega_Z/A_Z)=\Psi\big((A_Z^2-\Omega_Z^2)^{1/2},A_Z\big)$ with the overlap
+$\Omega_Z=2\sum_c(t_+^ct_-^c)^{1/2}$ of the transmissions. The Cauchy--Schwarz inequality bounds the overlap in two ways.
+The transmissions give $\Omega_Z^2\le4t_+t_-=A_Z^2-J_Z^2$. The reflections give
+$\Omega_Z^2\le4r_Xr_Y$, because $t_+^ct_-^c$ is the product of the two reflection rates of $c$. Hence
+$A_Z^2-\Omega_Z^2\ge \Jeff_Z^2$ and $\EZ\ge\Psi(\Jeff_Z,A_Z)$. Two mixtures attain this bound. If
+$\det N^Z<0$, the two matrices
+\begin{equation}\label{eq:lanes}
+\frac{1\pm J_Z/\Jeff_Z}{2}\begin{pmatrix}r_X&\tfrac12(A_Z\pm \Jeff_Z)\\[2pt]\tfrac12(A_Z\mp \Jeff_Z)&r_Y\end{pmatrix}
+\end{equation}
+have rank one, add up to $N^Z$ and cost $\Psi(\Jeff_Z,A_Z)$ together. If $\det N^Z\ge0$ and both
+transmission rates are positive, a microstate costs $|J_ZF_Z|$ if its matrix has rank one and the entries
+$r_X$, $t_+$, $t_-$ and $t_+t_-/r_X$. A second microstate reflects only to
+$Y$, at the rate $r_Y-t_+t_-/r_X$, and has zero cost.
+
+\textit{Appendix C: Proof of Eq.~\eqref{eq:network}.}---By Appendix A it is enough to consider a network without edges inside sets. Let $b$ be the
+boundary between $X$ and $Z$. A microstate $c$ of $Z$ receives the flux $\lambda_cp_c(X)$ from $X$
+and returns the flux $\lambda_cq_c(X)$, both summed over its edges to $X$. Applied to the edges of each microstate and then to the microstates,
+the Cauchy--Schwarz inequality gives Eq.~\eqref{eq:overlap} with $x_c=\lambda_cp_c(X)$ and $y_c=\lambda_cq_c(X)$, because
+$\sum_c\lambda_c=\nu_Z$ and $\sum_c\lambda_cp_c(X)q_c(X)=n_{XZX}$. The same holds with $X$
+and $Z$ exchanged, and $\Omega_b^2\le4n_{XZ}n_{ZX}=A_b^2-J_b^2$. As in Appendix B, the edges of $b$ dissipate at
+least $\Psi\big((A_b^2-\Omega_b^2)^{1/2},A_b\big)$, and
+$A_b^2-4\nu_Zn_{XZX}=J_b^2-4\Delta_{Z|X}$ gives Eq.~\eqref{eq:network}.
+
+\begin{figure}[b]
+\includegraphics[width=\columnwidth]{figs/circuit}
+\caption{A ring of sets is a circuit in series. (a) Every edge of the hidden network is a resistor
+with the conductance $g_e$. Below are the two resistors that the observer can bound, a boundary as one
+edge whose two fluxes are those across the boundary (gray) and a set with its two boundaries as one
+edge whose two fluxes are the transmission rates (blue). (b) A choice of resistors that share no
+edge around a ring with the current $J$, two sets with their boundaries and one further boundary
+$b$, with the forces that $J$ needs across them.}
+\label{fig:circuit}
+\end{figure}
+
+\textit{Appendix D: The ring as an electrical circuit and the proof of
+Eq.~\eqref{eq:force}.}---The stationary state of the hidden network is an electrical circuit
+[Fig.~\ref{fig:circuit}(a)]. An edge is a resistor with the conductance $g_e=j_e/f_e$, the logarithmic mean of its two fluxes, and the
+voltage $f_e$, so Ohm's law $j_e=g_ef_e$ holds and $\sigma=\sum_ej_e^2/g_e$ is the Joule heat. The currents are conserved at every microstate, which is Kirchhoff's current law. The voltage
+of an edge is its electromotive force $\ln(k_{ij}/k_{ji})$ plus the drop of the potential
+$\ln\pi_i$, with the transition rates $k_{ij}$ and the occupation probabilities $\pi_i$. The voltages
+around a cycle therefore add up to its affinity.
+
+Ohm's law holds for the whole ring as an inequality. A unit current around the ring is a conserved
+current whose net current across every boundary is one. Place a unit electromotive force on one
+boundary, $\varepsilon_e=1$ on its edges in the direction of $J$ and $\varepsilon_e=0$ on all other
+edges. The least power that this electromotive force dissipates is the conductance of the ring,
+$G=\min_V\sum_eg_e(\varepsilon_e-V_j+V_i)^2$, where $e$ runs over the edges from $i$ to $j$ and $V$
+is a potential on the microstates. The currents $\hat\jmath_e=g_e(\varepsilon_e-V_j+V_i)$ of the
+minimizer are conserved, and $\hat\jmath_e/G$ is the unit current around the ring with the least
+Joule heat. This heat is the resistance $1/G$ of the ring \cite{Doyle1984,SM}. A potential drops out of every sum
+over conserved currents, so $G=\sum_e\hat\jmath_e\varepsilon_e$ and, with $f_e=j_e/g_e$,
+$\sum_e\hat\jmath_ef_e=\sum_ej_e\varepsilon_e=J$. Decompose $\hat\jmath$ into cycles $\mathcal{C}$
+along its direction, with the cycle currents $\gamma_{\mathcal{C}}>0$. Along such a cycle the
+voltages $\hat\jmath_e/g_e$ are positive and add up to the number $m_{\mathcal{C}}$ of its windings
+around the ring, so $m_{\mathcal{C}}\ge1$. With the affinity $\mathcal{A}_{\mathcal{C}}$ of the
+cycle, $J=\sum_{\mathcal{C}}\gamma_{\mathcal{C}}\mathcal{A}_{\mathcal{C}}$ and
+$G=\sum_{\mathcal{C}}\gamma_{\mathcal{C}}m_{\mathcal{C}}$. The ratio $J/G$ is therefore a mean of the
+affinities per winding $\mathcal{A}_{\mathcal{C}}/m_{\mathcal{C}}$ with the weights
+$\gamma_{\mathcal{C}}m_{\mathcal{C}}$, and
+\begin{equation}\label{eq:ohm}
+\Amax\ \ge\ \frac{J}{G} ,
+\end{equation}
+with equality if every cycle that winds around the ring has the same affinity per winding.
+
+The resistance of the ring is at least the sum of the resistances of pieces that share no edge. A
+piece is either the edges of a boundary or the edges with an end in a set with two neighbors, and
+it joins two sets. Its conductance is the least power
+of a unit voltage between these two sets, each taken as one terminal. By the Cauchy--Schwarz
+inequality, a unit current through the piece has at least the inverse of this conductance as Joule
+heat. The observer can bound two kinds of pieces [Fig.~\ref{fig:circuit}(a)]. The edges of a boundary
+are resistors in parallel, with the total conductance $g_b=\sum_{e\in b}g_e$. The fluxes of these edges add
+up to the fluxes across the boundary, and the logarithmic mean $\Lambda(x,y)=(x-y)/\ln(x/y)$ is concave and
+homogeneous of degree one. The sum of the logarithmic means is therefore at most the logarithmic
+mean of the sums, $g_b\le G_b=\Lambda(n_{XY},n_{YX})$. The edges with an end in a set with two
+neighbors join these neighbors through the set, and their conductance obeys
+$g_Z\le G_Z=\Lambda(t_+,t_-)$, as we show below. At equilibrium $g_Z$ equals the transmission rate, as
+the conductance of a scatterer does \cite{Landauer1957,Buttiker1986,SM}. On the ring
+$J=n_{XY}-n_{YX}=t_+-t_-$ for every boundary and every set, so the current $J$ needs the forces
+$J/G_b=F_b$ and $J/G_Z=F_Z$ across these resistors. A set with $H_Z>0$ has $1/G_Z>1/G_b+1/G_{b'}$.
+
+The piece of a set contains its two boundaries, so the pieces of two neighboring sets overlap, and
+weights share each boundary between them. Figure~\ref{fig:circuit}(b) shows the weight one on two
+sets that are not neighbors and on the boundary that they leave out. Take weights $w_Z\ge0$ with $w_X+w_Y\le1$ for neighbors. Count the heat
+of the unit current on the piece of $Z$ with the weight $w_Z$, and its heat on the boundary between
+$X$ and $Y$ with the weight $1-w_X-w_Y$. Every edge of a boundary is then counted once and every
+edge inside a set at most once, so
+\begin{equation}\label{eq:series}
+\frac1G\ \ge\ \sum_b\frac{1-w_X-w_Y}{G_b}+\sum_Z\frac{w_Z}{G_Z} .
+\end{equation}
+Multiplying by $J$ and using Eq.~\eqref{eq:ohm} gives Eq.~\eqref{eq:force}. The Cauchy--Schwarz
+inequality gives in addition $J^2\le G\sigma$, and therefore $\sigma\ge J\Fr$.
+
+It remains to show that $g_Z\le\Lambda(t_+,t_-)$ for a set $Z$ with the neighbors $X$ and $Y$. We
+insert a test potential into the definition of $g_Z$. Let $P_c$ be the probability that the process at
+the microstate $c$ of $Z$ leaves $Z$ to $Y$, so that $t_+=\sum_c\phi_{Xc}P_c$ and
+$t_-=\sum_c\phi_{Yc}(1-P_c)$ with the fluxes $\phi_{Xc}$ and $\phi_{Yc}$ into $c$ from $X$ and from
+$Y$. For a real number $x$ put $\eta=\mathrm{e}^{-x}$ on the microstates of $X$, $\eta=1$ on those of
+$Y$ and $\eta_c=\mathrm{e}^{-x}(1-P_c)+P_c$ on $Z$, so that $\sum_j\phi_{cj}(\eta_j-\eta_c)=0$ at
+every microstate of $Z$. An edge from $i$ to $j$ obeys
+$g_e\delta^2\le j_e\delta+\phi_{ij}(\mathrm{e}^{-\delta}-1)+\phi_{ji}(\mathrm{e}^{\delta}-1)$ for
+every real $\delta$. With $\phi_{ij}=m\mathrm{e}^{u}$ and $\phi_{ji}=m\mathrm{e}^{-u}$ this is the
+tangent inequality of the convex function $\cosh\sqrt{s}$ at $s=u^2$, taken at $s=(\delta-u)^2$
+\cite{SM}. We sum it over the edges with an end in $Z$, with $\delta=\ln(\eta_i/\eta_j)$. The currents
+are conserved in $Z$, and the net current from $X$ into $Z$ is $t_+-t_-$, so the first terms on the
+right add up to $-x(t_+-t_-)$. In the other terms the jumps that start in $Z$ cancel by the property
+of $\eta$, and the jumps from $X$ and from $Y$ into $Z$ leave
+$t_+(\mathrm{e}^{x}-1)+t_-(\mathrm{e}^{-x}-1)$. The potential $\ln\eta$ is constant on each neighbor and
+differs by $x$ between them, so the left side is at least $g_Zx^2$. Hence
+$g_Zx^2\le t_+(\mathrm{e}^{x}-1-x)+t_-(\mathrm{e}^{-x}-1+x)$, and the right side equals
+$\Lambda(t_+,t_-)\,x^2$ for $x=\ln(t_-/t_+)$, or in the limit $x\to0$ if $t_+=t_-$.
+
+\end{document}

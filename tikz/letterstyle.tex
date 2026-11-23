@@ -1,0 +1,83 @@
+% letterstyle.tex -- figure language of the Letter.  Read only by the figure wrapper (buildfig.sh).
+%
+% Rules (house style, section "Figure appearance"):
+%   gray for structure, one color for data (cdata), one accent (caccent), ink for text; pale tints for the sets.
+%   cdata   = what moves from the left neighbor X toward Y, and every plotted quantity of this Letter
+%   caccent = what moves from the right neighbor Y toward X
+%   A stream is gray after it has passed a single microstate, which keeps no memory of the entry.
+%   No figure title and no panel title: only the panel letter.  Type: 8 pt, nothing below 6.5 pt.
+%   Widths: one column 8.6 cm, two columns 17.8 cm; figures are included at their natural size.
+% Palette of the synthesis note (note/report/figstyle2.tex):
+% warm grays, one blue for what comes from X and for all plotted data, orange for what comes from Y.
+% Pale tints mark the identity of a set where the hidden network or the order of visits is drawn.
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}        % secondary text, walls, microstates
+\definecolor{muted}{HTML}{898781}       % tertiary text, edges across a boundary
+\definecolor{axisc}{HTML}{C3C2B7}       % edges inside a set, the bar of the net currents
+\definecolor{g1}{HTML}{F4F3EF}          % fill of a set drawn as a scatterer
+\definecolor{g2}{HTML}{E4E3DD}          % faint bands
+\definecolor{g3}{HTML}{C3C2B7}          % hidden edges
+\definecolor{g4}{HTML}{898781}          % streams without memory
+\definecolor{neutral}{HTML}{F0EFEC}     % empty bar
+\definecolor{pblue}{HTML}{2A78D6}
+\definecolor{porange}{HTML}{EB6834}
+\definecolor{paqua}{HTML}{1BAF7A}
+\definecolor{pyellow}{HTML}{EDA100}
+\colorlet{cdata}{pblue}
+\colorlet{caccent}{porange}
+\colorlet{tX}{pblue!16} \colorlet{tY}{porange!18} \colorlet{tZ}{paqua!20} \colorlet{tW}{pyellow!22}
+\colorlet{heat}{pblue}                  % shade of a matrix cell: heat!<percent>, linear in the rate
+\colorlet{cdatalight}{cdata!22}
+% the two bounds, in Fig. 2 and Fig. 4: from the fluxes alone, and with the scattering matrices
+\colorlet{cjump}{muted!62}                % a warm gray of the palette, dark enough for small points
+\colorlet{cscat}{cdata}                   % the one data color of the Letter
+\colorlet{caccentlight}{caccent!22}
+
+\tikzset{
+  every picture/.style={line cap=round,line join=round},
+  lbl/.style={font=\fontsize{8}{9.5}\selectfont,text=ink,inner sep=1pt},
+  sml/.style={font=\fontsize{7}{8.4}\selectfont,text=ink2,inner sep=1pt},
+  panel/.style={font=\fontsize{8}{9.5}\selectfont,text=ink,inner sep=0pt,anchor=north west},
+  % sets and microstates
+  blob/.style={draw=ink2,line width=0.5pt,fill=g1},
+  room/.style={draw=ink2,line width=0.6pt,fill=g1,rounded corners=4pt},
+  ms/.style={circle,fill=ink2,draw=white,line width=0.4pt,inner sep=0pt,minimum size=3.6pt},
+  big/.style={circle,fill=ink2,draw=white,line width=0.5pt,inner sep=0pt,minimum size=6.2pt},
+  hid/.style={draw=g3,line width=0.45pt},                          % hidden edge
+  % what moves
+  tip/.tip={Stealth[length=4.2pt,width=3.6pt]},
+  smalltip/.tip={Stealth[length=3.2pt,width=2.8pt]},
+  path1/.style={draw=ink,line width=1.0pt,-tip},
+  fromX/.style={draw=cdata,-tip},
+  fromY/.style={draw=caccent,-tip},
+  nomem/.style={draw=g4,-tip},
+  % matrices
+  cell/.style={draw=white,line width=0.7pt,minimum size=0.46cm,inner sep=0pt,font=\fontsize{7}{8.4}\selectfont,text=ink},
+}
+% a gap in the wall of a set with two short jambs: the place where visits enter and leave
+%   \gapv{x}{y0}{y1}   gap in a vertical wall at x
+\newcommand{\gapv}[3]{%
+  \draw[g1,line width=2.4pt,line cap=butt] (#1,#2) -- (#1,#3);
+  \draw[ink2,line width=0.6pt,line cap=butt] (#1-0.07,#2) -- (#1+0.07,#2) (#1-0.07,#3) -- (#1+0.07,#3);}
+
+% ---------------------------------------------------------------- hulls and gauges of Fig. 2
+% A set drawn as a hull around its microstates: one family in color (W), the other sets in grays (U).
+%   \hull{W|U}{shade percent}{path}       a capsule along a path (a point path gives a disc)
+%   \hullarea{W|U}{shade percent}{path}   a filled region
+% \hw is the width of the capsule; set it with \def\hw{...} before use.
+\colorlet{famW}{paqua}\colorlet{famU}{muted}\colorlet{rimW}{paqua!50}\colorlet{rimU}{axisc}
+\def\hw{0.33cm}
+\newcommand{\hull}[3]{\draw[rim#1,line width=\hw,line cap=round] #3; \draw[fam#1!#2,line width=\hw-0.8pt,line cap=round] #3;}
+\newcommand{\hullarea}[3]{\filldraw[rim#1,line width=\hw,line join=round] #3; \filldraw[fam#1!#2,line width=\hw-0.8pt,line join=round] #3;}
+% A pair of bars with their percentages: the upper bar in gray (what the fluxes between sets give), the lower one dark
+% (what the scattering matrices give), in the colors cjump and cscat that Fig. 4 uses for the same two bounds.   \gauge{x}{y}{length}{\macro}   with \macro = share/percent/share/percent
+\def\gaugeparse#1/#2/#3/#4\relax{%
+  \begin{scope}[shift={(\gx,\gy)},line cap=butt]
+    \fill[neutral] (0,0.22) rectangle (\gl,0.36);
+    \ifdim#1pt>0pt \fill[cjump] (0,0.22) rectangle (\gl*#1,0.36);\fi
+    \node[sml,anchor=west,inner sep=0pt] at (\gl+0.07,0.29) {#2\,\%};
+    \fill[neutral] (0,0) rectangle (\gl,0.14);
+    \ifdim#3pt>0pt \fill[cscat] (0,0) rectangle (\gl*#3,0.14);\fi
+    \node[sml,text=ink,anchor=west,inner sep=0pt] at (\gl+0.07,0.07) {#4\,\%};
+  \end{scope}}
+\newcommand{\gauge}[4]{\edef\gx{#1}\edef\gy{#2}\edef\gl{#3}\expandafter\gaugeparse#4\relax}

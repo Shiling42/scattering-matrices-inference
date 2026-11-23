@@ -1,0 +1,56 @@
+% nested (Fig. 2 of the Letter, version 7): two lanes with opposite currents on a triangle at four nested
+% partitions, with the share of sigma inferred from the fluxes (gray) and from Eq. (5) (blue).
+% One column, 8.6 cm.  After Fig. 4 of the note (fig_example).  The shares are read from
+% figs/data/network_data.tex (code/make_figdata.py).  Hulls mark the sets; the outer lane (blue) carries the
+% larger current, the inner lane (orange) the opposite one.
+\begin{tikzpicture}[x=1cm,y=1cm]
+\def\H{3.02}
+\useasboundingbox (0,0) rectangle (8.6,\H);
+\input{figs/data/network_data}
+\def\Rs{0.78}\def\rs{0.31}\def\hw{0.32cm}
+\def\netcoords#1#2{%
+  \foreach \k/\a in {1/90,2/-30,3/210} {\coordinate (o\k) at ($(#1,#2)+(\a:\Rs)$); \coordinate (i\k) at ($(#1,#2)+(\a:\rs)$);}}
+\def\lanetip#1#2#3#4{\draw[#1,line width=#2,-{Stealth[length=3.6pt,width=3.2pt]},line cap=butt] ($(#3)!0.44!(#4)$) -- ($(#3)!0.60!(#4)$);}
+\def\netdraw{%
+  \draw[muted,line width=0.4pt] (o1)--(i1) (o2)--(i2) (o3)--(i3);
+  \draw[pblue,line width=0.9pt] (o1)--(o2)--(o3)--cycle;
+  \draw[porange,line width=0.6pt] (i1)--(i2)--(i3)--cycle;
+  \lanetip{pblue}{0.9pt}{o1}{o2}\lanetip{pblue}{0.9pt}{o2}{o3}\lanetip{pblue}{0.9pt}{o3}{o1}
+  \lanetip{porange}{0.6pt}{i1}{i3}\lanetip{porange}{0.6pt}{i3}{i2}\lanetip{porange}{0.6pt}{i2}{i1}
+  \foreach \k in {1,2,3} {\node[ms,minimum size=3.2pt] at (o\k) {}; \node[ms,minimum size=3.2pt] at (i\k) {};}}
+\def\yc{1.56}                       % center of the triangles
+\def\ylab{2.86}                     % labels above
+\def\ygauge{0.50}                   % bars below
+\def\gl{1.34}                       % length of a bar
+% ------------------------------------------------ two sets
+\netcoords{1.05}{\yc}
+\hull{U}{18}{(o1)--(i1)} \hullarea{U}{18}{(o3)--(o2)--(i2)--(i3)--cycle}
+\netdraw
+\node[lbl] at (1.05,\ylab) {2 sets};
+\gauge{0.10}{\ygauge}{\gl}{\extwo}
+% ------------------------------------------------ three sets
+\netcoords{3.20}{\yc}
+\hull{U}{18}{(o1)--(i1)} \hull{U}{18}{(o2)--(i2)} \hull{U}{18}{(o3)--(i3)}
+\netdraw
+\node[lbl] at (3.20,\ylab) {3 sets};
+\gauge{2.25}{\ygauge}{\gl}{\exthree}
+% ------------------------------------------------ four sets
+\netcoords{5.35}{\yc}
+\hull{U}{18}{(o1)--(o1)} \hull{U}{18}{(i1)--(i1)} \hull{U}{18}{(o2)--(i2)} \hull{U}{18}{(o3)--(i3)}
+\netdraw
+\node[lbl] at (5.35,\ylab) {4 sets};
+\gauge{4.40}{\ygauge}{\gl}{\exfour}
+% ------------------------------------------------ six sets
+\netcoords{7.50}{\yc}
+\hull{U}{18}{(o1)--(o1)} \hull{U}{18}{(i1)--(i1)}
+\hull{U}{18}{(o2)--(o2)} \hull{U}{18}{(i2)--(i2)} \hull{U}{18}{(o3)--(o3)} \hull{U}{18}{(i3)--(i3)}
+\netdraw
+\node[lbl] at (7.50,\ylab) {6 sets};
+\gauge{6.55}{\ygauge}{\gl}{\exsix}
+% ------------------------------------------------ key
+\node[sml,text=ink,anchor=base west,inner sep=0pt] (gk) at (0.10,0.06) {share of $\sigma$ inferred from};
+\fill[cjump] ([xshift=0.22cm]gk.base east) ++(0,-0.01) rectangle ++(0.34,0.14);
+\node[sml,text=ink,anchor=base west,inner sep=0pt] (k1) at ([xshift=0.64cm]gk.base east) {fluxes};
+\fill[cscat] ([xshift=0.34cm]k1.base east) ++(0,-0.01) rectangle ++(0.34,0.14);
+\node[sml,text=ink,anchor=base west,inner sep=0pt] (k2) at ([xshift=0.76cm]k1.base east) {scattering matrices};
+\end{tikzpicture}
